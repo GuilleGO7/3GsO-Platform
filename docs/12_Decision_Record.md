@@ -2,7 +2,7 @@
 Document Version: 1.0
 Status: Living document
 Purpose: Record meaningful decisions made about the 3G'sO platform, with the reasoning behind them.
-Last Updated: 2026-08-25
+Last Updated: 2026-08-26
 ---
 
 # Decision Record
@@ -238,6 +238,28 @@ All four measurements also clear 2.5.8, the **AA** criterion the platform is act
 Forcing the 44px box would cost something real. The footer aligns its wordmark and navigation on `align-items: baseline`, a deliberate typographic alignment; a minimum height turns that row into a box-aligned one and the baseline relationship is lost. The exception buys the alignment at no accessibility cost.
 
 *Revisit if* a wordmark stops having an equivalent Home link inside its own component, or becomes the only route to the Home page — either would remove the basis for the exception.
+
+---
+
+## 2026-08-26 — Infrastructure and Distribution
+
+**D-036 · LinkedIn cannot fetch the platform; the preview requirement is verified with another crawler**
+LinkedIn's Post Inspector returns "Unable to connect to server. Bad DNS, bad gateway, or invalid server address", and reports a redirect trail whose only entry reads "0 undefined". The result is identical for the clean URL and for a variant carrying a parameter that forces a fresh crawl. This is a connection failure rather than a metadata failure: the crawler never read the document, so it has said nothing at all about the tags.
+
+Measured against clients that do reach the site, the tags are correct. The same URL answers 200 in a browser with caching disabled, and WhatsApp's crawler renders the full card — title, description, host and OG image. Phase 1's exit criterion in `10_Implementation_Roadmap.md` — a shared link previews correctly — is therefore met, verified with a crawler that can fetch the page rather than one that cannot.
+
+The cause is unconfirmed. The likely explanation is Cloudflare's anti-abuse protection on `*.workers.dev` turning away LinkedIn's crawler, but confirming it would require enabling Workers Observability, which is instrumentation the platform has not justified. Registering a custom domain was considered and rejected on the same ground: D-024 fixes zero recurring cost as a constraint, and buying a domain to resolve an unconfirmed cause would be implementing against an inference.
+
+*Revisit if* the hostname changes (D-023, as amended by D-032), or if reach on LinkedIn grows enough to justify enabling observability and confirming the cause.
+
+**D-037 · Unmatched routes serve the designed 404; SPA fallback rejected**
+`wrangler.jsonc` sets `not_found_handling` to `"404-page"`. The default, `"none"`, returns an empty body — which is what production served before `9881d05`, even though Astro was generating `dist/404.html` correctly. The designed page existed the whole time and was simply never reached.
+
+Cloudflare's alternative, the single-page application fallback, was rejected. It serves `index.html` with HTTP 200 for any unmatched route, which tells search engines that every non-existent URL is a real page, and nullifies the designed 404 that `02_Experience_Architecture.md` requires.
+
+It is recorded here because the rejection appears nowhere in the repository: the comment in `wrangler.jsonc` explains the option chosen, not the one discarded.
+
+*Revisit if* the platform comes to need server-rendered routes (D-001), or if the hosting mechanism changes from Cloudflare Workers with static assets (D-032) — either would change how unmatched routes are resolved.
 
 ---
 
