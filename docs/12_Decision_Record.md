@@ -2,7 +2,7 @@
 Document Version: 1.0
 Status: Living document
 Purpose: Record meaningful decisions made about the 3G'sO platform, with the reasoning behind them.
-Last Updated: 2026-08-13
+Last Updated: 2026-08-25
 ---
 
 # Decision Record
@@ -223,6 +223,21 @@ Approved palette, implemented in `src/styles/tokens.css`:
 Two notes the palette carries with it. The accent was verified before adoption: the prototype's `#3E6673` measures 2.69:1 against the background and cannot carry links or focus rings, so `#6E97A3` — 5.32:1, the most restrained value in the family that clears AA — takes the accent role, and `#3E6673` is confined to dividers and subtle structure. That confinement is a constraint, not a preference: at 2.69:1 it sits below the 3:1 required of interface boundaries, which is acceptable for the decorative dividers v1 uses and would not be acceptable for a control. `11_Technical_Standards.md` is unchanged by this decision; its thresholds are theme-independent and the palette was chosen to meet them.
 
 *Revisit if* the dark ground proves limiting, on the same test that produced this entry: reviewing a real build rather than a description.
+
+---
+
+## 2026-08-25 — Accessibility
+
+**D-035 · The wordmarks are excluded from the 44×44px touch-target minimum**
+Measured, the two wordmark links fall short on one axis only. The header wordmark is 61×37 on desktop and 54×33 at 390px; the footer wordmark is 52×32 and 49×30. Width passes everywhere; height is what misses.
+
+The 44px bar this platform sets is the WCAG 2.5.5 figure, which is a **AAA** criterion — and 2.5.5 carries an equivalence exception: a control may be smaller when another control on the same page meets the size and performs the same function. Both wordmarks satisfy it directly. Each one sits in the same component as a Home link that measures 44×44 and points at the same destination, so the larger equivalent is never more than a few elements away.
+
+All four measurements also clear 2.5.8, the **AA** criterion the platform is actually held to, which requires 24×24.
+
+Forcing the 44px box would cost something real. The footer aligns its wordmark and navigation on `align-items: baseline`, a deliberate typographic alignment; a minimum height turns that row into a box-aligned one and the baseline relationship is lost. The exception buys the alignment at no accessibility cost.
+
+*Revisit if* a wordmark stops having an equivalent Home link inside its own component, or becomes the only route to the Home page — either would remove the basis for the exception.
 
 ---
 

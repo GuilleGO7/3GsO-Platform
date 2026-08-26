@@ -82,7 +82,16 @@ const items = [...primaryNav, connectNav];
 	a:not(.wordmark) {
 		display: inline-flex;
 		align-items: center;
-		/* The 44px touch-target minimum in docs/11_Technical_Standards.md. */
+		/*
+		 * The 44px touch-target minimum in docs/11_Technical_Standards.md.
+		 *
+		 * :not(.wordmark) is the exclusion recorded in D-035. The wordmark
+		 * measures 52x32 and sits beside a 44x44 Home link to the same
+		 * destination, which satisfies the equivalence exception in WCAG
+		 * 2.5.5; it also clears 2.5.8, the AA criterion, at 24x24. Giving it
+		 * a minimum height would box-align this row and lose the baseline
+		 * alignment the footer sets deliberately.
+		 */
 		min-block-size: 44px;
 		min-inline-size: 44px;
 		color: var(--color-text-muted);

@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the engineering standards, measurable quality targets and Git workflow of the 3G'sO codebase.
-Last Updated: 2026-08-12
+Last Updated: 2026-08-25
 ---
 
 # Technical Standards
@@ -25,7 +25,7 @@ These are the numbers. They are verified on a production build, not in developme
 | UI and graphical contrast | ≥ 3:1 |
 | Keyboard operability | Every interactive element, no traps |
 | Focus indicator | Visible via `:focus-visible`, 2px accent, 2px offset, never removed |
-| Touch targets | ≥ 44×44px |
+| Touch targets | ≥ 44×44px, the wordmarks excepted under D-035 |
 | Headings | One `<h1>` per page, no skipped levels |
 | Images | Alt text on every image; required by content schema |
 | Landmarks | `header`, `nav`, `main`, `footer` on every page, plus a skip link |

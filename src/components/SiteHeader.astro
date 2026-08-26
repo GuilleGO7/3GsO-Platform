@@ -95,6 +95,11 @@ const path = Astro.url.pathname;
 		 * The 44px touch-target minimum in docs/11_Technical_Standards.md.
 		 * Set as a floor rather than derived from padding, so the target holds
 		 * at every step of the fluid label size instead of only at the largest.
+		 *
+		 * The selector deliberately reaches only the navigation links. The
+		 * wordmark is excluded under D-035: it measures 61x37, and the Home
+		 * link a few elements away is 44x44 and goes to the same place, which
+		 * is the equivalence exception WCAG 2.5.5 allows.
 		 */
 		min-block-size: 44px;
 		min-inline-size: 44px;

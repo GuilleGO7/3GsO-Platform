@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the concrete design tokens, component rules and responsive behaviour of the 3G'sO platform.
-Last Updated: 2026-08-13
+Last Updated: 2026-08-25
 ---
 
 # Design System
@@ -193,7 +193,7 @@ Loading, success and error states are not defined in v1; no asynchronous interfa
 
 **Hover** — restrained: colour, opacity or a small translation. Never a layout shift.
 
-**Touch targets** — minimum 44×44px.
+**Touch targets** — minimum 44×44px. The wordmarks are the one exception: they are excluded under D-035, because each shares its component with a Home link that meets the size and goes to the same place.
 
 ---
 
