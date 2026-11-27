@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the confirmed technology stack, engineering principles and long-term technical direction of the 3G'sO platform.
-Last Updated: 2026-08-13
+Last Updated: 2026-11-26
 ---
 
 # Technology Architecture
@@ -164,7 +164,7 @@ Static output removes most of the attack surface: no server, no database, no use
 
 What remains applies:
 
-- **Secrets** — none exist in v1. If one is ever needed, it lives in an environment variable and never in the repository. `.env` is gitignored; `.env.example` documents shape only.
+- **Secrets** — none exist in v1. If one is needed, it lives in an environment variable, never in the repository. `.env` is gitignored.
 - **Dependencies** — three of them, kept current and reviewed before every addition.
 - **External input** — none is accepted. Should that change, it is untrusted by default.
 - **Headers** — a minimal security header set is configured at the hosting layer.

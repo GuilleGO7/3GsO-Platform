@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the Astro repository structure, content model and naming conventions of the 3G'sO platform.
-Last Updated: 2026-08-13
+Last Updated: 2026-11-26
 ---
 
 # Project Structure
@@ -22,6 +22,8 @@ The project identity is **`3GsO-Platform`**. The word "portfolio" is not used.
 ---
 
 ## Structure
+
+This is the target structure for v1. What does not exist yet is created when it is first needed, not before — see Directories Deliberately Absent.
 
 ```
 3GsO-Platform/
@@ -47,11 +49,13 @@ The project identity is **`3GsO-Platform`**. The word "portfolio" is not used.
 │   ├── lib/                    Shared helpers
 │   ├── styles/                 tokens.css, base.css, prose.css
 │   └── content.config.ts       Collection schemas
+├── .vscode/                    Editor recommendations, versioned on purpose
 ├── astro.config.mjs
 ├── tsconfig.json
 ├── package.json
+├── package-lock.json
+├── wrangler.jsonc
 ├── .gitignore
-├── .env.example
 └── README.md
 ```
 
@@ -229,9 +233,9 @@ This separation is pragmatic. It is not an architectural constraint for its own 
 
 ## Configuration
 
-`astro.config.mjs`, `tsconfig.json` and `package.json` live at the repository root.
+`astro.config.mjs`, `tsconfig.json`, `package.json`, `package-lock.json` and `wrangler.jsonc` live at the repository root.
 
-Secrets are never committed. `.env` is gitignored and `.env.example` documents shape only. No secret exists in v1.
+Secrets are never committed. None exist in v1. If one is needed, it lives in an environment variable, never in the repository. `.env` is gitignored.
 
 ---
 

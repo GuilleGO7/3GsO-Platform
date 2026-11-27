@@ -18,7 +18,6 @@ dist/
 # Environment and secrets — never committed (docs/11_Technical_Standards.md)
 .env
 .env.*
-!.env.example
 
 # Logs
 *.log
