@@ -276,6 +276,17 @@ The visual polish skills come in when the roadmap calls for them: page work in P
 
 *Revisit if* any of these tools needs to become a project dependency, or the content of `PRODUCT.md` needs to be kept in history.
 
+**D-039 · The working method is documented in the repository; work happens on branches with preview builds**
+`docs/13_Working_Method.md` owns how work is done: the three roles, the raw output rule, the MEASURED, INFERRED and UNVERIFIED labels, git hygiene, and the footguns observed in this project.
+
+`CLAUDE.md` at the root owns nothing. It only points to where authority lives, so that Claude Code starts every session knowing which document to trust.
+
+Work goes on branches. Cloudflare already builds every non-production branch to its own preview URL; the functional marker is checked there before the branch is merged into `main`.
+
+Guillermo's decisions are recorded literally, with their date, in a signatures log kept outside the repository.
+
+*Revisit if* preview builds stop being available or start to cost, or `CLAUDE.md` begins to accumulate rules of its own — it would then be a second source.
+
 ---
 
 ## Open Questions

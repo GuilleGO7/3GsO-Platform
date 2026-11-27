@@ -56,6 +56,7 @@ This is the target structure for v1. What does not exist yet is created when it 
 ├── package-lock.json
 ├── wrangler.jsonc
 ├── .gitignore
+├── CLAUDE.md
 └── README.md
 ```
 
@@ -257,7 +258,8 @@ docs/
 ├── 09_Feature_Specification.md
 ├── 10_Implementation_Roadmap.md
 ├── 11_Technical_Standards.md
-└── 12_Decision_Record.md
+├── 12_Decision_Record.md
+└── 13_Working_Method.md
 ```
 
 Working material that is not documentation — source PDFs, the CV, raw screenshots, visual references — stays outside the repository or is gitignored. It is not part of the platform.
