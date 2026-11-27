@@ -2,7 +2,7 @@
 Document Version: 1.0
 Status: Living document
 Purpose: Record meaningful decisions made about the 3G'sO platform, with the reasoning behind them.
-Last Updated: 2026-08-26
+Last Updated: 2026-11-26
 ---
 
 # Decision Record
@@ -260,6 +260,21 @@ Cloudflare's alternative, the single-page application fallback, was rejected. It
 It is recorded here because the rejection appears nowhere in the repository: the comment in `wrangler.jsonc` explains the option chosen, not the one discarded.
 
 *Revisit if* the platform comes to need server-rendered routes (D-001), or if the hosting mechanism changes from Cloudflare Workers with static assets (D-032) — either would change how unmatched routes are resolved.
+
+---
+
+## 2026-11-26 — Tooling and Working Method
+
+**D-038 · Design and verification tools run from the terminal; their output stays out of version history**
+Impeccable, Emil Kowalski's design skill, Playwright MCP and Figma MCP are used from Claude Code. None of them is a project dependency: `package.json` is unchanged by their adoption, measured against `c006522`. D-005 is untouched.
+
+Impeccable generates `PRODUCT.md` and `.impeccable/`. Both are gitignored. They are derived and regenerable, and versioning them would create a second source of truth beside `docs/`. That has already happened once: `PRODUCT.md` described the platform as mid Phase 1 after Phase 1 had closed.
+
+`PRODUCT.md` is never edited by hand and never cited as authority. If it disagrees with `docs/`, `docs/` wins and `PRODUCT.md` is regenerated. Figma reflects `06_Design_System.md`; it never feeds values back into it.
+
+The visual polish skills come in when the roadmap calls for them: page work in Phase 3, refinement and motion in Phase 5.
+
+*Revisit if* any of these tools needs to become a project dependency, or the content of `PRODUCT.md` needs to be kept in history.
 
 ---
 
