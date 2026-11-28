@@ -1,7 +1,7 @@
 ---
 title: Pidio
 summary: A Madrid food app built around one question at the table, what should I order here, with dishes ranked only by real ratings. In closed beta on iPhone.
-role: Product, priorities and design. I review and approve every change; Claude Code implements.
+role: Product, priorities and design. I review and approve every change; Claude Code implements. I run it on my own today.
 period:
   start: 2026-06-24
 depth: full
@@ -34,7 +34,7 @@ Underneath both sits a cold-start problem. A new user searches for the place whe
 
 ## Role
 
-I decide the product, the priorities and the design, and I review and approve every change before it lands. Claude Code implements, under a written protocol: it measures before it claims, it never decides on my behalf, and nothing is recorded as accepted until I say so. Database changes that write anything are drafted by Claude Code and executed by me.
+I decide the product, the priorities and the design, and I review and approve every change before it lands. Claude Code implements, under a written protocol: it measures before it claims, it never decides on my behalf, and nothing is recorded as accepted until I say so. Database changes that write anything are drafted by Claude Code and executed by me. I run it on my own today.
 
 ## Approach
 
@@ -78,9 +78,9 @@ The iOS app is compiled in the cloud with EAS, from Windows, without a Mac, and 
 
 ## Outcome
 
-As of 28 November 2026: 165 restaurants, 163 of them across 22 Madrid neighbourhoods; 44 with a menu loaded; 449 dishes. The beta is closed, on iPhone, through TestFlight.
+As of 28 November 2026: 165 restaurants, 163 of them across 22 Madrid neighbourhoods; 44 with at least one dish; 449 dishes. The beta is closed, on iPhone, through TestFlight.
 
-What is built: search by neighbourhood, a restaurant page ranked by real ratings, a dish page, and rating with a score, an optional short review and a required photo. The cover image shows the page of a restaurant outside Madrid that I rated. It is not yet public, and moderation, account deletion and the rest of a public launch were declared premature for a closed beta.
+What is built: search by neighbourhood, a restaurant page ranked by real ratings, a dish page, and rating with a score, an optional short review and a required photo. The cover image shows the page of a restaurant outside Madrid that I rated. It is not yet public.
 
 ## Learnings
 
@@ -89,5 +89,3 @@ Hiding is an assertion. The reasoning that removed the reputation score applies 
 A falsification criterion needs a ceiling as well as a window. One bet on a target neighbourhood was to be judged four weeks into the beta, with no limit after that, so it could never fail: there would always be room to say "not yet".
 
 Closing an input does not authorise rewriting what was already stored. The closed lists apply to new entries; older free-text values remain, and migrating them is a decision of its own that is still open.
-
-Next, password recovery has to exist in the app before the beta widens. Today a password is reset by hand.
