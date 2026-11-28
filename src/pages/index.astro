@@ -1,24 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { ui } from '../data/ui';
+import { profile } from '../data/profile';
 
 /*
- * The Home page is composed in Phase 3 and its copy comes from
- * src/data/profile.ts in Phase 2. Until then this route carries the identity
- * and nothing else — but it still has to render a valid document, which means
- * exactly one h1 (docs/11_Technical_Standards.md).
+ * The Home page is composed in Phase 3. Until then this route carries the
+ * identity and nothing else — but it still has to render a valid document,
+ * which means exactly one h1 (docs/11_Technical_Standards.md).
  *
  * The heading is hidden visually rather than removed: the header already shows
  * the wordmark, so rendering it again would read as a duplicate. It stays in
  * the accessibility tree, and Phase 3 replaces it with the real hero heading.
  *
- * The description is the definition in docs/00_Project_Vision.md rather than
- * new copy. It moves to profile.ts alongside the rest of the identity text.
+ * The description is identity copy, so it is read from profile.ts.
  */
-const description = "3G'sO is the digital identity of Guillermo Guzmán González Ortiz.";
 ---
 
-<BaseLayout title={ui.siteName} description={description}>
+<BaseLayout title={ui.siteName} description={profile.siteDescription}>
 	<h1 class="visually-hidden">{ui.siteName}</h1>
 </BaseLayout>
 
