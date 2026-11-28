@@ -12,6 +12,13 @@ export const ui = {
 	footerNavLabel: 'Footer',
 	/** Accessible name for the wordmark link, which reads only as the site name. */
 	homeLinkLabel: "3G'sO — home",
+	project: {
+		role: 'Role',
+		period: 'Period',
+		tech: 'Technology',
+		/** Closes a period that has no end date. */
+		ongoing: 'present',
+	},
 	notFound: {
 		code: '404',
 		title: 'Page not found',
