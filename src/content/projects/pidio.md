@@ -89,3 +89,5 @@ Hiding is an assertion. The reasoning that removed the reputation score applies 
 A falsification criterion needs a ceiling as well as a window. One bet on a target neighbourhood was to be judged four weeks into the beta, with no limit after that, so it could never fail: there would always be room to say "not yet".
 
 Closing an input does not authorise rewriting what was already stored. The closed lists apply to new entries; older free-text values remain, and migrating them is a decision of its own that is still open.
+
+Next, the closed beta has two jobs: filling the catalogue with real restaurants and dishes, and using the app daily to find what breaks and what does not work in the design. Once both hold up, Pidio goes to the App Store, and the work shifts from building it to getting it known: to people who eat out in Madrid, and to the restaurants themselves.
