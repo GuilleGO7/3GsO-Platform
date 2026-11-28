@@ -292,11 +292,11 @@ Guillermo's decisions are recorded literally, with their date, in a signatures l
 ## 2026-11-28 — Content
 
 **D-040 · Pidio is the project written at full depth in v1**
-`05_Content_Strategy.md` requires at least one project at full depth in v1. Pidio is that project: it is the work with the most ownership, it has real users in a closed beta, and its decisions are recorded with their reasoning, so the Key Decisions section can be written from sources rather than from memory.
+`05_Content_Strategy.md` requires at least one project at full depth in v1. Pidio is that project: it is the work with the most ownership, it is in a closed beta on iPhone, and its decisions are recorded with their reasoning, so the Key Decisions section can be written from sources rather than from memory.
 *Revisit if* another project overtakes it in relevance.
 
 **D-041 · Project figures are dated measurements of what was built, never usage**
-Each figure carries the date it was measured and comes from a recorded query. Usage counts — ratings, users, testers — are not published while a product is in closed beta. Screenshots are taken on purpose from the current build, show only photos taken by Guillermo, and show no other user's name.
+Each figure carries the date it was measured and comes from a recorded query. Usage counts — ratings, users, testers — are not stated in the text while a product is in closed beta. Screenshots show the interface as it is, including any counts it displays; they are not cropped or edited to hide them. Screenshots are taken on purpose from the current build, show only photos taken by Guillermo, and show no other user's name.
 *Revisit if* a product leaves closed beta.
 
 **D-042 · Identity copy names the employer, never the client; the public email is used only for the platform**
