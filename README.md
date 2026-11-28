@@ -18,6 +18,7 @@ Deployed on Cloudflare Workers with static assets. Zero recurring cost is a desi
 |---|---|
 | `npm install` | Install dependencies |
 | `npm run dev` | Start the dev server at `localhost:4321` |
+| `npm run check` | Type-check the project and validate content with `astro check` |
 | `npm run build` | Build the production site to `./dist/` |
 | `npm run preview` | Preview the production build locally |
 

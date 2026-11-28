@@ -2,7 +2,7 @@
 Document Version: 1.0
 Status: Approved
 Purpose: Define how Guillermo, Claude in chat and Claude Code work together on this repository.
-Last Updated: 2026-11-26
+Last Updated: 2026-11-28
 ---
 
 # Working Method
@@ -19,7 +19,7 @@ Each rule below is here because something went wrong, or because something could
 
 Three roles, three boundaries.
 
-**Claude in chat** — strategic counterpart, reviewer and author of prompts. Reasons about decisions, challenges assumptions, drafts the text of decision entries and documentation prose. It has strategic context and **no ability to verify anything**: it cannot read the filesystem, run a build, or see production except through what is pasted into the conversation.
+**Claude in chat** — strategic counterpart, reviewer and author of prompts. Reasons about decisions, challenges assumptions, drafts the text of decision entries and documentation prose. It has strategic context and **limited ability to verify**: it can read the repository, read-only, through the link to Guillermo's computer, but it does not edit, does not build, and does not see production except through what is pasted into the conversation or measured from the chat itself.
 
 **Claude Code** — the only agent that touches files. It has verification ability and limited context. It implements exactly what a prompt specifies and stops there.
 
@@ -177,6 +177,7 @@ Only footguns observed **in this project**. Inherited footguns are rules without
 | "Preloaded but not used" font warnings appear with the cache on | Measured with Disable cache: one request per font, preload working. Measure fonts with the cache off |
 | `LF will be replaced by CRLF` warnings | `core.autocrlf=true` noise; files verified at byte level to contain no CR |
 | `git fetch` through the link to Guillermo's computer leaves `.git/objects/maintenance.lock` | That shell cannot delete files; the lock was moved aside. Read-only inspection avoids `fetch` |
+| The shell on Guillermo's computer reached from chat has no internet | URLs are checked from the chat itself, never from that shell |
 
 Accented characters in prompts to Claude Code have not caused encoding problems in this environment (measured 2026-08-25). Prompts are still written without accents, as a convention shared with Guillermo's other projects.
 

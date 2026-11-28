@@ -2,7 +2,7 @@
 Document Version: 1.0
 Status: Living document
 Purpose: Record meaningful decisions made about the 3G'sO platform, with the reasoning behind them.
-Last Updated: 2026-11-26
+Last Updated: 2026-11-28
 ---
 
 # Decision Record
@@ -289,12 +289,28 @@ Guillermo's decisions are recorded literally, with their date, in a signatures l
 
 ---
 
+## 2026-11-28 — Content
+
+**D-040 · Pidio is the project written at full depth in v1**
+`05_Content_Strategy.md` requires at least one project at full depth in v1. Pidio is that project: it is the work with the most ownership, it has real users in a closed beta, and its decisions are recorded with their reasoning, so the Key Decisions section can be written from sources rather than from memory.
+*Revisit if* another project overtakes it in relevance.
+
+**D-041 · Project figures are dated measurements of what was built, never usage**
+Each figure carries the date it was measured and comes from a recorded query. Usage counts — ratings, users, testers — are not published while a product is in closed beta. Screenshots are taken on purpose from the current build, show only photos taken by Guillermo, and show no other user's name.
+*Revisit if* a product leaves closed beta.
+
+**D-042 · Identity copy names the employer, never the client; the public email is used only for the platform**
+Identity copy names the employer and never a client. The public email is an address used only for the platform, so the personal inbox is not exposed.
+*Revisit if* the employer's policy on public profiles changes.
+
+---
+
 ## Open Questions
 
 Not yet decided. Listed so they are not mistaken for oversights.
 
 | Question | Needed by |
 |---|---|
-| Which 2–3 projects appear in v1, and which is written at full depth | Phase 2 |
+| Which other 1–2 projects appear in v1 (candidates: UniTogether, TFG) | Phase 4 |
 | Whether a downloadable CV belongs on `/connect` — the primary audience often expects one, and the platform positions itself as complementing the CV | Phase 3 |
 | Whether Thinking will meet its two-piece standard before launch | Phase 4 |
