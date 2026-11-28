@@ -303,6 +303,10 @@ Each figure carries the date it was measured and comes from a recorded query. Us
 Identity copy names the employer and never a client. The public email is an address used only for the platform, so the personal inbox is not exposed.
 *Revisit if* the employer's policy on public profiles changes.
 
+**D-043 · "What would be done differently" is optional in Learnings**
+The canonical narrative required every full-depth project to say what would be done differently. That turns a self-assessment into an obligation on a public page, read first by people evaluating Guillermo. Learnings now requires what was learned and where the work could go next; what would be done differently appears only when Guillermo chooses it for a given project. Pidio does not include it.
+*Revisit if* a project's story is incomplete without it.
+
 ---
 
 ## Open Questions

@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define what 3G'sO communicates, how work and ideas are structured, and the principles used to create and evolve content.
-Last Updated: 2026-08-12
+Last Updated: 2026-11-28
 ---
 
 # Content Strategy
@@ -79,7 +79,7 @@ Every project follows one canonical structure. This is the single authoritative 
 4. **Approach** — how the problem was attacked, including the challenges encountered.
 5. **Key Decisions** — the choices made, the alternatives considered and the reasoning. *This section carries the most weight.*
 6. **Outcome** — what resulted, honestly stated.
-7. **Learnings** — what was learned, what would be done differently, and where the work could go next.
+7. **Learnings** — what was learned and where the work could go next. What would be done differently is included only when Guillermo chooses to, project by project (D-043).
 
 ### Two Depths, One Structure
 
