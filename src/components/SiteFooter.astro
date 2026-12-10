@@ -1,23 +1,31 @@
 ---
 /**
- * Shared footer.
+ * The colophon, on every page (D-047).
  *
- * Closes the page without becoming a second site map: the identity, and a
- * repeat of the destinations so no page is a dead end.
+ * First row: the identity block, which is Home's link (D-051), and the
+ * same four links as the header. Second row: the public email, the
+ * external profiles from links.ts, and the current time in Madrid.
  *
- * External profiles and the email address belong to `src/data/links.ts` and
- * the Connect page; neither exists yet, so neither is invented here.
+ * The time is the footer's only script: a few inline lines using Intl with
+ * Europe/Madrid, no dependency and no aria-live. Without JavaScript the
+ * line reads "Madrid"; with it, the script appends ", HH:MM" as a <time>
+ * element and refreshes it every 30 seconds.
  */
 import { primaryNav, connectNav, isCurrent } from '../data/nav';
+import { links } from '../data/links';
+import { profile } from '../data/profile';
 import { ui } from '../data/ui';
 
 const path = Astro.url.pathname;
-const items = [...primaryNav, connectNav];
+const items = [...primaryNav.filter((item) => item.href !== '/'), connectNav];
 ---
 
 <footer class="site-footer">
-	<div class="inner">
-		<a class="wordmark" href="/" aria-label={ui.homeLinkLabel}>{ui.siteName}</a>
+	<div class="row primary">
+		<a class="identity" href="/" aria-current={isCurrent(path, '/') ? 'page' : undefined}>
+			<span class="wordmark">{ui.siteName}</span>
+			<span class="name">{profile.name}</span>
+		</a>
 
 		<nav aria-label={ui.footerNavLabel}>
 			<ul>
@@ -36,82 +44,173 @@ const items = [...primaryNav, connectNav];
 			</ul>
 		</nav>
 	</div>
+
+	<div class="row secondary">
+		<a class="email" href={`mailto:${profile.email}`}>{profile.email}</a>
+
+		<ul class="meta">
+			{
+				links.map((link) => (
+					<li>
+						<a class="label" href={link.href}>
+							{link.label}
+						</a>
+					</li>
+				))
+			}
+			<li class="label clock" data-madrid-clock>{ui.madrid}</li>
+		</ul>
+	</div>
 </footer>
+
+<script is:inline>
+	(() => {
+		const clock = document.querySelector('[data-madrid-clock]');
+		if (!clock) return;
+		const format = new Intl.DateTimeFormat('en-GB', {
+			timeZone: 'Europe/Madrid',
+			hour: '2-digit',
+			minute: '2-digit',
+		});
+		const time = document.createElement('time');
+		const tick = () => {
+			const now = format.format(new Date());
+			time.textContent = now;
+			time.dateTime = now;
+		};
+		tick();
+		clock.append(', ', time);
+		setInterval(tick, 30000);
+	})();
+</script>
 
 <style>
 	.site-footer {
-		margin-block-start: var(--space-10);
-		padding-block: var(--space-7);
-		padding-inline: var(--gutter);
-		border-block-start: 1px solid var(--color-border);
+		padding-inline: var(--page-margin);
+		border-block-start: var(--rule-thick) solid var(--color-text);
 	}
 
-	.inner {
+	.row {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: baseline;
+		justify-content: space-between;
 		gap: var(--space-4) var(--space-6);
-		max-width: var(--width-standard);
-		margin-inline: auto;
+	}
+
+	.primary {
+		align-items: flex-end;
+		padding-block: var(--space-footer-start) var(--space-footer-end);
+	}
+
+	.secondary {
+		align-items: center;
+		padding-block: var(--space-3);
+		border-block-start: var(--rule-thin) solid var(--color-rule);
+	}
+
+	.identity {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-1);
+		color: var(--color-text);
+		text-decoration: none;
 	}
 
 	.wordmark {
 		font-family: var(--font-display);
-		font-size: var(--text-body-lg);
-		color: var(--color-text);
-		text-decoration: none;
-		transition: color var(--duration-base) var(--ease-standard);
+		font-size: var(--text-section);
+		line-height: var(--leading-mark);
+		letter-spacing: var(--tracking-display);
+		transition: color var(--duration-fast) var(--ease-standard);
 	}
 
-	.wordmark:hover {
-		color: var(--color-accent);
-	}
-
-	nav {
-		margin-inline-start: auto;
+	.name {
+		font-size: var(--text-small);
+		line-height: var(--leading-small);
+		color: var(--color-text-muted);
 	}
 
 	ul {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--space-2) var(--space-5);
+		align-items: center;
 		list-style: none;
 		padding: 0;
+		margin: 0;
 	}
 
-	a:not(.wordmark) {
+	nav ul {
+		gap: 0 var(--space-6);
+	}
+
+	.meta {
+		gap: 0 var(--space-5);
+	}
+
+	/* The 44px touch-target minimum in docs/11_Technical_Standards.md. */
+	nav a,
+	.email,
+	.meta a {
 		display: inline-flex;
 		align-items: center;
-		/*
-		 * The 44px touch-target minimum in docs/11_Technical_Standards.md.
-		 *
-		 * :not(.wordmark) is the exclusion recorded in D-035. The wordmark
-		 * measures 52x32 and sits beside a 44x44 Home link to the same
-		 * destination, which satisfies the equivalence exception in WCAG
-		 * 2.5.5; it also clears 2.5.8, the AA criterion, at 24x24. Giving it
-		 * a minimum height would box-align this row and lose the baseline
-		 * alignment the footer sets deliberately.
-		 */
 		min-block-size: 44px;
 		min-inline-size: 44px;
-		color: var(--color-text-muted);
-		font-size: var(--text-body-sm);
+		color: var(--color-text);
+		transition: color var(--duration-fast) var(--ease-standard);
+	}
+
+	nav a {
+		font-size: var(--text-body);
+		line-height: var(--leading-body);
 		text-decoration: none;
-		transition: color var(--duration-base) var(--ease-standard);
+		text-underline-offset: var(--underline-offset);
+		text-decoration-thickness: var(--underline-current);
 	}
 
-	a:not(.wordmark):hover {
+	nav a[aria-current='page'] {
+		text-decoration-line: underline;
+		text-decoration-color: var(--color-accent);
+	}
+
+	.email {
+		font-family: var(--font-mono);
+		font-size: var(--text-small);
+		line-height: var(--leading-small);
+		overflow-wrap: anywhere;
+	}
+
+	.meta a,
+	.clock {
 		color: var(--color-text);
 	}
 
-	a[aria-current='page'] {
-		color: var(--color-text);
+	.meta a {
+		text-decoration: none;
 	}
 
-	@media (max-width: 639px) {
-		nav {
-			margin-inline-start: 0;
-			width: 100%;
+	.clock {
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		nav a:hover,
+		.email:hover,
+		.meta a:hover,
+		.identity:hover .wordmark {
+			color: var(--color-accent);
+		}
+	}
+
+	/* Below 900px each row stacks (D-052). */
+	@media (max-width: 899px) {
+		.row {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+
+		nav ul {
+			gap: 0 var(--space-5);
 		}
 	}
 </style>

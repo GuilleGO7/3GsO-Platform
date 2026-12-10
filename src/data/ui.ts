@@ -10,8 +10,8 @@ export const ui = {
 	/** Distinguishes the header and footer navigations for assistive technology. */
 	primaryNavLabel: 'Primary',
 	footerNavLabel: 'Footer',
-	/** Accessible name for the wordmark link, which reads only as the site name. */
-	homeLinkLabel: "3G'sO — home",
+	/** The footer's clock without JavaScript; the script appends ", HH:MM" (D-047). */
+	madrid: 'Madrid',
 	project: {
 		role: 'Role',
 		period: 'Period',
