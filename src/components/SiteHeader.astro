@@ -2,23 +2,43 @@
 /**
  * Site identity and primary navigation.
  *
- * Persistent across every page, deliberately quiet: navigation is secondary
- * to the content it sits above.
+ * The identity block is Home's link (D-051): it wraps the wordmark and the
+ * full name, so the target meets 44×44px by itself and its accessible name
+ * is its visible text. The navigation lists the other three destinations
+ * and Connect, in nav.ts order.
+ *
+ * On project pages only, a 2px line above the row shows reading progress
+ * (D-044). It is a CSS scroll-driven animation of transform: scaleX, with
+ * no JavaScript (D-048), and it is hidden where animation-timeline is not
+ * supported.
  */
 import { primaryNav, connectNav, isCurrent } from '../data/nav';
+import { profile } from '../data/profile';
 import { ui } from '../data/ui';
 
+interface Props {
+	/** Shows the reading-progress line. Set by project pages. */
+	progress?: boolean;
+}
+
+const { progress = false } = Astro.props;
 const path = Astro.url.pathname;
+const items = [...primaryNav.filter((item) => item.href !== '/'), connectNav];
 ---
 
 <header class="site-header">
-	<div class="inner">
-		<a class="wordmark" href="/" aria-label={ui.homeLinkLabel}>{ui.siteName}</a>
+	{progress && <div class="progress" aria-hidden="true"><span class="progress-fill"></span></div>}
+
+	<div class="row">
+		<a class="identity" href="/" aria-current={isCurrent(path, '/') ? 'page' : undefined}>
+			<span class="wordmark">{ui.siteName}</span>
+			<span class="name">{profile.name}</span>
+		</a>
 
 		<nav aria-label={ui.primaryNavLabel}>
 			<ul>
 				{
-					primaryNav.map((item) => (
+					items.map((item) => (
 						<li>
 							<a
 								href={item.href}
@@ -29,131 +49,137 @@ const path = Astro.url.pathname;
 						</li>
 					))
 				}
-				<li>
-					<a
-						class="connect"
-						href={connectNav.href}
-						aria-current={isCurrent(path, connectNav.href) ? 'page' : undefined}
-					>
-						{connectNav.label}
-					</a>
-				</li>
 			</ul>
 		</nav>
 	</div>
 </header>
 
 <style>
-	.site-header {
-		padding-block: var(--space-5);
-		padding-inline: var(--gutter);
-	}
-
-	.inner {
+	.row {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: baseline;
+		align-items: flex-end;
+		justify-content: space-between;
 		gap: var(--space-4) var(--space-6);
-		max-width: var(--width-standard);
-		margin-inline: auto;
+		padding-block: var(--space-header-start) var(--space-header-end);
+		padding-inline: var(--page-margin);
+		border-block-end: var(--rule-thick) solid var(--color-text);
+	}
+
+	.identity {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-1);
+		color: var(--color-text);
+		text-decoration: none;
 	}
 
 	.wordmark {
 		font-family: var(--font-display);
-		font-size: var(--text-h3);
-		color: var(--color-text);
-		text-decoration: none;
-		transition: color var(--duration-base) var(--ease-standard);
+		font-size: var(--text-section);
+		line-height: var(--leading-mark);
+		letter-spacing: var(--tracking-display);
 	}
 
-	.wordmark:hover {
-		color: var(--color-accent);
-	}
-
-	nav {
-		margin-inline-start: auto;
+	.name {
+		font-size: var(--text-small);
+		line-height: var(--leading-small);
+		color: var(--color-text-muted);
 	}
 
 	ul {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-2) var(--space-5);
+		gap: 0 var(--space-6);
 		list-style: none;
 		padding: 0;
+		margin: 0;
 	}
 
-	/*
-	 * Navigation recedes until wanted: muted by default, resolving to full
-	 * text colour on hover and on the current page.
-	 */
 	nav a {
 		display: inline-flex;
 		align-items: center;
-		justify-content: center;
-		/*
-		 * The 44px touch-target minimum in docs/11_Technical_Standards.md.
-		 * Set as a floor rather than derived from padding, so the target holds
-		 * at every step of the fluid label size instead of only at the largest.
-		 *
-		 * The selector deliberately reaches only the navigation links. The
-		 * wordmark is excluded under D-035: it measures 61x37, and the Home
-		 * link a few elements away is 44x44 and goes to the same place, which
-		 * is the equivalence exception WCAG 2.5.5 allows.
-		 */
+		/* The 44px touch-target minimum in docs/11_Technical_Standards.md. */
 		min-block-size: 44px;
 		min-inline-size: 44px;
-		color: var(--color-text-muted);
-		font-size: var(--text-label);
-		font-weight: var(--weight-semibold);
-		letter-spacing: var(--tracking-label);
+		color: var(--color-text);
+		font-size: var(--text-body);
+		line-height: var(--leading-body);
 		text-decoration: none;
-		transition: color var(--duration-base) var(--ease-standard);
+		text-underline-offset: var(--underline-offset);
+		text-decoration-thickness: var(--underline-current);
+		transition: color var(--duration-fast) var(--ease-standard);
 	}
 
-	nav a:hover {
-		color: var(--color-text);
-	}
-
-	/*
-	 * The current page is marked by colour and a rule, never by colour alone.
-	 */
+	/* The current destination is marked by an accent underline, not by colour alone. */
 	nav a[aria-current='page'] {
-		color: var(--color-text);
-		box-shadow: inset 0 -1px 0 0 var(--color-accent);
+		text-decoration-line: underline;
+		text-decoration-color: var(--color-accent);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		nav a:hover {
+			color: var(--color-accent);
+		}
+
+		.identity:hover .wordmark {
+			color: var(--color-accent);
+		}
+	}
+
+	.wordmark {
+		transition: color var(--duration-fast) var(--ease-standard);
 	}
 
 	/*
-	 * Connect reads as an action rather than a fifth destination. The outline
-	 * uses the accent because --color-border sits below the 3:1 a control
-	 * boundary requires.
+	 * Reading progress. Fixed to the top of the viewport so it stays visible
+	 * while reading; it covers part of the row's top padding, never content.
 	 */
-	.connect {
-		padding-inline: var(--space-4);
-		border: 1px solid var(--color-accent);
-		border-radius: var(--radius-pill);
-		color: var(--color-accent);
-		transition:
-			color var(--duration-base) var(--ease-standard),
-			background-color var(--duration-base) var(--ease-standard);
+	.progress {
+		display: none;
 	}
 
-	.connect:hover {
-		background-color: var(--color-accent);
-		color: var(--color-accent-contrast);
+	@supports (animation-timeline: scroll()) {
+		.progress {
+			display: block;
+			position: fixed;
+			inset-block-start: 0;
+			inset-inline: 0;
+			z-index: 50;
+			block-size: var(--rule-thick);
+			background-color: var(--color-rule);
+		}
+
+		.progress-fill {
+			display: block;
+			block-size: 100%;
+			background-color: var(--color-accent);
+			transform-origin: 0 50%;
+			transform: scaleX(0);
+			animation: reading-progress linear both;
+			animation-timeline: scroll(root block);
+		}
+
+		:global([dir='rtl']) .progress-fill {
+			transform-origin: 100% 50%;
+		}
 	}
 
-	.connect[aria-current='page'] {
-		background-color: var(--color-accent);
-		color: var(--color-accent-contrast);
-		box-shadow: none;
+	@keyframes reading-progress {
+		to {
+			transform: scaleX(1);
+		}
 	}
 
-	/* Identity above navigation on the narrowest screens; a row from sm up. */
-	@media (max-width: 639px) {
-		nav {
-			margin-inline-start: 0;
-			width: 100%;
+	/* Below 900px the identity sits above the navigation (D-052). */
+	@media (max-width: 899px) {
+		.row {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+
+		ul {
+			gap: 0 var(--space-5);
 		}
 	}
 </style>

@@ -26,9 +26,19 @@ interface Props {
 	type?: 'website' | 'article';
 	/** Keeps a page out of search results. Set on pages that are not destinations, such as 404. */
 	noindex?: boolean;
+	/** Shows the reading-progress line in the header. Project pages only (D-044). */
+	progress?: boolean;
 }
 
-const { title, description, image, canonical, type = 'website', noindex = false } = Astro.props;
+const {
+	title,
+	description,
+	image,
+	canonical,
+	type = 'website',
+	noindex = false,
+	progress = false,
+} = Astro.props;
 
 /*
  * Every absolute URL is resolved against `site` in astro.config.mjs, so
@@ -90,7 +100,7 @@ const imageUrl = new URL(image ?? DEFAULT_OG_IMAGE, Astro.site);
 	<body>
 		<a class="skip-link" href="#main">{ui.skipToContent}</a>
 
-		<SiteHeader />
+		<SiteHeader progress={progress} />
 
 		<main id="main" tabindex="-1">
 			<slot />

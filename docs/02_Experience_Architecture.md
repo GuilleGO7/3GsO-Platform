@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the definitive information architecture, navigation and content hierarchy of the 3G'sO platform.
-Last Updated: 2026-08-12
+Last Updated: 2026-12-10
 ---
 
 # Experience Architecture
@@ -81,6 +81,8 @@ A case study is a project written at full depth. There is no separate case-study
 Navigation is minimal, persistent and secondary to the content.
 
 Primary navigation contains exactly four destinations — **Home, Work, Thinking, Journey** — plus a persistent **Connect** action.
+
+In the header and in the footer, Home's link is the wordmark, which carries the full name beneath it (D-051). The navigation beside it lists Work, Thinking, Journey and Connect.
 
 Navigation must:
 
