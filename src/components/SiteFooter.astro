@@ -23,7 +23,7 @@ const items = [...primaryNav.filter((item) => item.href !== '/'), connectNav];
 <footer class="site-footer">
 	<div class="row primary">
 		<a class="identity" href="/" aria-current={isCurrent(path, '/') ? 'page' : undefined}>
-			<span class="wordmark">{ui.siteName}</span>
+			<span class="wordmark">{ui.siteName}</span>{' '}
 			<span class="name">{profile.name}</span>
 		</a>
 
@@ -115,6 +115,12 @@ const items = [...primaryNav.filter((item) => item.href !== '/'), connectNav];
 		color: var(--color-text);
 		text-decoration: none;
 	}
+
+	/*
+	 * The space between the two spans keeps the accessible name
+	 * "3G'sO Guillermo …" rather than "3G'sOGuillermo …" (WCAG 2.5.3);
+	 * as a flex container, the link ignores it in layout.
+	 */
 
 	.wordmark {
 		font-family: var(--font-display);
