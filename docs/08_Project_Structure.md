@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the Astro repository structure, content model and naming conventions of the 3G'sO platform.
-Last Updated: 2026-11-26
+Last Updated: 2026-12-10
 ---
 
 # Project Structure
@@ -114,24 +114,41 @@ Each collection declares a `glob()` loader pointing at its directory under `src/
 
 ### `projects`
 
+A discriminated union on `depth`. Both depths share:
+
 ```
 title            string
-summary          string, max 160
+summary          string, max 160   — search results and link previews
+headline         { text, em? }     — em must occur in text
+lead             string
 role             string
 period           { start: date, end?: date }
+status           string
+tech             string[]          — display names, shown as "Built with"
 depth            'brief' | 'full'
 featured         boolean
 order            number
-tech             string[]
 links            { live?, repo?, doc? }
-cover            image()          — required
-coverAlt         string           — required
+cover            image()           — required; Fig. 1
+coverAlt         string            — required
+coverCaption     string
 ogImage          string?
 draft            boolean
 updated          date?
 ```
 
-The body follows the canonical narrative in `05_Content_Strategy.md`: Context, Problem, Role, Approach, Key Decisions, Outcome, Learnings. `depth: 'full'` includes all seven; `depth: 'brief'` includes the first five.
+`depth: 'full'` adds:
+
+```
+figures          { image: image(), alt, caption, note }[]   — Fig. 2 onwards
+decisions        { title, reason, figures?: number[],
+                   ruledOut: { label, alternative } }[]       — figures must exist
+standing         { measured: date,
+                   figures: { label, value }[],
+                   built, learning: { text, em? }, next }
+```
+
+The page follows the anatomy in `05_Content_Strategy.md` (D-045). A full-depth project is composed entirely from frontmatter and **must have an empty body**: `src/pages/work/[slug].astro` fails the build otherwise. A brief project's body is short prose, rendered between the facts and the close. Headings that every project page shares live in `src/data/ui.ts`.
 
 **`depth` is the only difference between a project page and a case study.** There is no case-study collection, route or layout.
 

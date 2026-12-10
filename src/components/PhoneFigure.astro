@@ -1,0 +1,66 @@
+---
+/**
+ * A product screenshot inside a generic phone outline (D-046): a 2px ink
+ * line around the screen, never a simulated device of a real brand. The
+ * outline is a drawn illustration, exempt from the interface radii (D-052).
+ * Its geometry lives in tokens.css.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { ui } from '../data/ui';
+
+interface Props {
+	image: ImageMetadata;
+	alt: string;
+	caption: string;
+	/** The figure's number: the cover is Fig. 1. */
+	number: number;
+	/** Above the fold: load at once rather than lazily. */
+	eager?: boolean;
+}
+
+const { image, alt, caption, number, eager = false } = Astro.props;
+---
+
+<figure class="phone">
+	<div class="outline">
+		<Image
+			class="screen"
+			src={image}
+			alt={alt}
+			widths={[282, 564, 846]}
+			sizes="282px"
+			loading={eager ? 'eager' : 'lazy'}
+			fetchpriority={eager ? 'high' : undefined}
+		/>
+	</div>
+	<figcaption class="label">{ui.project.figure} {number} — {caption}</figcaption>
+</figure>
+
+<style>
+	.phone {
+		inline-size: fit-content;
+		max-inline-size: 100%;
+	}
+
+	.outline {
+		padding: var(--phone-padding);
+		border: var(--rule-thick) solid var(--color-text);
+		border-radius: var(--phone-radius);
+		background-color: var(--color-bg);
+	}
+
+	.screen {
+		display: block;
+		inline-size: var(--phone-width);
+		max-inline-size: 100%;
+		block-size: auto;
+		aspect-ratio: var(--phone-ratio);
+		object-fit: cover;
+		border-radius: var(--phone-screen-radius);
+	}
+
+	figcaption {
+		margin-block-start: var(--space-caption);
+	}
+</style>

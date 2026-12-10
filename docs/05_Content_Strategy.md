@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define what 3G'sO communicates, how work and ideas are structured, and the principles used to create and evolve content.
-Last Updated: 2026-11-28
+Last Updated: 2026-12-10
 ---
 
 # Content Strategy
@@ -71,21 +71,22 @@ Work content is meaningful evidence, not exhaustive documentation.
 
 ### The Project Narrative
 
-Every project follows one canonical structure. This is the single authoritative version; no alternative structure exists.
+Every project is told in one fixed anatomy (D-045). It is short and scannable: a reader judges the work in a minute and finds the reasoning where it is needed.
 
-1. **Context** — the situation, the environment and the constraints that shaped it.
-2. **Problem** — what actually needed solving, and why it mattered.
-3. **Role** — what Guillermo personally owned.
-4. **Approach** — how the problem was attacked, including the challenges encountered.
-5. **Key Decisions** — the choices made, the alternatives considered and the reasoning. *This section carries the most weight.*
-6. **Outcome** — what resulted, honestly stated.
-7. **Learnings** — what was learned and where the work could go next. What would be done differently is included only when Guillermo chooses to, project by project (D-043).
+1. **Title and Fig. 1** — a title that states the result, a lead of one or two sentences, and the product as Fig. 1.
+2. **Facts** — Role, Period, Status, Built with.
+3. **Figures** — the product's screens, each with a margin note that states the rule it shows.
+4. **Decisions** — each decision with its reason, beside the alternative it ruled out, crossed out. *This carries the most weight.*
+5. **Where it stands** — dated figures of what was built (D-041), what is built, one learning and what comes next. What would be done differently appears only when Guillermo chooses it, project by project (D-043).
+6. **Close** — a link to all work and one line inviting questions by email.
 
-### Two Depths, One Structure
+There are no section numbers on the page and no labels above headings. The narrative this anatomy replaces — context, problem, role, approach, key decisions, outcome, learnings — survives in it: context and problem in the title and lead, role in the facts, approach and key decisions in the figures and decisions, outcome and learnings in where it stands.
 
-**Brief** — sections 1–5, concise. Enough for a reader to understand the work and judge its substance.
+### Two Depths, One Anatomy
 
-**Full** — all seven sections, written in depth. This is what "case study" means at 3G'sO: **a project written at full depth, not a separate kind of page.** There is no separate case-study format, route or template.
+**Brief** — the title and Fig. 1, the facts, a short prose body, and the close. Enough for a reader to understand the work and judge its substance.
+
+**Full** — the whole anatomy, composed from structured content rather than prose. This is what "case study" means at 3G'sO: **a project written at full depth, not a separate kind of page.** There is no separate case-study format, route or template.
 
 Full depth is reserved for work where deeper exploration provides real value. At least one project must be at full depth in v1.
 

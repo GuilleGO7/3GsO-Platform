@@ -12,12 +12,23 @@ export const ui = {
 	footerNavLabel: 'Footer',
 	/** The footer's clock without JavaScript; the script appends ", HH:MM" (D-047). */
 	madrid: 'Madrid',
+	/** The fixed anatomy of a project page (D-045). */
 	project: {
 		role: 'Role',
 		period: 'Period',
-		tech: 'Technology',
+		status: 'Status',
+		tech: 'Built with',
 		/** Closes a period that has no end date. */
 		ongoing: 'present',
+		/** Prefix of a figure number: "Fig. 2". */
+		figure: 'Fig.',
+		decisionsHeading: { text: 'What stayed, and what was crossed out', em: 'crossed out' },
+		standingHeading: { text: 'Where it stands' },
+		/** The date the standing figures were measured. */
+		counted: 'Counted',
+		allWork: { text: 'All work', em: 'work' },
+		/** The close's contact line, followed by the public email. */
+		questions: (title: string) => `Questions about ${title}? Write to `,
 	},
 	notFound: {
 		code: '404',

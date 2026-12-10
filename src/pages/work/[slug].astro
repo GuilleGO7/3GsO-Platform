@@ -15,6 +15,17 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
+
+/*
+ * A full-depth project is composed from its frontmatter (D-045); a body
+ * would never render, so it fails the build rather than disappearing.
+ */
+if (project.data.depth === 'full' && project.body?.trim()) {
+	throw new Error(
+		`src/content/projects/${project.id}.md is at full depth and must have an empty body (D-045).`,
+	);
+}
+
 const { Content } = await render(project);
 ---
 

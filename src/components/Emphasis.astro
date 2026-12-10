@@ -1,0 +1,18 @@
+---
+/**
+ * Renders a string with one emphasised fragment in italic (D-044: Instrument
+ * Serif's italic marks one word of emphasis). The content schema guarantees
+ * that `em`, when present, occurs inside `text`.
+ */
+interface Props {
+	text: string;
+	em?: string;
+}
+
+const { text, em } = Astro.props;
+const index = em ? text.indexOf(em) : -1;
+const before = index >= 0 ? text.slice(0, index) : text;
+const after = index >= 0 && em ? text.slice(index + em.length) : '';
+---
+
+{before}{index >= 0 && <em>{em}</em>}{after}
