@@ -2,7 +2,7 @@
 Document Version: 1.0
 Status: Living document
 Purpose: Record meaningful decisions made about the 3G'sO platform, with the reasoning behind them.
-Last Updated: 2026-11-28
+Last Updated: 2026-12-10
 ---
 
 # Decision Record
@@ -84,6 +84,7 @@ A deep green rather than the ubiquitous blue or violet. Distinctive, restrained,
 
 **D-014 · Fraunces (display) + IBM Plex Sans (body)**
 An editorial serif creates the voice; a clear grotesque carries reading and interface text. Both open-source, both self-hosted, three files total. A licensed typeface would introduce a cost the platform does not need.
+*Superseded 2026-12-09 by D-044:* the faces are Instrument Serif for display, Geist for text and Geist Mono for labels and data, in four files (D-052). Both remain open-source and self-hosted; D-015 is unchanged.
 
 **D-015 · Fonts self-hosted, not loaded from a third-party CDN**
 Removes a third-party request, its latency and its privacy implications.
@@ -91,6 +92,7 @@ Removes a third-party request, its latency and its privacy implications.
 **D-016 · Token scale trimmed: 8 type levels, 3 breakpoints, 3 radii, 2 elevations, no semantic colours**
 The original system specified values with no consumer — four elevation levels in a system that avoids shadows, semantic colours with no feature to colour. Tokens are added when a component needs them.
 *Revisit* per token, individually, when something consumes it.
+*Amended 2026-12-09 by D-044 and D-052:* the eight type levels are replaced by an eight-role scale (D-052); radii are 0–4px and there are no shadows, so the larger radii and the elevations go (D-044). Breakpoints stay at three. The rule that a token exists only when something consumes it stands.
 
 ---
 
@@ -223,6 +225,7 @@ Approved palette, implemented in `src/styles/tokens.css`:
 Two notes the palette carries with it. The accent was verified before adoption: the prototype's `#3E6673` measures 2.69:1 against the background and cannot carry links or focus rings, so `#6E97A3` — 5.32:1, the most restrained value in the family that clears AA — takes the accent role, and `#3E6673` is confined to dividers and subtle structure. That confinement is a constraint, not a preference: at 2.69:1 it sits below the 3:1 required of interface boundaries, which is acceptable for the decorative dividers v1 uses and would not be acceptable for a control. `11_Technical_Standards.md` is unchanged by this decision; its thresholds are theme-independent and the palette was chosen to meet them.
 
 *Revisit if* the dark ground proves limiting, on the same test that produced this entry: reviewing a real build rather than a description.
+*Superseded 2026-12-09 by D-044:* the dark identity was rejected on the published page, on the test this entry named. The site is light only: paper, ink, muted, rule and one signal-red accent.
 
 ---
 
@@ -238,6 +241,7 @@ All four measurements also clear 2.5.8, the **AA** criterion the platform is act
 Forcing the 44px box would cost something real. The footer aligns its wordmark and navigation on `align-items: baseline`, a deliberate typographic alignment; a minimum height turns that row into a box-aligned one and the baseline relationship is lost. The exception buys the alignment at no accessibility cost.
 
 *Revisit if* a wordmark stops having an equivalent Home link inside its own component, or becomes the only route to the Home page — either would remove the basis for the exception.
+*Withdrawn 2026-12-09 by D-051:* the Home link this exception relied on no longer exists.
 
 ---
 
@@ -298,6 +302,7 @@ Guillermo's decisions are recorded literally, with their date, in a signatures l
 **D-041 · Project figures are dated measurements of what was built, never usage**
 Each figure carries the date it was measured and comes from a recorded query. Usage counts — ratings, users, testers — are not stated in the text while a product is in closed beta. Screenshots show the interface as it is, including any counts it displays; they are not cropped or edited to hide them. Screenshots are taken on purpose from the current build, show only photos taken by Guillermo, and show no other user's name.
 *Revisit if* a product leaves closed beta.
+*Amended 2026-12-09 by D-046:* photos by other users may appear with their permission, every username becomes @user and the status bar is cropped. This replaces "only photos taken by Guillermo"; the rest of this entry stands.
 
 **D-042 · Identity copy names the employer, never the client; the public email is used only for the platform**
 Identity copy names the employer and never a client. The public email is an address used only for the platform, so the personal inbox is not exposed.
@@ -309,12 +314,50 @@ The canonical narrative required every full-depth project to say what would be d
 
 ---
 
+## 2026-12-09 — Visual Identity v2
+
+**D-044 · Visual identity v2: the report**
+The site reads as an editorial report: warm paper `#F3F0E8`, ink `#121212`, muted `#6E6A62`, rule `#D9D4C7`, and one accent, signal red `#C4321E`, kept for links, the reading-progress line, focus and crossed-out alternatives. Instrument Serif for display, Geist for text, Geist Mono for labels and data (uppercase, +0.04em); all three under OFL 1.1, self-hosted as Latin woff2. A 12-column grid, 1px rules, no shadows, no gradients, radii 0-4px. Light only. It replaces the dark Fraunces / IBM Plex identity in 04 and 06, which Guillermo rejected on the published page.
+*Revisit if* a dark theme is wanted: it would invert the same tokens.
+
+**D-045 · A project page is short, scannable and fixed in anatomy**
+Order: a title that states the result, with the product as Fig. 1; a facts row (Role, Period, Status, Built with); figures with margin notes; decisions, each beside the alternative it ruled out, crossed out; dated figures with what is built, one learning and what comes next; a close leading to all work and to a contact line. No section numbers and no labels above headings. The narrative of 05 survives as this anatomy, not as section-by-section prose.
+*Revisit if* a project cannot be told in this anatomy.
+
+**D-046 · Product screenshots: dark appearance, ink outline, no other user's name**
+Screens show the product's dark appearance inside a generic phone outline drawn as a 2px ink line, never a simulated device of a real brand. The status bar is cropped. Photos by other users may appear with their permission; every username becomes @user. This replaces D-041's "only photos taken by Guillermo"; the rest of D-041 stands.
+*Revisit if* a user withdraws permission: their photo leaves the page.
+
+**D-047 · Footer: colophon everywhere, case close on project pages, live Madrid time**
+Every page ends with a colophon: wordmark and full name, the four destinations, the public email, LinkedIn, GitHub and the current time in Madrid. The time is the footer's only script: a few inline lines using Intl with Europe/Madrid, no dependency, no aria-live; without JavaScript it reads "Madrid". Project pages add a close before it: a link to all work and one line inviting questions by email. Connect stays the page and the name of the action (02).
+*Revisit if* the script costs more than it gives.
+
+**D-048 · Motion without a library**
+CSS transitions, scroll-driven animations and the View Transitions API only. GSAP, proposed by the design research, is not added; D-005 stays at three production dependencies. Everything honours prefers-reduced-motion.
+*Revisit if* a signed interaction cannot be built without it.
+
+**D-049 · Structure kept; Now closes Journey; the CV downloads from Connect**
+The four destinations in 02 stay. About is Journey's opening, Now is a short dated block at the end of Journey, and the CV is a PDF downloadable from /connect. This closes the open question on the CV. The published PDF is an output; its source stays in resources/ (D-030).
+*Revisit if* Now outgrows a block.
+
+**D-050 · v1 content: positioning line, no availability status, two projects**
+The Home leads with "I know how systems work inside, and use it to decide what is worth building." No availability line while Guillermo is employed. Work holds Pidio at full depth (D-040) and UniTogether, his bachelor's thesis, as a brief entry. The DORA work belongs to the Deloitte journey entry, told by method and scope without naming the entity (D-042). English only stands (D-026). This closes the open question on the v1 projects.
+*Revisit if* the employment situation changes.
+
+**D-051 · The wordmark links carry the full name and meet the 44px minimum; D-035's exception is withdrawn**
+The header and footer no longer carry a Home link: the wordmark is the only route home inside each component, the condition D-035 named for revisiting it. Each wordmark link now wraps the wordmark and the full name beneath it, so the target is the whole identity block and meets 44×44px without an exception. Its accessible name is its visible text (WCAG 2.5.3). Home remains one of the four destinations of 02; the wordmark is its link.
+*Revisit if* the full name leaves the identity block.
+
+**D-052 · Design system v2 scale**
+The v2 identity gets a recorded scale so 06 can enforce it. Breakpoints stay 640, 900 and 1200; layouts on the 12-column grid collapse to one column below 900. Type becomes a role scale (display, section, item, figure, lead, body, small, label) that replaces D-016's levels: headline figures use the display face, and labels and tabular data use Geist Mono. Section spacing uses tokens, not raw values. Font files rise to four (Instrument Serif regular and italic, Geist, Geist Mono), and only the display regular is preloaded. Radii of 0–4px apply to the interface; the phone outline is a drawn device illustration and is exempt. Links inside a sentence use WCAG 2.5.5's inline exception to the 44px minimum.
+*Revisit if* a page needs a level the scale does not have.
+
+---
+
 ## Open Questions
 
 Not yet decided. Listed so they are not mistaken for oversights.
 
 | Question | Needed by |
 |---|---|
-| Which other 1–2 projects appear in v1 (candidates: UniTogether, TFG) | Phase 4 |
-| Whether a downloadable CV belongs on `/connect` — the primary audience often expects one, and the platform positions itself as complementing the CV | Phase 3 |
 | Whether Thinking will meet its two-piece standard before launch | Phase 4 |
