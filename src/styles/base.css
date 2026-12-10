@@ -1,28 +1,27 @@
 /*
  * 3G'sO — Global base styles
  *
- * Element defaults only. Anything belonging to a specific component is
+ * Element defaults, plus the one typographic role that several components
+ * share: the mono label. Anything belonging to a specific component is
  * scoped to that component (docs/11_Technical_Standards.md).
  * Every value comes from tokens.css; no raw values here.
  */
 
 /* ---------------------------------------------------------------
- * Fonts
+ * Fonts (D-044, D-052)
  *
- * Self-hosted woff2, latin subset, served from public/fonts/. No
- * third-party request and no privacy implication (D-015).
+ * Self-hosted woff2, latin subset, served from public/fonts/, with the
+ * unicode-range Google Fonts serves for latin (measured 2026-12-10). No
+ * third-party request (D-015). Four files: Instrument Serif regular and
+ * italic, and Geist and Geist Mono as variable fonts. Only the display
+ * regular is preloaded, from BaseLayout.
  *
- * Both files are variable, so the two weights the design system
- * specifies for the body family cost one request rather than two.
- *
- * unicode-range confines each face to the characters the subset
- * actually contains: anything outside it falls back to the stack in
- * tokens.css instead of rendering as missing glyphs.
+ * Licences: public/fonts/OFL-InstrumentSerif.txt, public/fonts/OFL-Geist.txt.
  * --------------------------------------------------------------- */
 
 @font-face {
-	font-family: 'Fraunces';
-	src: url('/fonts/fraunces-latin-var.woff2') format('woff2');
+	font-family: 'Instrument Serif';
+	src: url('/fonts/instrument-serif-latin-400.woff2') format('woff2');
 	font-weight: 400;
 	font-style: normal;
 	font-display: swap;
@@ -32,9 +31,31 @@
 }
 
 @font-face {
-	font-family: 'IBM Plex Sans';
-	src: url('/fonts/ibm-plex-sans-latin-var.woff2') format('woff2');
-	font-weight: 400 600;
+	font-family: 'Instrument Serif';
+	src: url('/fonts/instrument-serif-latin-400-italic.woff2') format('woff2');
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+		U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+		U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: 'Geist';
+	src: url('/fonts/geist-latin-var.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+		U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+		U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: 'Geist Mono';
+	src: url('/fonts/geist-mono-latin-var.woff2') format('woff2');
+	font-weight: 100 900;
 	font-style: normal;
 	font-display: swap;
 	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
@@ -50,7 +71,7 @@
 
 html {
 	-webkit-text-size-adjust: 100%;
-	/* Offsets in-page anchors so a target is not hidden under fixed chrome. */
+	/* Offsets in-page anchors so a target never sits against the viewport edge. */
 	scroll-padding-block-start: var(--space-8);
 }
 
@@ -72,7 +93,7 @@ body {
  *
  * Margins are not set here. Vertical rhythm is composed by layouts and
  * by prose.css, so headings do not carry spacing into contexts that do
- * not want it.
+ * not want it. The display face ships one weight; nothing is synthesised.
  * --------------------------------------------------------------- */
 
 h1,
@@ -82,46 +103,49 @@ h4,
 h5,
 h6 {
 	margin: 0;
+	font-family: var(--font-display);
 	font-weight: var(--weight-regular);
 	text-wrap: balance;
 }
 
 h1 {
-	font-family: var(--font-display);
-	font-size: var(--text-h1);
-	line-height: var(--leading-h1);
-	letter-spacing: var(--tracking-heading);
+	font-size: var(--text-display);
+	line-height: var(--leading-display);
+	letter-spacing: var(--tracking-display);
 }
 
 h2 {
-	font-family: var(--font-display);
-	font-size: var(--text-h2);
-	line-height: var(--leading-h2);
-	letter-spacing: var(--tracking-heading);
+	font-size: var(--text-section);
+	line-height: var(--leading-section);
+	letter-spacing: var(--tracking-display);
 }
 
 h3,
 h4,
 h5,
 h6 {
-	font-family: var(--font-body);
-	font-size: var(--text-h3);
-	font-weight: var(--weight-semibold);
-	line-height: var(--leading-h3);
+	font-size: var(--text-item);
+	line-height: var(--leading-item);
+	letter-spacing: var(--tracking-heading);
 }
 
 p,
 ul,
 ol,
 dl,
+dd,
 figure,
 blockquote,
 pre {
 	margin: 0;
 }
 
+p {
+	text-wrap: pretty;
+}
+
 /* ---------------------------------------------------------------
- * Links
+ * Links (D-044: the accent is kept for links)
  *
  * Identifiable without relying on colour alone: the underline carries the
  * affordance, colour reinforces it.
@@ -130,28 +154,27 @@ pre {
 a {
 	color: var(--color-accent);
 	text-decoration: underline;
-	text-decoration-thickness: 1px;
+	text-decoration-thickness: var(--rule-thin);
 	text-underline-offset: 0.2em;
 	transition: color var(--duration-base) var(--ease-standard);
 }
 
-a:hover {
-	color: var(--color-text);
-}
-
-a:active {
-	color: var(--color-accent);
+/* Hovers only where a precise pointer can hover. */
+@media (hover: hover) and (pointer: fine) {
+	a:hover {
+		color: var(--color-text);
+	}
 }
 
 /* ---------------------------------------------------------------
- * Focus
+ * Focus and selection (D-044: the accent is kept for focus)
  *
- * Never removed. :focus-visible keeps the ring for keyboard users without
- * showing it on pointer interaction (docs/11_Technical_Standards.md).
+ * Focus is never removed. :focus-visible keeps the ring for keyboard
+ * users without showing it on pointer interaction.
  * --------------------------------------------------------------- */
 
 :focus-visible {
-	outline: 2px solid var(--color-accent);
+	outline: var(--rule-thick) solid var(--color-accent);
 	outline-offset: 2px;
 	border-radius: var(--radius-sm);
 }
@@ -159,6 +182,23 @@ a:active {
 ::selection {
 	background-color: var(--color-accent);
 	color: var(--color-accent-contrast);
+}
+
+/* ---------------------------------------------------------------
+ * The mono label
+ *
+ * Geist Mono, uppercase, +0.04em, muted (D-044). Shared by the footer,
+ * the project facts, captions and decision labels. Text is stored in
+ * natural case; the case is set here.
+ * --------------------------------------------------------------- */
+
+.label {
+	font-family: var(--font-mono);
+	font-size: var(--text-label);
+	line-height: var(--leading-label);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	color: var(--color-text-muted);
 }
 
 /* ---------------------------------------------------------------
@@ -193,7 +233,7 @@ textarea {
 button {
 	min-height: 44px;
 	padding: var(--space-2) var(--space-4);
-	border: 1px solid transparent;
+	border: var(--rule-thin) solid transparent;
 	border-radius: var(--radius-sm);
 	background: none;
 	cursor: pointer;
@@ -210,15 +250,15 @@ button:disabled {
 
 hr {
 	border: 0;
-	border-block-start: 1px solid var(--color-border);
+	border-block-start: var(--rule-thin) solid var(--color-rule);
 	margin: 0;
 }
 
 /* ---------------------------------------------------------------
- * Reduced motion
+ * Reduced motion (D-048)
  *
  * Honoured globally. No information is ever conveyed by motion alone, so
- * removing it costs nothing (docs/06_Design_System.md).
+ * removing it costs nothing.
  * --------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {

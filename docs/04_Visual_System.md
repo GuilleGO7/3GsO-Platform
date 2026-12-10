@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the visual direction and intent of the 3G'sO platform.
-Last Updated: 2026-08-13
+Last Updated: 2026-12-10
 ---
 
 # Visual System
@@ -25,13 +25,13 @@ It must not look like a generic developer portfolio, a corporate consulting site
 
 ### Committed Direction
 
-**A single dark editorial theme.** Charcoal ground, warm off-white type, muted blue-gray structure, one restrained accent.
+**The report** (D-044). The site reads as an editorial report: warm paper, ink, a muted grey for what is secondary, a pale rule for structure, and one accent, signal red.
 
-The ground recedes so the typography advances. A dark editorial surface reads as considered and personal rather than merely clean, and it suits a platform whose confidence is quiet: nothing on the page competes with what is being said.
+A report is read, not browsed. Its authority comes from what it states and how precisely it is set: a serif that carries the voice, a plain sans that carries the reading, and a mono that carries labels and data. Rules divide what belongs apart; whitespace groups what belongs together.
 
-This is a deliberate rejection of the neon-on-black convention that dominates developer portfolios — a rejection of the *bright accent*, not of the dark ground. The accent is a muted blue-gray at low saturation. There is no glow, no gradient and no glassmorphism, and colour remains emphasis rather than surface. Structure is carried by whitespace and typography, never by chrome.
+The accent is kept for four things: links, the reading-progress line, focus, and the line through an alternative that was ruled out. Nothing else is red, so red always means something.
 
-There is no second theme in v1. Colour tokens are role-named, so introducing one later is a change of values rather than a rewrite. See D-034 for the reversal of the earlier light direction.
+Light only. There are no shadows, no gradients and no glassmorphism, and radii stay between 0 and 4px. Colour tokens are role-named, so a dark theme, if one is ever wanted, inverts the same tokens. D-044 records why the earlier dark identity (D-034) was replaced.
 
 ---
 
@@ -55,9 +55,9 @@ There is no second theme in v1. Colour tokens are role-named, so introducing one
 
 ## Colour Direction
 
-A neutral foundation carries the majority of the interface. Content, typography and a single controlled accent create hierarchy.
+Paper and ink carry almost the whole interface. Muted grey marks what is secondary: labels, captions, metadata. The rule colour draws structure and never carries meaning.
 
-The accent marks important interactions, selected information and moments that deserve attention. It is deliberately limited and never dominates.
+The accent, signal red, is limited to links, the reading-progress line, focus and crossed-out alternatives. It is a signal, not a surface.
 
 Large areas of saturated colour are avoided. Colour supports hierarchy and meaning, never decoration.
 
@@ -69,11 +69,13 @@ Semantic colours (success, warning, error, information) are **not defined in v1*
 
 Typography carries the platform. It should communicate confidence, clarity and sophistication, prioritizing readability while allowing strong editorial moments.
 
-A **display serif** creates the editorial voice — hero statements, section openings, project titles.
+Three roles, three families (D-044):
 
-A **body sans-serif** carries interface text, long-form reading and metadata.
+- **Display — Instrument Serif.** Titles, section headings, figures and the wordmark. Its italic marks a single word of emphasis inside a heading.
+- **Text — Geist.** Body copy, interface text and facts.
+- **Labels and data — Geist Mono.** Uppercase with +0.04em tracking, in muted grey: labels, captions, figure references.
 
-Body text prioritizes comfortable line length and never feels dense or compressed. Hierarchy comes from size, weight, line height, spacing and position — not from an accumulation of weights and styles.
+Body text prioritizes comfortable line length and never feels dense or compressed. Hierarchy comes from size, face, spacing and position — not from an accumulation of weights and styles. The scale has eight roles (D-052); its values are owned by `06_Design_System.md`.
 
 ---
 
@@ -81,11 +83,13 @@ Body text prioritizes comfortable line length and never feels dense or compresse
 
 The layout system creates structure while preserving freedom for expressive composition.
 
-**Grid** — a consistent responsive foundation for project layouts, editorial sections, navigation and responsive adaptation.
+**Grid** — twelve columns with a 24px gutter (D-044). Titles, notes, figures and decisions sit on its columns; below 900px everything stacks to one column (D-052).
 
 **Alignment** — major elements share alignment points. Intentional deviation is allowed when it strengthens composition.
 
 **Composition** — layouts balance structure and asymmetry. Not every section is a row of identical cards. Rhythm comes from variation within a consistent system.
+
+**Rules** — 1px rules divide rows; 2px ink rules open a structure, such as a facts row, the decisions, the header's base and the footer's top. Rules carry structure that spacing alone cannot; they never decorate.
 
 **Content width** — long-form content uses a controlled reading width. Large visual sections may extend beyond it when this creates meaningful impact.
 
@@ -95,7 +99,7 @@ The layout system creates structure while preserving freedom for expressive comp
 
 Spacing is part of the visual language, not a byproduct of it.
 
-Generous whitespace creates focus, hierarchy, calmness and separation between ideas. Spacing communicates relationships as clearly as borders or containers — and is preferred over both.
+Generous whitespace creates focus, hierarchy, calmness and separation between ideas. Spacing groups; rules divide. Containers and boxes are not used to group content.
 
 Major sections have enough vertical space to feel independent while maintaining a coherent rhythm.
 
@@ -107,7 +111,7 @@ Imagery reinforces the narrative rather than decorating it.
 
 **Photography** — authentic, high-quality, intentional. Generic stock photography is avoided.
 
-**Project imagery** — real interfaces, meaningful product states, diagrams, architecture, artifacts and results. Screenshots are evidence, not decoration.
+**Project imagery** — real interfaces, meaningful product states, diagrams, architecture, artifacts and results. Screenshots are evidence, not decoration. Product screens show the product's dark appearance inside a generic phone outline drawn as a 2px ink line, never a simulated device of a real brand (D-046).
 
 **Treatment** — restrained. Effects and overlays are used only when they support the narrative or improve readability.
 
@@ -129,7 +133,7 @@ It may establish hierarchy, guide attention, communicate relationships, reinforc
 
 It never exists to demonstrate technical capability. Transitions are fast enough to preserve momentum and slow enough to be perceptible.
 
-Interactive elements respond through restrained changes in position, opacity, scale or colour. Reduced-motion preferences are always respected.
+Interactive elements respond through restrained changes in position, opacity, scale or colour. Motion uses CSS transitions, scroll-driven animations and the View Transitions API only, with no library (D-048). Reduced-motion preferences are always respected.
 
 ---
 
@@ -168,10 +172,10 @@ Visual sophistication never reduces usability. Measurable targets are defined in
 - Never add decoration without purpose.
 - Never sacrifice readability for visual impact.
 - Avoid generic portfolio aesthetics.
-- Avoid gradients, glassmorphism and visual effects.
-- Prefer whitespace over borders, shadows and containers.
+- Avoid gradients, shadows, glassmorphism and visual effects.
+- Group with whitespace; divide with rules; never box content in containers.
 - Maintain strong typographic hierarchy.
-- Use the accent sparingly.
+- Keep the accent to links, reading progress, focus and crossed-out alternatives.
 - Prefer real project evidence over decorative mockups.
 - Use motion to enhance meaning, not to demonstrate ability.
 - Prefer timeless decisions over short-lived trends.

@@ -15,17 +15,17 @@ const destinations = [...primaryNav.filter((item) => item.href !== '/'), connect
 
 <BaseLayout title={ui.notFound.title} description={ui.notFound.description} noindex>
 	<section class="not-found">
-		<p class="code">{ui.notFound.code}</p>
+		<p class="code label">{ui.notFound.code}</p>
 		<h1>{ui.notFound.title}</h1>
 		<p class="lede">{ui.notFound.body}</p>
 
-		<h2 class="next-heading">{ui.notFound.nextHeading}</h2>
+		<h2 class="next-heading label">{ui.notFound.nextHeading}</h2>
 		<ul class="destinations">
 			{
 				destinations.map((item) => (
 					<li>
 						<a href={item.href}>
-							<span class="label">{item.label}</span>
+							<span class="destination">{item.label}</span>
 							<span class="marker" aria-hidden="true">
 								&rarr;
 							</span>
@@ -39,10 +39,8 @@ const destinations = [...primaryNav.filter((item) => item.href !== '/'), connect
 
 <style>
 	.not-found {
-		max-width: var(--width-standard);
-		margin-inline: auto;
-		padding-block: var(--space-9) var(--space-8);
-		padding-inline: var(--gutter);
+		padding-block: var(--space-9) var(--space-section);
+		padding-inline: var(--page-margin);
 	}
 
 	/*
@@ -78,36 +76,21 @@ const destinations = [...primaryNav.filter((item) => item.href !== '/'), connect
 		}
 	}
 
-	.code {
-		color: var(--color-text-muted);
-		font-size: var(--text-label);
-		font-weight: var(--weight-semibold);
-		letter-spacing: var(--tracking-label);
-	}
-
 	h1 {
 		max-width: var(--width-reading);
 		margin-block-start: var(--space-5);
-		font-size: var(--text-display);
-		line-height: var(--leading-display);
-		letter-spacing: var(--tracking-display);
 	}
 
 	.lede {
 		max-width: var(--width-reading);
 		margin-block-start: var(--space-5);
 		color: var(--color-text-muted);
-		font-size: var(--text-body-lg);
-		line-height: var(--leading-body-lg);
+		font-size: var(--text-lead);
+		line-height: var(--leading-lead);
 	}
 
 	.next-heading {
 		margin-block-start: var(--space-9);
-		color: var(--color-text-muted);
-		font-family: var(--font-body);
-		font-size: var(--text-label);
-		font-weight: var(--weight-semibold);
-		letter-spacing: var(--tracking-label);
 	}
 
 	.destinations {
@@ -115,11 +98,11 @@ const destinations = [...primaryNav.filter((item) => item.href !== '/'), connect
 		margin-block-start: var(--space-5);
 		padding: 0;
 		list-style: none;
-		border-block-start: 1px solid var(--color-border);
+		border-block-start: var(--rule-thick) solid var(--color-text);
 	}
 
 	.destinations li {
-		border-block-end: 1px solid var(--color-border);
+		border-block-end: var(--rule-thin) solid var(--color-rule);
 	}
 
 	/*
@@ -137,10 +120,10 @@ const destinations = [...primaryNav.filter((item) => item.href !== '/'), connect
 		transition: color var(--duration-base) var(--ease-standard);
 	}
 
-	.label {
+	.destination {
 		font-family: var(--font-display);
-		font-size: var(--text-h2);
-		line-height: var(--leading-h2);
+		font-size: var(--text-item);
+		line-height: var(--leading-item);
 		letter-spacing: var(--tracking-heading);
 		transition: transform var(--duration-base) var(--ease-standard);
 	}
@@ -151,13 +134,15 @@ const destinations = [...primaryNav.filter((item) => item.href !== '/'), connect
 		transition: transform var(--duration-base) var(--ease-standard);
 	}
 
-	.destinations a:hover {
-		color: var(--color-accent);
-	}
+	@media (hover: hover) and (pointer: fine) {
+		.destinations a:hover {
+			color: var(--color-accent);
+		}
 
-	.destinations a:hover .label,
-	.destinations a:hover .marker {
-		transform: translateX(var(--space-2));
+		.destinations a:hover .destination,
+		.destinations a:hover .marker {
+			transform: translateX(var(--space-2));
+		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
@@ -169,9 +154,9 @@ const destinations = [...primaryNav.filter((item) => item.href !== '/'), connect
 			animation-delay: 0s;
 		}
 
-		.destinations a:hover .label,
-		.destinations a:hover .marker {
-			transform: none;
+		.destinations a .destination,
+		.destinations a .marker {
+			transform: none !important;
 		}
 	}
 </style>
