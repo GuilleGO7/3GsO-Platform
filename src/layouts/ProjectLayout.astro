@@ -46,6 +46,8 @@ const countedDate = new Intl.DateTimeFormat('en-GB', {
 });
 
 const full = data.depth === 'full' ? data : undefined;
+/* Only whole numbers count up (D-053); anything else is shown as written. */
+const countable = (value: string) => /^\d+$/.test(value);
 /* The cover is Fig. 1, so a figure at index i is Fig. i + 2. */
 const figureNumber = (index: number) => index + 2;
 ---
@@ -126,15 +128,15 @@ const figureNumber = (index: number) => index + 2;
 						</div>
 					</div>
 
-					<section class="decisions" aria-labelledby="decisions-heading">
-						<div class="grid">
-							<h2 id="decisions-heading" class="section-heading">
+					<section class="decisions" aria-labelledby="decisions-heading" data-motion>
+						<div class="grid" data-reveal>
+							<h2 id="decisions-heading" class="section-heading struck">
 								<Emphasis {...t.decisionsHeading} />
 							</h2>
 						</div>
 						<ol class="decision-list">
 							{full.decisions.map((decision) => (
-								<li class="decision grid">
+								<li class="decision grid" data-reveal>
 									<p class="decision-ref label">
 										{decision.figures
 											?.map((n) => `${t.figure} ${n}`)
@@ -161,11 +163,16 @@ const figureNumber = (index: number) => index + 2;
 								<Emphasis {...t.standingHeading} />
 							</h2>
 						</div>
-						<dl class="figures-list row-list">
+						<dl class="figures-list row-list" data-reveal>
 							{full.standing.figures.map((figure) => (
 								<div>
 									<dt class="label">{figure.label}</dt>
-									<dd class="figure">{figure.value}</dd>
+									<dd
+										class:list={['figure', { count: countable(figure.value) }]}
+										style={countable(figure.value) ? `--to: ${figure.value}` : undefined}
+									>
+										{figure.value}
+									</dd>
 								</div>
 							))}
 							<div>
@@ -513,8 +520,26 @@ const figureNumber = (index: number) => index + 2;
 		border-block-start: var(--rule-thin) solid var(--color-rule);
 	}
 
+	/*
+	 * The 2px ink rule above the list is drawn by the list itself, over the
+	 * first row's transparent border, so it can be drawn on its own (D-053).
+	 */
+	.decision-list {
+		position: relative;
+	}
+
+	.decision-list::before {
+		content: '';
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline: 0;
+		block-size: var(--rule-thick);
+		background-color: var(--color-text);
+		transform-origin: 0 50%;
+	}
+
 	.decision:first-child {
-		border-block-start: var(--rule-thick) solid var(--color-text);
+		border-block-start: var(--rule-thick) solid transparent;
 	}
 
 	.decision-ref:empty {
@@ -539,11 +564,37 @@ const figureNumber = (index: number) => index + 2;
 		color: var(--color-text-muted);
 	}
 
-	/* The line through an alternative is one of the accent's four uses (D-044). */
-	.alternative s {
-		text-decoration-line: line-through;
-		text-decoration-color: var(--color-accent);
-		text-decoration-thickness: var(--rule-thick);
+	/*
+	 * The line through an alternative (D-044), and through the emphasised
+	 * words of the decisions heading at 3px (D-053). Painted as a
+	 * background, not a text decoration, so it can be drawn from the left
+	 * across every line the words wrap onto: with slice, background-size
+	 * runs along the lines in order. The single-colour gradient is a flat
+	 * fill, not a visible gradient.
+	 */
+	.alternative s,
+	.struck :global(em) {
+		--strike: var(--rule-thick);
+		text-decoration: none;
+		background-image: linear-gradient(var(--color-accent), var(--color-accent));
+		background-repeat: no-repeat;
+		background-position: 0 46%;
+		background-size: 100% var(--strike);
+		box-decoration-break: slice;
+	}
+
+	.struck :global(em) {
+		--strike: var(--rule-drawn);
+		background-position: 0 50%;
+	}
+
+	/* Forced colours drop background images; the struck text keeps its line. */
+	@media (forced-colors: active) {
+		.alternative s,
+		.struck :global(em) {
+			background-image: none;
+			text-decoration: line-through;
+		}
 	}
 
 	@media (min-width: 900px) {
@@ -561,6 +612,78 @@ const figureNumber = (index: number) => index + 2;
 
 		.decision-ref:empty {
 			display: block;
+		}
+	}
+
+	/*
+	 * Once, on first view (D-053): the heading's strike is drawn; the rule
+	 * draws from the left as the first row arrives; each row rises, 350ms
+	 * after the one entering with it, and then its alternative is struck
+	 * through while it turns from ink to muted.
+	 */
+	.decision {
+		--row-delay: calc(var(--order, 0) * var(--stagger-row));
+	}
+
+	:global(html.motion) .decision:not(.is-in) {
+		opacity: 0;
+	}
+
+	:global(html.motion) .decision.is-in {
+		--rise: var(--rise-row);
+		animation: project-rise var(--duration-reveal) var(--ease-out-strong) var(--row-delay)
+			backwards;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:global(html.motion) .grid:not(.is-in) > .struck :global(em) {
+			background-size: 0% var(--strike);
+		}
+
+		:global(html.motion) .grid.is-in > .struck :global(em) {
+			animation: strike-draw var(--duration-draw) var(--ease-in-out-strong) backwards;
+		}
+
+		:global(html.motion) .decision-list:not(:has(> .decision.is-in))::before {
+			transform: scaleX(0);
+		}
+
+		:global(html.motion) .decision-list:has(> .decision.is-in)::before {
+			animation: rule-draw var(--duration-reveal) var(--ease-in-out-strong) backwards;
+		}
+
+		:global(html.motion) .decision.is-in .alternative {
+			animation: alternative-mute var(--duration-draw) var(--ease-standard)
+				calc(var(--row-delay) + var(--duration-reveal) * 0.6) backwards;
+		}
+
+		:global(html.motion) .decision.is-in .alternative s {
+			animation: strike-draw var(--duration-draw) var(--ease-in-out-strong)
+				calc(var(--row-delay) + var(--duration-reveal) * 0.6) backwards;
+		}
+	}
+
+	@keyframes rule-draw {
+		from {
+			transform: scaleX(0);
+		}
+	}
+
+	@keyframes strike-draw {
+		from {
+			background-size: 0% var(--strike);
+		}
+	}
+
+	@keyframes alternative-mute {
+		from {
+			color: var(--color-text);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:global(html.motion) .decision.is-in {
+			animation: motion-fade var(--duration-base) var(--ease-standard) backwards;
 		}
 	}
 
@@ -583,6 +706,52 @@ const figureNumber = (index: number) => index + 2;
 	.figure-date {
 		font-size: var(--text-item);
 		line-height: var(--leading-item);
+	}
+
+	/*
+	 * The figures count up from zero once, on first view (D-053). The real
+	 * number stays in the DOM for screen readers, search and visitors
+	 * without JavaScript; it is made transparent and overlaid by a counter
+	 * driven by a registered integer, whose alternative text is empty, so
+	 * nothing is read twice and the layout never moves. Browsers without
+	 * empty alternative text, and reduced motion, show the number as is.
+	 */
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (content: 'x' / '') {
+			:global(html.motion) .count {
+				position: relative;
+				color: transparent;
+			}
+
+			:global(html.motion) .count::after {
+				--count: var(--to);
+				content: counter(count) / '';
+				counter-reset: count var(--count);
+				position: absolute;
+				inset: 0;
+				color: var(--color-text);
+			}
+
+			:global(html.motion) .figures-list:not(.is-in) .count::after {
+				--count: 0;
+			}
+
+			:global(html.motion) .figures-list.is-in .count::after {
+				animation: count-up var(--duration-count) var(--ease-out-strong) backwards;
+			}
+		}
+	}
+
+	@property --count {
+		syntax: '<integer>';
+		inherits: false;
+		initial-value: 0;
+	}
+
+	@keyframes count-up {
+		from {
+			--count: 0;
+		}
 	}
 
 	.standing-text {
