@@ -100,6 +100,38 @@ const sizes = band ? '(min-width: 1200px) 320px, 282px' : '282px';
 		position: relative;
 	}
 
+	/*
+	 * Hover, for a precise pointer (D-053): the phone lifts, the screen
+	 * zooms inside its frame and the caption darkens. No shadow.
+	 */
+	.phone {
+		transition: transform var(--duration-base) var(--ease-out-strong);
+	}
+
+	.screen-zoom {
+		transition: transform var(--duration-slow) var(--ease-out-strong);
+	}
+
+	figcaption {
+		transition: color var(--duration-base) var(--ease-standard);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.phone:hover figcaption {
+			color: var(--color-text);
+		}
+	}
+
+	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+		.phone:hover {
+			transform: translateY(calc(-1 * var(--nudge)));
+		}
+
+		.phone:hover .screen-zoom {
+			transform: scale(var(--zoom-hover));
+		}
+	}
+
 	.screen {
 		display: block;
 		inline-size: var(--phone-width);

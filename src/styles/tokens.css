@@ -90,6 +90,13 @@
 	--tracking-normal: 0;
 	--tracking-label: 0.04em;
 
+	/*
+	 * Where a drawn underline hangs from, below the middle of a Geist line
+	 * box: set so it lands where the text decoration it replaced did
+	 * (measured 2026-12-12, Chromium, 17px).
+	 */
+	--baseline-drop: 0.3em;
+
 	/* Line lengths for running text, in the face that sets them. */
 	--measure-lead: 42ch;
 	--measure-reason: 44ch;

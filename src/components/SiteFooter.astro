@@ -27,7 +27,7 @@ const items = [...primaryNav.filter((item) => item.href !== '/'), connectNav];
 			<span class="name">{profile.name}</span>
 		</a>
 
-		<nav aria-label={ui.footerNavLabel}>
+		<nav aria-label={ui.footerNavLabel} data-motion>
 			<ul>
 				{
 					items.map((item) => (
@@ -36,7 +36,7 @@ const items = [...primaryNav.filter((item) => item.href !== '/'), connectNav];
 								href={item.href}
 								aria-current={isCurrent(path, item.href) ? 'page' : undefined}
 							>
-								{item.label}
+								<span class="nav-label">{item.label}</span>
 							</a>
 						</li>
 					))
@@ -46,7 +46,7 @@ const items = [...primaryNav.filter((item) => item.href !== '/'), connectNav];
 	</div>
 
 	<div class="row secondary">
-		<a class="email" href={`mailto:${profile.email}`}>{profile.email}</a>
+		<a class="email" href={`mailto:${profile.email}`} data-motion>{profile.email}</a>
 
 		<ul class="meta">
 			{
@@ -169,20 +169,110 @@ const items = [...primaryNav.filter((item) => item.href !== '/'), connectNav];
 		font-size: var(--text-body);
 		line-height: var(--leading-body);
 		text-decoration: none;
-		text-underline-offset: var(--underline-offset);
-		text-decoration-thickness: var(--underline-current);
 	}
 
-	nav a[aria-current='page'] {
-		text-decoration-line: underline;
-		text-decoration-color: var(--color-accent);
+	/*
+	 * The underline is drawn, not decorated, so it can grow from the left
+	 * on hover (D-053). It hangs --underline-offset below the baseline, as
+	 * the text decoration did. The current destination keeps it drawn.
+	 */
+	.nav-label {
+		position: relative;
+	}
+
+	.nav-label::after {
+		content: '';
+		position: absolute;
+		inset-inline: 0;
+		inset-block-start: calc(50% + var(--baseline-drop) + var(--underline-offset));
+		block-size: var(--underline-current);
+		background-color: var(--color-accent);
+		transform: scaleX(0);
+		transform-origin: 0 50%;
+		transition: transform var(--duration-base) var(--ease-out-strong);
+	}
+
+	nav a[aria-current='page'] .nav-label::after {
+		transform: none;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		nav a:hover .nav-label::after {
+			transform: none;
+		}
+	}
+
+	/* Reduced motion: the underline fades in at full length. */
+	@media (prefers-reduced-motion: reduce) {
+		.nav-label::after {
+			transform: none;
+			opacity: 0;
+			transition: opacity var(--duration-base) var(--ease-standard);
+		}
+
+		nav a[aria-current='page'] .nav-label::after {
+			opacity: 1;
+		}
+	}
+
+	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+		nav a:hover .nav-label::after {
+			opacity: 1;
+		}
 	}
 
 	.email {
+		position: relative;
 		font-family: var(--font-mono);
 		font-size: var(--text-small);
 		line-height: var(--leading-small);
 		overflow-wrap: anywhere;
+		transition:
+			color var(--duration-fast) var(--ease-standard),
+			transform var(--duration-fast) var(--ease-standard);
+	}
+
+	/*
+	 * An accent underline that grows from the left on hover (D-053), over
+	 * the resting one, which base.css sets 0.2em below the baseline.
+	 */
+	.email::after {
+		content: '';
+		position: absolute;
+		inset-inline: 0;
+		inset-block-start: calc(50% + var(--baseline-drop) + 0.2em);
+		block-size: var(--underline-current);
+		background-color: var(--color-accent);
+		transform: scaleX(0);
+		transform-origin: 0 50%;
+		transition: transform var(--duration-base) var(--ease-out-strong);
+	}
+
+	/* A press, for touch as well as pointers. */
+	@media (prefers-reduced-motion: no-preference) {
+		.email:active {
+			transform: scale(var(--press));
+		}
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.email:hover::after {
+			transform: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.email::after {
+			transform: none;
+			opacity: 0;
+			transition: opacity var(--duration-base) var(--ease-standard);
+		}
+	}
+
+	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+		.email:hover::after {
+			opacity: 1;
+		}
 	}
 
 	.meta a,

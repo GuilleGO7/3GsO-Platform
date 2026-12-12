@@ -35,7 +35,7 @@ const items = [...primaryNav.filter((item) => item.href !== '/'), connectNav];
 			<span class="name">{profile.name}</span>
 		</a>
 
-		<nav aria-label={ui.primaryNavLabel}>
+		<nav aria-label={ui.primaryNavLabel} data-motion>
 			<ul>
 				{
 					items.map((item) => (
@@ -44,7 +44,7 @@ const items = [...primaryNav.filter((item) => item.href !== '/'), connectNav];
 								href={item.href}
 								aria-current={isCurrent(path, item.href) ? 'page' : undefined}
 							>
-								{item.label}
+								<span class="nav-label">{item.label}</span>
 							</a>
 						</li>
 					))
@@ -112,15 +112,58 @@ const items = [...primaryNav.filter((item) => item.href !== '/'), connectNav];
 		font-size: var(--text-body);
 		line-height: var(--leading-body);
 		text-decoration: none;
-		text-underline-offset: var(--underline-offset);
-		text-decoration-thickness: var(--underline-current);
 		transition: color var(--duration-fast) var(--ease-standard);
 	}
 
 	/* The current destination is marked by an accent underline, not by colour alone. */
-	nav a[aria-current='page'] {
-		text-decoration-line: underline;
-		text-decoration-color: var(--color-accent);
+	/*
+	 * The underline is drawn, not decorated, so it can grow from the left
+	 * on hover (D-053). It hangs --underline-offset below the baseline, as
+	 * the text decoration did. The current destination keeps it drawn.
+	 */
+	.nav-label {
+		position: relative;
+	}
+
+	.nav-label::after {
+		content: '';
+		position: absolute;
+		inset-inline: 0;
+		inset-block-start: calc(50% + var(--baseline-drop) + var(--underline-offset));
+		block-size: var(--underline-current);
+		background-color: var(--color-accent);
+		transform: scaleX(0);
+		transform-origin: 0 50%;
+		transition: transform var(--duration-base) var(--ease-out-strong);
+	}
+
+	nav a[aria-current='page'] .nav-label::after {
+		transform: none;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		nav a:hover .nav-label::after {
+			transform: none;
+		}
+	}
+
+	/* Reduced motion: the underline fades in at full length. */
+	@media (prefers-reduced-motion: reduce) {
+		.nav-label::after {
+			transform: none;
+			opacity: 0;
+			transition: opacity var(--duration-base) var(--ease-standard);
+		}
+
+		nav a[aria-current='page'] .nav-label::after {
+			opacity: 1;
+		}
+	}
+
+	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+		nav a:hover .nav-label::after {
+			opacity: 1;
+		}
 	}
 
 	@media (hover: hover) and (pointer: fine) {
