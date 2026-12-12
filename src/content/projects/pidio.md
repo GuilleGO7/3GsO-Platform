@@ -31,6 +31,8 @@ figures:
     alt: "Pidio's search screen in dark mode, filtered to the Chamberí neighbourhood, led by Jingping E Hijo with a 9.3 score."
     caption: Search by neighbourhood
     note: "If you would say “I had dinner in X”, X is a neighbourhood."
+    # The "En Chamberí" chip, in pixels of the 1170 × 2402 screenshot.
+    pointer: [60, 300, 410, 382]
   - image: ../../assets/images/pidio/pidio-hundred-oscuro.jpg
     alt: "Pidio's page for Hundred in dark mode with a single rated dish, Singular Burguer, and no ranking."
     caption: One dish rated, no ranking yet

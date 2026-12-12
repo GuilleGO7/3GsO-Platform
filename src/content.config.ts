@@ -95,6 +95,13 @@ const projects = defineCollection({
 						caption: z.string(),
 						/** The margin note beside the figures. */
 						note: z.string(),
+						/**
+						 * What the note points at (D-053): [x1, y1, x2, y2] in
+						 * source-image pixels. An arrow runs from the note to
+						 * the left of this box. First figure only, the one whose
+						 * note sits level with it.
+						 */
+						pointer: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional(),
 					}),
 				)
 				.min(1),
@@ -126,6 +133,15 @@ const projects = defineCollection({
 			if (project.depth !== 'full') return;
 			/* The cover is Fig. 1, so the last figure is Fig. figures.length + 1. */
 			const last = project.figures.length + 1;
+			project.figures.forEach((figure, index) => {
+				if (index > 0 && figure.pointer) {
+					ctx.addIssue({
+						code: 'custom',
+						path: ['figures', index, 'pointer'],
+						message: 'Only the first figure can carry a pointer',
+					});
+				}
+			});
 			project.decisions.forEach((decision, index) => {
 				for (const n of decision.figures ?? []) {
 					if (n > last) {

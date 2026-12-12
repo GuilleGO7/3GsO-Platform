@@ -2,7 +2,8 @@
 /**
  * A project page, at either depth (D-011), in the fixed anatomy of D-045:
  *
- *   title block with Fig. 1 → facts row → figures with margin notes →
+ *   title block with Fig. 1 → facts row → figures with margin notes, on
+ *   a full-bleed ink band (D-053) →
  *   decisions beside the alternatives they ruled out → where it stands →
  *   case close
  *
@@ -15,6 +16,7 @@
  */
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
+import Annotation from '../components/Annotation.astro';
 import Emphasis from '../components/Emphasis.astro';
 import PhoneFigure from '../components/PhoneFigure.astro';
 import ProjectTitle from '../components/ProjectTitle.astro';
@@ -92,7 +94,7 @@ const figureNumber = (index: number) => index + 2;
 		{
 			full ? (
 				<>
-					<div class="figures grid">
+					<div class="figures grid" data-reveal data-motion>
 						<ul class="notes">
 							{full.figures.map((figure, index) => (
 								<li>
@@ -100,6 +102,14 @@ const figureNumber = (index: number) => index + 2;
 										{t.figure} {figureNumber(index)}
 									</span>{' '}
 									· {figure.note}
+									{figure.pointer && (
+										<Annotation
+											kind="arrow"
+											box={figure.pointer}
+											width={figure.image.width}
+											height={figure.image.height}
+										/>
+									)}
 								</li>
 							))}
 						</ul>
@@ -110,6 +120,7 @@ const figureNumber = (index: number) => index + 2;
 									alt={figure.alt}
 									caption={figure.caption}
 									number={figureNumber(index)}
+									band
 								/>
 							))}
 						</div>
@@ -340,12 +351,34 @@ const figureNumber = (index: number) => index + 2;
 	}
 
 	/* ---------------------------------------------------------------
-	 * Figures with margin notes
+	 * Figures with margin notes, on the ink band (D-053)
+	 *
+	 * Full bleed: the band cancels the page margin and restores it inside,
+	 * so its grid lines up with the page. Inside it the inverse tokens
+	 * stand in for bg, text and muted, so notes, captions and the phone
+	 * outline need no variants of their own. It is a surface, not a box
+	 * around content: no border, no radius.
 	 * --------------------------------------------------------------- */
 
 	.figures {
+		--color-bg: var(--color-inverse-bg);
+		--color-text: var(--color-inverse-text);
+		--color-text-muted: var(--color-inverse-muted);
+		/* For the arrow: where the figure row starts, from the notes' start. */
+		--figure-start: calc((100cqi - 11 * var(--grid-gutter)) / 12 * 3 + 3 * var(--grid-gutter));
+		container-type: inline-size;
 		margin-block-start: var(--space-section);
+		margin-inline: calc(-1 * var(--page-margin));
+		padding: var(--space-9) var(--page-margin);
 		row-gap: var(--space-7);
+		background-color: var(--color-bg);
+		color: var(--color-text);
+	}
+
+	@media (min-width: 1200px) {
+		.figures {
+			--phone-width: var(--phone-width-band);
+		}
 	}
 
 	.notes {
@@ -366,19 +399,89 @@ const figureNumber = (index: number) => index + 2;
 		color: var(--color-text);
 	}
 
+	.notes li {
+		position: relative;
+	}
+
 	.figure-row {
 		display: flex;
 		flex-wrap: wrap;
+		align-items: flex-start;
 		gap: var(--space-figures);
 	}
 
 	@media (min-width: 900px) {
 		.grid > .notes {
 			grid-column: 1 / 4;
+			/* Room beside the notes for the arrow. */
+			max-inline-size: min(var(--measure-note), 100% - var(--space-7));
 		}
 
 		.grid > .figure-row {
 			grid-column: 4 / 13;
+		}
+	}
+
+	/* Side by side from --bp-lg: the second figure sits lower. */
+	@media (min-width: 1200px) {
+		.figure-row > :global(.phone:nth-child(2)) {
+			margin-block-start: var(--figure-offset);
+		}
+	}
+
+	/*
+	 * Once, on first view (D-053): the band opens from an inset clip, the
+	 * phones rise from a tilt 200ms apart, then the arrow is drawn from the
+	 * note to what it describes (Annotation).
+	 */
+	.figures {
+		--arrow-delay: calc(2 * var(--stagger-figure) + var(--duration-entrance));
+	}
+
+	:global(html.motion) .figures:not(.is-in) .figure-row > :global(.phone) {
+		opacity: 0;
+	}
+
+	:global(html.motion) .figures.is-in .figure-row > :global(.phone) {
+		animation: band-phone var(--duration-entrance) var(--ease-out-strong) var(--stagger-figure)
+			backwards;
+	}
+
+	:global(html.motion) .figures.is-in .figure-row > :global(.phone:nth-child(2)) {
+		animation-delay: calc(2 * var(--stagger-figure));
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:global(html.motion) .figures:not(.is-in) {
+			clip-path: inset(var(--band-inset));
+		}
+
+		:global(html.motion) .figures.is-in {
+			animation: band-open var(--duration-reveal) var(--ease-in-out-strong) backwards;
+		}
+	}
+
+	@keyframes band-open {
+		from {
+			clip-path: inset(var(--band-inset));
+		}
+
+		to {
+			clip-path: inset(0);
+		}
+	}
+
+	@keyframes band-phone {
+		from {
+			opacity: 0;
+			transform: translateY(var(--rise-band)) rotate(var(--tilt-figure));
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:global(html.motion) .figures.is-in .figure-row > :global(.phone),
+		:global(html.motion) .figures.is-in .figure-row > :global(.phone:nth-child(2)) {
+			animation: motion-fade var(--duration-base) var(--ease-standard) backwards;
 		}
 	}
 

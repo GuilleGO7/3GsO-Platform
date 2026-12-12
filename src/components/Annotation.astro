@@ -10,16 +10,23 @@
  *   leader   a line from that loop, along the empty row at `leaderY`, out
  *            of the phone to a mono label on its left. It shows only from
  *            --bp-lg, where there is room for the label beside Fig. 1.
+ *   arrow    from a margin note to the left of `box` in the figure beside
+ *            it, ending just outside the phone, so it runs on the band's
+ *            ink only (accent 3.41:1, graphics). Placed inside the note;
+ *            the parent sets --figure-start, the distance from the note's
+ *            start to the figure's. It shows from --bp-md.
  *
  * Where an accent stroke crosses the screenshot it runs over a paper halo,
  * which keeps it above 3:1 against the dark screen.
  *
- * The overlay has the image's own proportions, so it scales evenly and
- * its strokes can be drawn with stroke-dashoffset. Stroke widths are set
- * in source pixels through --mark-scale, for Fig. 1's --phone-width.
+ * The ellipse and leader overlays have the image's own proportions, so
+ * they scale evenly and their strokes can be drawn with stroke-dashoffset.
+ * Stroke widths are set in source pixels through --mark-scale, for
+ * Fig. 1's --phone-width. The arrow stretches with the layout, so it keeps
+ * its stroke with non-scaling-stroke and is drawn by a clip from the left.
  */
 interface Props {
-	kind: 'ellipse' | 'leader';
+	kind: 'ellipse' | 'leader' | 'arrow';
 	/** [x1, y1, x2, y2] in source-image pixels. */
 	box: [number, number, number, number];
 	/** Source-image size, for the viewBox. */
@@ -74,10 +81,21 @@ const endX = fixed((-OUTSIDE * width) / PHONE_WIDTH);
 const leader = `M${fixed(sx)} ${fixed(sy)}C${fixed(sx - 6)} ${fixed(sy + (leaderY - sy) * 0.7)} ${fixed(sx - 22)} ${leaderY} ${fixed(sx - 70)} ${leaderY}L${endX} ${leaderY}`;
 const viewBox = `0 0 ${width} ${height}`;
 const scale = `--mark-scale: ${fixed(width / PHONE_WIDTH)}`;
+/* The arrow lands level with the middle of the box, as a share of the image width. */
+const target = `--target-y: ${Math.round((cy / width) * 10000) / 10000}`;
 ---
 
 {
-	kind === 'ellipse' ? (
+	kind === 'arrow' ? (
+		<span class="arrow" style={target} aria-hidden="true">
+			<svg class="arrow-line" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+				<path d="M0 0C55 0 40 100 100 100" />
+			</svg>
+			<svg class="arrow-head" viewBox="0 0 12 12" focusable="false">
+				<path d="M3 2L10 6L3 10" />
+			</svg>
+		</span>
+	) : kind === 'ellipse' ? (
 		<svg class="mark ellipse" viewBox={viewBox} style={scale} aria-hidden="true" focusable="false">
 			<path class="halo" d={loop} pathLength="1" />
 			<path class="stroke" d={loop} pathLength="1" />
@@ -146,9 +164,61 @@ const scale = `--mark-scale: ${fixed(width / PHONE_WIDTH)}`;
 		pointer-events: none;
 	}
 
+	/*
+	 * The arrow starts beside the note's first line and ends 4px left of
+	 * the phone's outline, level with the box, arriving horizontally.
+	 */
+	.arrow {
+		position: absolute;
+		inset-inline-start: calc(100% + var(--space-2));
+		inset-block-start: calc(var(--leading-small) * 0.5em);
+		inline-size: calc(var(--figure-start) - 100% - var(--space-2) - var(--space-1));
+		block-size: calc(
+			var(--rule-thick) + var(--phone-padding) + var(--phone-width) * var(--target-y) -
+				var(--leading-small) * 0.5em
+		);
+		pointer-events: none;
+	}
+
+	.arrow svg {
+		position: absolute;
+		overflow: visible;
+		fill: none;
+		stroke: var(--color-accent);
+		stroke-width: var(--rule-drawn);
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.arrow path {
+		vector-effect: non-scaling-stroke;
+	}
+
+	.arrow-line {
+		inset: 0;
+		inline-size: 100%;
+		max-inline-size: none;
+		block-size: 100%;
+	}
+
+	.arrow-head {
+		inset-inline-end: 0;
+		inset-block-end: 0;
+		inline-size: var(--space-3);
+		block-size: var(--space-3);
+		translate: 0 50%;
+	}
+
 	.leader,
-	.leader-label {
+	.leader-label,
+	.arrow {
 		display: none;
+	}
+
+	@media (min-width: 900px) {
+		.arrow {
+			display: block;
+		}
 	}
 
 	@media (min-width: 1200px) {
@@ -178,6 +248,29 @@ const scale = `--mark-scale: ${fixed(width / PHONE_WIDTH)}`;
 			calc(var(--mark-delay, 0ms) + 2 * var(--duration-draw)) backwards;
 	}
 
+	/*
+	 * The arrow, once its band is revealed (D-053): wiped in from the left
+	 * after the phones land. The parent sets --arrow-delay.
+	 */
+	:global(html.motion [data-reveal]:not(.is-in)) .arrow {
+		clip-path: inset(calc(-1 * var(--space-2)) calc(100% + var(--space-2)) calc(-1 * var(--space-2)) calc(-1 * var(--space-2)));
+	}
+
+	:global(html.motion .is-in) .arrow {
+		animation: arrow-draw var(--duration-draw) var(--ease-in-out-strong) var(--arrow-delay, 0ms)
+			backwards;
+	}
+
+	@keyframes arrow-draw {
+		from {
+			clip-path: inset(calc(-1 * var(--space-2)) calc(100% + var(--space-2)) calc(-1 * var(--space-2)) calc(-1 * var(--space-2)));
+		}
+
+		to {
+			clip-path: inset(calc(-1 * var(--space-2)));
+		}
+	}
+
 	@keyframes mark-draw {
 		from {
 			stroke-dashoffset: 1;
@@ -187,6 +280,15 @@ const scale = `--mark-scale: ${fixed(width / PHONE_WIDTH)}`;
 	@media (prefers-reduced-motion: reduce) {
 		:global(html.motion) .mark path,
 		:global(html.motion) .leader-label {
+			animation: motion-fade var(--duration-base) var(--ease-standard) backwards;
+		}
+
+		:global(html.motion [data-reveal]:not(.is-in)) .arrow {
+			clip-path: none;
+			opacity: 0;
+		}
+
+		:global(html.motion .is-in) .arrow {
 			animation: motion-fade var(--duration-base) var(--ease-standard) backwards;
 		}
 	}

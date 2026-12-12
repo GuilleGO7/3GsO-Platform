@@ -1,7 +1,8 @@
 ---
 /**
- * A product screenshot inside a generic phone outline (D-046): a 2px ink
- * line around the screen, never a simulated device of a real brand. The outline is a drawn illustration, exempt
+ * A product screenshot inside a generic phone outline (D-046): a 2px line
+ * in the text colour of its surface, ink on paper and paper on the
+ * figures band (D-053), never a simulated device of a real brand. The outline is a drawn illustration, exempt
  * from the interface radii (D-052). Its geometry lives in tokens.css.
  *
  * The screen sits in a frame that clips to the screen radius, so the
@@ -21,6 +22,8 @@ interface Props {
 	number: number;
 	/** Above the fold: load at once rather than lazily. */
 	eager?: boolean;
+	/** In the figures band, which widens the phone from --bp-lg (D-053). */
+	band?: boolean;
 	/** Reveals the screenshot top-down on load (D-053). The parent sets --reveal-delay. */
 	reveal?: boolean;
 	/** A drawn mark: a loop around `box`, and from --bp-lg a leader to `label`. */
@@ -31,7 +34,11 @@ interface Props {
 	};
 }
 
-const { image, alt, caption, number, eager = false, reveal = false, mark } = Astro.props;
+const { image, alt, caption, number, eager = false, band = false, reveal = false, mark } =
+	Astro.props;
+/* Image candidates follow --phone-width and, in the band, --phone-width-band. */
+const widths = band ? [282, 320, 564, 640, 846, 960] : [282, 564, 846];
+const sizes = band ? '(min-width: 1200px) 320px, 282px' : '282px';
 ---
 
 <figure class:list={['phone', { reveal }]}>
@@ -42,8 +49,8 @@ const { image, alt, caption, number, eager = false, reveal = false, mark } = Ast
 					class="screen"
 					src={image}
 					alt={alt}
-					widths={[282, 564, 846]}
-					sizes="282px"
+					widths={widths}
+					sizes={sizes}
 					loading={eager ? 'eager' : 'lazy'}
 					fetchpriority={eager ? 'high' : undefined}
 				/>
