@@ -255,16 +255,36 @@ hr {
 }
 
 /* ---------------------------------------------------------------
- * Reduced motion (D-048)
+ * Motion (D-048, D-053)
+ *
+ * Entrance starting states are written under html.motion, a class an
+ * inline script in <head> sets only where IntersectionObserver exists
+ * (BaseLayout). Without JavaScript, or if the script fails, every
+ * element is in its final state.
+ *
+ * The one fade the reduced variants share.
+ * --------------------------------------------------------------- */
+
+@keyframes motion-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+/* ---------------------------------------------------------------
+ * Reduced motion (D-048, D-053)
  *
  * Honoured globally. No information is ever conveyed by motion alone, so
- * removing it costs nothing.
+ * removing it costs nothing. An element marked data-motion, and
+ * everything inside it, declares its own reduced variant: an opacity
+ * fade of --duration-base, with no transform, clip or drawing. The
+ * global rule leaves those to it.
  * --------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-	*,
-	*::before,
-	*::after {
+	:not([data-motion], [data-motion] *),
+	:not([data-motion], [data-motion] *)::before,
+	:not([data-motion], [data-motion] *)::after {
 		animation-duration: 0.01ms !important;
 		animation-iteration-count: 1 !important;
 		transition-duration: 0.01ms !important;

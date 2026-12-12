@@ -31,6 +31,19 @@
 	--color-accent: #C4321E;
 	--color-accent-contrast: #F3F0E8;
 
+	/*
+	 * The inverse surface: the figures band of a project page (D-053).
+	 * Inside the band these are mapped onto bg, text and text-muted, so
+	 * components need no inverse variants. Measured on inverse-bg:
+	 *
+	 *   inverse-text    16.45:1   AAA
+	 *   inverse-muted    7.55:1   AAA  — notes and captions
+	 *   accent           3.41:1   graphics only, never text
+	 */
+	--color-inverse-bg: #121212;
+	--color-inverse-text: #F3F0E8;
+	--color-inverse-muted: #A9A49A;
+
 	/* ---------------------------------------------------------------
 	 * Typography (D-044, D-052)
 	 *
@@ -146,6 +159,8 @@
 	--rule-thick: 2px;
 	--underline-current: 1.5px;
 	--underline-offset: 5px;
+	/* Drawn marks: the title underline, drawn strikes, annotations (D-053). */
+	--rule-drawn: 3px;
 	--radius-sm: 4px;
 
 	/* ---------------------------------------------------------------
@@ -158,17 +173,54 @@
 	--phone-padding: 7px;
 	--phone-radius: 46px;
 	--phone-screen-radius: 37px;
+	/* In the figures band from --bp-lg, where two fit side by side (D-053). */
+	--phone-width-band: 320px;
+	/* The second figure in the band sits this much lower. */
+	--figure-offset: 3.5rem;
 
 	/* ---------------------------------------------------------------
-	 * Motion (D-048)
+	 * Motion (D-048, D-053)
+	 *
+	 * Every entrance runs once per page load. Distances sit on the 4px
+	 * base; they are motion, not spacing, so they are not spacing steps.
 	 * --------------------------------------------------------------- */
 
 	--duration-fast: 120ms;
 	--duration-base: 200ms;
 	--duration-slow: 320ms;
+	/* Title words; the phone of Fig. 1. */
+	--duration-entrance: 900ms;
+	/* Rows, the lead, the band opening. */
+	--duration-reveal: 700ms;
+	/* Underlines, strikes, annotations. */
+	--duration-draw: 600ms;
+	/* The standing figures counting up. */
+	--duration-count: 1600ms;
+
+	--stagger-word: 60ms;
+	--stagger-figure: 200ms;
+	--stagger-row: 350ms;
+
 	--ease-standard: cubic-bezier(0.2, 0, 0, 1);
 	--ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+	/* Overshoots, then settles: the title words. */
+	--ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+	/* Slow in, slow out, no overshoot: the clip reveals. */
+	--ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+
 	--nudge: 8px;
+	--rise-text: var(--space-3); /* 12px */
+	--rise-row: 1.75rem; /* 28px */
+	--rise-figure: var(--space-7); /* 48px */
+	--rise-band: 5rem; /* 80px */
+	--word-start: 70%;
+	--tilt-word: 7deg;
+	--tilt-figure: 3deg;
+	--pop-from: 0.6;
+	--pop-peak: 1.12;
+	--zoom-hover: 1.04;
+	--press: 0.97;
+	--band-inset: 10% 6%;
 }
 
 /* Desktop distances from md upward (--bp-md). */

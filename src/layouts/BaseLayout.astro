@@ -28,6 +28,8 @@ interface Props {
 	noindex?: boolean;
 	/** Shows the reading-progress line in the header. Project pages only (D-044). */
 	progress?: boolean;
+	/** Runs the entrance motion of D-053: the gate in <head> and the reveal observer. */
+	motion?: boolean;
 }
 
 const {
@@ -38,6 +40,7 @@ const {
 	type = 'website',
 	noindex = false,
 	progress = false,
+	motion = false,
 } = Astro.props;
 
 /*
@@ -95,6 +98,19 @@ const imageUrl = new URL(image ?? DEFAULT_OG_IMAGE, Astro.site);
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={imageUrl} />
+
+		<!--
+			The motion gate (D-053). Blocking, in <head>, so the starting states
+			written under html.motion apply from the first paint.
+			Without it, every element is in its final state.
+		-->
+		{
+			motion && (
+				<script is:inline>
+					if ('IntersectionObserver' in window) document.documentElement.classList.add('motion');
+				</script>
+			)
+		}
 	</head>
 
 	<body>
@@ -107,6 +123,42 @@ const imageUrl = new URL(image ?? DEFAULT_OG_IMAGE, Astro.site);
 		</main>
 
 		<SiteFooter />
+
+		{
+			/*
+			 * The reveal observer (D-053): each [data-reveal] element gets is-in
+			 * once, the first time it enters the viewport, and is then dropped.
+			 * Elements entering together are numbered in --order, so CSS can
+			 * stagger them. Printing, or any failure, removes html.motion and
+			 * shows the final state.
+			 */
+			motion && (
+				<script is:inline>
+					(() => {
+						const root = document.documentElement;
+						if (!root.classList.contains('motion')) return;
+						try {
+							const observer = new IntersectionObserver(
+								(entries) => {
+									let order = 0;
+									for (const entry of entries) {
+										if (!entry.isIntersecting) continue;
+										entry.target.style.setProperty('--order', String(order++));
+										entry.target.classList.add('is-in');
+										observer.unobserve(entry.target);
+									}
+								},
+								{ rootMargin: '0px 0px -10% 0px' },
+							);
+							document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
+							addEventListener('beforeprint', () => root.classList.remove('motion'));
+						} catch {
+							root.classList.remove('motion');
+						}
+					})();
+				</script>
+			)
+		}
 	</body>
 </html>
 
