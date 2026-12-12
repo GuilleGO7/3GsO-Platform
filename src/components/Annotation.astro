@@ -1,0 +1,193 @@
+---
+/**
+ * A drawn mark over a screenshot (D-053): an accent stroke that points at
+ * the evidence. The image file is never edited (D-041); the mark is an
+ * overlay placed in the source image's own pixels, so it stays on its
+ * target at any rendered size. Every mark is aria-hidden: the figure's
+ * alt text already says what it points at.
+ *
+ *   ellipse  a hand-drawn loop around `box`, inside the screen frame
+ *   leader   a line from that loop, along the empty row at `leaderY`, out
+ *            of the phone to a mono label on its left. It shows only from
+ *            --bp-lg, where there is room for the label beside Fig. 1.
+ *
+ * Where an accent stroke crosses the screenshot it runs over a paper halo,
+ * which keeps it above 3:1 against the dark screen.
+ *
+ * The overlay has the image's own proportions, so it scales evenly and
+ * its strokes can be drawn with stroke-dashoffset. Stroke widths are set
+ * in source pixels through --mark-scale, for Fig. 1's --phone-width.
+ */
+interface Props {
+	kind: 'ellipse' | 'leader';
+	/** [x1, y1, x2, y2] in source-image pixels. */
+	box: [number, number, number, number];
+	/** Source-image size, for the viewBox. */
+	width: number;
+	height: number;
+	/** leader: the y, in source pixels, of an empty row to run along. */
+	leaderY?: number;
+	/** leader: the label's text, stored in natural case. */
+	label?: string;
+}
+
+const { kind, box, width, height, leaderY = 0, label = '' } = Astro.props;
+const [x1, y1, x2, y2] = box;
+
+/*
+ * The loop: an ellipse a little larger than the box, tilted, drawn past
+ * its own start and closing slightly wide, as a pen would.
+ */
+const cx = (x1 + x2) / 2;
+const cy = (y1 + y2) / 2;
+const rx = (x2 - x1) / 2 + 28;
+const ry = (y2 - y1) / 2 + 26;
+const tilt = (-5 * Math.PI) / 180;
+const start = 0.62 * Math.PI;
+const sweep = 2 * Math.PI + 0.45;
+const steps = 48;
+const point = (t: number) => {
+	const theta = start + t * sweep;
+	const grow = 1 + 0.07 * (t - 0.5);
+	const ex = rx * grow * Math.cos(theta);
+	const ey = ry * grow * Math.sin(theta);
+	return [
+		cx + ex * Math.cos(tilt) - ey * Math.sin(tilt),
+		cy + ex * Math.sin(tilt) + ey * Math.cos(tilt),
+	] as const;
+};
+const fixed = (n: number) => Math.round(n * 10) / 10;
+const loop = Array.from({ length: steps + 1 }, (_, k) => point(k / steps))
+	.map(([x, y], k) => `${k === 0 ? 'M' : 'L'}${fixed(x)} ${fixed(y)}`)
+	.join('');
+
+/*
+ * The leader starts where the loop starts, drops to the empty row, and
+ * runs left out of the phone. Fig. 1 renders at --phone-width (282px)
+ * wherever the leader shows, so 15px left of the screen, which ends it
+ * 6px outside the outline, is a fixed distance in source pixels.
+ */
+const PHONE_WIDTH = 282;
+const OUTSIDE = 15;
+const [sx, sy] = point(0);
+const endX = fixed((-OUTSIDE * width) / PHONE_WIDTH);
+const leader = `M${fixed(sx)} ${fixed(sy)}C${fixed(sx - 6)} ${fixed(sy + (leaderY - sy) * 0.7)} ${fixed(sx - 22)} ${leaderY} ${fixed(sx - 70)} ${leaderY}L${endX} ${leaderY}`;
+const viewBox = `0 0 ${width} ${height}`;
+const scale = `--mark-scale: ${fixed(width / PHONE_WIDTH)}`;
+---
+
+{
+	kind === 'ellipse' ? (
+		<svg class="mark ellipse" viewBox={viewBox} style={scale} aria-hidden="true" focusable="false">
+			<path class="halo" d={loop} pathLength="1" />
+			<path class="stroke" d={loop} pathLength="1" />
+		</svg>
+	) : (
+		<>
+			<svg class="mark leader" viewBox={viewBox} style={scale} aria-hidden="true" focusable="false">
+				<path class="halo" d={leader} pathLength="1" />
+				<path class="stroke" d={leader} pathLength="1" />
+			</svg>
+			<span class="leader-label label" style={`--leader-y: ${leaderY / height}`} aria-hidden="true">
+				{label}
+			</span>
+		</>
+	)
+}
+
+<style>
+	.mark {
+		position: absolute;
+		inset: 0;
+		inline-size: 100%;
+		max-inline-size: none;
+		block-size: 100%;
+		overflow: visible;
+		fill: none;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		pointer-events: none;
+	}
+
+	/* The leader spans the screen area of the outline, then leaves it. */
+	.leader {
+		inset: var(--phone-padding) auto auto var(--phone-padding);
+		inline-size: calc(100% - 2 * var(--phone-padding));
+		block-size: calc(100% - 2 * var(--phone-padding));
+	}
+
+	.mark path {
+		/* A gap longer than the dash, so no end cap shows before it draws. */
+		stroke-dasharray: 1 2;
+	}
+
+	.stroke {
+		stroke: var(--color-accent);
+		stroke-width: calc(var(--rule-drawn) * var(--mark-scale));
+	}
+
+	/* 2px of paper either side of the stroke. */
+	.halo {
+		stroke: var(--color-bg);
+		stroke-width: calc((var(--rule-drawn) + 2 * var(--rule-thick)) * var(--mark-scale));
+	}
+
+	/* Accent text on paper, 4.82:1 (docs/06). */
+	.leader-label {
+		position: absolute;
+		inset-inline-end: calc(100% + var(--space-3));
+		inset-block-start: calc(
+			var(--phone-padding) + (100% - 2 * var(--phone-padding)) * var(--leader-y)
+		);
+		inline-size: 13ch;
+		translate: 0 -50%;
+		color: var(--color-accent);
+		text-align: end;
+		pointer-events: none;
+	}
+
+	.leader,
+	.leader-label {
+		display: none;
+	}
+
+	@media (min-width: 1200px) {
+		.leader,
+		.leader-label {
+			display: block;
+		}
+	}
+
+	/* ---------------------------------------------------------------
+	 * Drawn once, after the screen is revealed (D-053). The parent sets
+	 * --mark-delay; loop, then leader, then label.
+	 * --------------------------------------------------------------- */
+
+	:global(html.motion) .ellipse path {
+		animation: mark-draw var(--duration-draw) var(--ease-out-strong) var(--mark-delay, 0ms)
+			backwards;
+	}
+
+	:global(html.motion) .leader path {
+		animation: mark-draw var(--duration-draw) var(--ease-in-out-strong)
+			calc(var(--mark-delay, 0ms) + var(--duration-draw)) backwards;
+	}
+
+	:global(html.motion) .leader-label {
+		animation: motion-fade var(--duration-slow) var(--ease-standard)
+			calc(var(--mark-delay, 0ms) + 2 * var(--duration-draw)) backwards;
+	}
+
+	@keyframes mark-draw {
+		from {
+			stroke-dashoffset: 1;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:global(html.motion) .mark path,
+		:global(html.motion) .leader-label {
+			animation: motion-fade var(--duration-base) var(--ease-standard) backwards;
+		}
+	}
+</style>

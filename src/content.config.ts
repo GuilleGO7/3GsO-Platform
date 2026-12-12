@@ -65,6 +65,18 @@ const projects = defineCollection({
 			cover: image(),
 			coverAlt: z.string(),
 			coverCaption: z.string(),
+			/**
+			 * A drawn mark on the cover (D-053): a loop around `box` and, where
+			 * there is room, a leader along the empty row at `leaderY` to a
+			 * label. Source-image pixels; the image itself is never edited.
+			 */
+			coverMark: z
+				.object({
+					box: z.tuple([z.number(), z.number(), z.number(), z.number()]),
+					leaderY: z.number(),
+					label: z.string(),
+				})
+				.optional(),
 			ogImage: z.string().optional(),
 			draft: z.boolean(),
 			updated: z.coerce.date().optional(),

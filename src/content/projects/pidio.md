@@ -20,6 +20,12 @@ links: {}
 cover: ../../assets/images/pidio/pidio-catapa-oscuro.jpg
 coverAlt: "Pidio's restaurant page for La Catapa in dark mode: under What do I order here, dish number one, Milhojas de foie rated 10, then Croquetas de jamon and boquerones en vinagre, both rated 9."
 coverCaption: Ranked by real ratings
+# The "10" badge of dish number one, in pixels of the 1170 × 2402 cover;
+# the leader runs along the empty row below the dish card (D-053).
+coverMark:
+  box: [894, 1234, 1062, 1354]
+  leaderY: 1478
+  label: Dish No. 1 · rated 10
 figures:
   - image: ../../assets/images/pidio/pidio-buscar-chamberi-oscuro.jpg
     alt: "Pidio's search screen in dark mode, filtered to the Chamberí neighbourhood, led by Jingping E Hijo with a 9.3 score."

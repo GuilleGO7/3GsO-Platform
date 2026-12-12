@@ -1,12 +1,16 @@
 ---
 /**
  * A product screenshot inside a generic phone outline (D-046): a 2px ink
- * line around the screen, never a simulated device of a real brand. The
- * outline is a drawn illustration, exempt from the interface radii (D-052).
- * Its geometry lives in tokens.css.
+ * line around the screen, never a simulated device of a real brand. The outline is a drawn illustration, exempt
+ * from the interface radii (D-052). Its geometry lives in tokens.css.
+ *
+ * The screen sits in a frame that clips to the screen radius, so the
+ * screenshot can be revealed, and a mark drawn over it, without touching
+ * the image (D-041, D-053).
  */
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
+import Annotation from './Annotation.astro';
 import { ui } from '../data/ui';
 
 interface Props {
@@ -17,22 +21,51 @@ interface Props {
 	number: number;
 	/** Above the fold: load at once rather than lazily. */
 	eager?: boolean;
+	/** Reveals the screenshot top-down on load (D-053). The parent sets --reveal-delay. */
+	reveal?: boolean;
+	/** A drawn mark: a loop around `box`, and from --bp-lg a leader to `label`. */
+	mark?: {
+		box: [number, number, number, number];
+		leaderY: number;
+		label: string;
+	};
 }
 
-const { image, alt, caption, number, eager = false } = Astro.props;
+const { image, alt, caption, number, eager = false, reveal = false, mark } = Astro.props;
 ---
 
-<figure class="phone">
+<figure class:list={['phone', { reveal }]}>
 	<div class="outline">
-		<Image
-			class="screen"
-			src={image}
-			alt={alt}
-			widths={[282, 564, 846]}
-			sizes="282px"
-			loading={eager ? 'eager' : 'lazy'}
-			fetchpriority={eager ? 'high' : undefined}
-		/>
+		<div class="screen-frame">
+			<div class="screen-zoom">
+				<Image
+					class="screen"
+					src={image}
+					alt={alt}
+					widths={[282, 564, 846]}
+					sizes="282px"
+					loading={eager ? 'eager' : 'lazy'}
+					fetchpriority={eager ? 'high' : undefined}
+				/>
+				{
+					mark && (
+						<Annotation kind="ellipse" box={mark.box} width={image.width} height={image.height} />
+					)
+				}
+			</div>
+		</div>
+		{
+			mark && (
+				<Annotation
+					kind="leader"
+					box={mark.box}
+					width={image.width}
+					height={image.height}
+					leaderY={mark.leaderY}
+					label={mark.label}
+				/>
+			)
+		}
 	</div>
 	<figcaption class="label">{ui.project.figure} {number} — {caption}</figcaption>
 </figure>
@@ -44,10 +77,20 @@ const { image, alt, caption, number, eager = false } = Astro.props;
 	}
 
 	.outline {
+		position: relative;
 		padding: var(--phone-padding);
 		border: var(--rule-thick) solid var(--color-text);
 		border-radius: var(--phone-radius);
 		background-color: var(--color-bg);
+	}
+
+	.screen-frame {
+		overflow: hidden;
+		border-radius: var(--phone-screen-radius);
+	}
+
+	.screen-zoom {
+		position: relative;
 	}
 
 	.screen {
@@ -62,5 +105,30 @@ const { image, alt, caption, number, eager = false } = Astro.props;
 
 	figcaption {
 		margin-block-start: var(--space-caption);
+	}
+
+	/*
+	 * The reveal: the screen opens from the top, its top corners rounded to
+	 * the screen radius and its leading edge straight (D-053).
+	 */
+	:global(html.motion) .reveal .screen-frame {
+		animation: screen-reveal var(--duration-entrance) var(--ease-in-out-strong)
+			var(--reveal-delay, 0ms) backwards;
+	}
+
+	@keyframes screen-reveal {
+		from {
+			clip-path: inset(0 0 100% 0 round var(--phone-screen-radius) var(--phone-screen-radius) 0 0);
+		}
+
+		to {
+			clip-path: inset(0 0 0 0 round var(--phone-screen-radius) var(--phone-screen-radius) 0 0);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:global(html.motion) .reveal .screen-frame {
+			animation: none;
+		}
 	}
 </style>

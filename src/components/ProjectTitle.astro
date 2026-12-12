@@ -1,0 +1,174 @@
+---
+/**
+ * A project title (D-053). The headline is split into words at build
+ * time, so CSS can bring them in one by one; the emphasised fragment
+ * arrives last, set in the accent, and a hand-drawn line underlines it
+ * once it lands (D-044 as amended by D-053).
+ *
+ * Without JavaScript, or with reduced motion, it reads as the plain title
+ * in its final state: the same words, the accent and the underline drawn.
+ *
+ * The emphasised fragment is kept whole, as one inline-block, so its
+ * underline is a single line. A fragment long enough to wrap would need
+ * another treatment. The schema guarantees `em` occurs inside `text`.
+ */
+interface Props {
+	text: string;
+	em?: string;
+}
+
+const { text, em } = Astro.props;
+const index = em ? text.indexOf(em) : -1;
+const before = index >= 0 ? text.slice(0, index) : text;
+const after = index >= 0 && em ? text.slice(index + em.length) : '';
+
+/* Words and the whitespace between them, kept exactly as written. */
+type Token = { word: string; i: number } | { space: string };
+let count = 0;
+const tokenize = (part: string): Token[] =>
+	part
+		.split(/(\s+)/)
+		.filter(Boolean)
+		.map((piece) => (/^\s+$/.test(piece) ? { space: ' ' } : { word: piece, i: count++ }));
+
+const beforeTokens = tokenize(before);
+const afterTokens = tokenize(after);
+/* The emphasis enters after every plain word. */
+const emIndex = count;
+---
+
+{
+	beforeTokens.map((token) =>
+		'word' in token ? (
+			<span class="word" style={`--i: ${token.i}`}>
+				{token.word}
+			</span>
+		) : (
+			token.space
+		),
+	)
+}{
+	index >= 0 && (
+		<em class="word emphasis" style={`--i: ${emIndex}`}>
+			{em}
+			<svg
+				class="underline"
+				viewBox="0 0 100 12"
+				preserveAspectRatio="none"
+				aria-hidden="true"
+				focusable="false"
+			>
+				<path d="M2 7.5C22 4.6 47 9.4 98 5.2" pathLength="1" />
+			</svg>
+		</em>
+	)
+}{
+	afterTokens.map((token) =>
+		'word' in token ? (
+			<span class="word" style={`--i: ${token.i}`}>
+				{token.word}
+			</span>
+		) : (
+			token.space
+		),
+	)
+}
+
+<style>
+	/* Inline-block in every state, so motion never changes the line breaks. */
+	.word {
+		display: inline-block;
+		transform-origin: 0 100%;
+	}
+
+	.emphasis {
+		position: relative;
+		color: var(--color-accent);
+		transform-origin: 50% 70%;
+	}
+
+	.underline {
+		position: absolute;
+		inset-inline-start: -0.02em;
+		inset-block-start: calc(100% - 0.06em);
+		inline-size: calc(100% + 0.04em);
+		max-inline-size: none;
+		/*
+		 * Stretched only along its length: a fixed height of four stroke
+		 * widths keeps one user unit a pixel tall, so the stroke is
+		 * --rule-drawn thick at any title size and its dash can be drawn.
+		 */
+		block-size: calc(var(--rule-drawn) * 4);
+		overflow: visible;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: var(--rule-drawn);
+		stroke-linecap: round;
+		pointer-events: none;
+	}
+
+	.underline path {
+		/* A gap longer than the dash, so no end cap shows before it draws. */
+		stroke-dasharray: 1 2;
+	}
+
+	/* ---------------------------------------------------------------
+	 * Entrance, once on load (D-053). Fill is backwards, so the final
+	 * state is the element's own style once each animation ends.
+	 * --------------------------------------------------------------- */
+
+	:global(html.motion) .word {
+		animation: title-word var(--duration-entrance) var(--ease-spring)
+			calc(var(--i) * var(--stagger-word)) backwards;
+	}
+
+	:global(html.motion) .emphasis {
+		animation-name: title-emphasis;
+		animation-timing-function: var(--ease-out-strong);
+	}
+
+	:global(html.motion) .underline path {
+		animation: title-underline var(--duration-draw) var(--ease-out-strong)
+			calc(var(--i) * var(--stagger-word) + var(--duration-entrance)) backwards;
+	}
+
+	@keyframes title-word {
+		from {
+			opacity: 0;
+			transform: translateY(var(--word-start)) rotate(var(--tilt-word));
+		}
+	}
+
+	@keyframes title-emphasis {
+		0% {
+			opacity: 0;
+			transform: scale(var(--pop-from));
+		}
+
+		55% {
+			opacity: 1;
+			transform: scale(var(--pop-peak));
+		}
+
+		100% {
+			transform: scale(1);
+		}
+	}
+
+	@keyframes title-underline {
+		from {
+			stroke-dashoffset: 1;
+		}
+	}
+
+	/* Reduced motion: one opacity fade, nothing moves or draws. */
+	@media (prefers-reduced-motion: reduce) {
+		:global(html.motion) .word {
+			animation: motion-fade var(--duration-base) var(--ease-standard) backwards;
+		}
+
+		:global(html.motion) .underline path {
+			animation: none;
+		}
+	}
+</style>

@@ -17,6 +17,7 @@ import type { CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import Emphasis from '../components/Emphasis.astro';
 import PhoneFigure from '../components/PhoneFigure.astro';
+import ProjectTitle from '../components/ProjectTitle.astro';
 import { profile } from '../data/profile';
 import { ui } from '../data/ui';
 
@@ -49,9 +50,9 @@ const figureNumber = (index: number) => index + 2;
 
 <BaseLayout title={title} description={summary} type="article" image={ogImage} progress motion>
 	<article class="project">
-		<header class="title-block grid">
+		<header class="title-block grid" data-motion>
 			<div class="title-text">
-				<h1><Emphasis {...headline} /></h1>
+				<h1><ProjectTitle {...headline} /></h1>
 				<p class="lead">{lead}</p>
 			</div>
 			<div class="title-figure">
@@ -61,6 +62,8 @@ const figureNumber = (index: number) => index + 2;
 					caption={data.coverCaption}
 					number={1}
 					eager
+					reveal
+					mark={data.coverMark}
 				/>
 			</div>
 		</header>
@@ -259,6 +262,42 @@ const figureNumber = (index: number) => index + 2;
 
 		.grid > .title-figure {
 			grid-column: 9 / 13;
+		}
+	}
+
+	/*
+	 * Entrance, once on load (D-053): the title's words (ProjectTitle), the
+	 * lead rising after them, and Fig. 1 rising while its screen opens from
+	 * the top; then its mark is drawn (Annotation).
+	 */
+	.title-figure {
+		--reveal-delay: calc(var(--stagger-figure) * 1.5);
+		--mark-delay: calc(var(--reveal-delay) + var(--duration-entrance));
+	}
+
+	:global(html.motion) .lead {
+		--rise: var(--rise-text);
+		animation: project-rise var(--duration-reveal) var(--ease-out-strong)
+			calc(6 * var(--stagger-word)) backwards;
+	}
+
+	:global(html.motion) .title-figure {
+		--rise: var(--rise-figure);
+		animation: project-rise var(--duration-entrance) var(--ease-out-strong)
+			var(--stagger-figure) backwards;
+	}
+
+	@keyframes project-rise {
+		from {
+			opacity: 0;
+			transform: translateY(var(--rise));
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:global(html.motion) .lead,
+		:global(html.motion) .title-figure {
+			animation: motion-fade var(--duration-base) var(--ease-standard) backwards;
 		}
 	}
 
