@@ -2,7 +2,7 @@
 Document Version: 1.0
 Status: Approved
 Purpose: Define how Guillermo, Claude in chat and Claude Code work together on this repository.
-Last Updated: 2026-12-10
+Last Updated: 2026-12-12
 ---
 
 # Working Method
@@ -178,7 +178,9 @@ Only footguns observed **in this project**. Inherited footguns are rules without
 | `LF will be replaced by CRLF` warnings | `core.autocrlf=true` noise; files verified at byte level to contain no CR |
 | `git fetch` through the link to Guillermo's computer leaves `.git/objects/maintenance.lock` | That shell cannot delete files; the lock was moved aside. Read-only inspection avoids `fetch` |
 | The shell on Guillermo's computer reached from chat has no internet | URLs are checked from the chat itself, never from that shell |
-| The chat shell sees CRLF files as modified | git diff --ignore-cr-at-eol comes out empty |
+| The chat shell sees CRLF files as modified | Through its Linux mount, CRLF files show as modified while `git diff --ignore-cr-at-eol` comes out empty and `git status` on Windows is clean. Check from Windows before reading it as a change |
+| `curl -s` does not follow the 307 from `/work/pidio` to `/work/pidio/` | A check against `/work/pidio` got the redirect, not the page. Request the trailing-slash URL, or add `-L` |
+| Cloudflare reports no checks and no deployments to GitHub for this repository | GitHub cannot confirm that a branch was built. Check its preview directly at `https://<branch-with-dashes>-3gso-platform.guilleggo73.workers.dev`; measured 2026-12-11, `redesign-v2-3gso-platform.guilleggo73.workers.dev/work/pidio` served the `redesign/v2` build |
 
 Accented characters in prompts to Claude Code have not caused encoding problems in this environment (measured 2026-08-25). Prompts are still written without accents, as a convention shared with Guillermo's other projects.
 
