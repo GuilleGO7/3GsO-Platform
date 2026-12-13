@@ -2,7 +2,7 @@
 Document Version: 1.0
 Status: Living document
 Purpose: Record meaningful decisions made about the 3G'sO platform, with the reasoning behind them.
-Last Updated: 2026-12-12
+Last Updated: 2026-12-13
 ---
 
 # Decision Record
@@ -363,7 +363,7 @@ The v2 identity gets a recorded scale so 06 can enforce it. Breakpoints stay 640
 Guillermo signed, on 11 December 2026, a motion layer more visible than the "restrained" motion of 09, on the existing pages, before the Home is designed. That brings part of Phase 5 ahead of Phase 3 (10). It has five parts. Title entrance: the words of the project title enter one by one; the emphasised word arrives last, in the accent, and a drawn line underlines it. Annotated Fig. 1: an ellipse marks the evidence on the cover screenshot, with a leader line and a label. Ink band: the figures sit in a full-bleed band that inverts paper and ink; it opens on first view, the phones rise into place, and an arrow joins the Fig. 2 note to what it describes. Decisions and figures: the decisions rise row by row as their crossed-out alternatives are struck, and the standing figures count up once. Hovers: pointer-only hovers on navigation, phone figures and email links.
 The motion is CSS. JavaScript only decides when an entrance starts: an inline line in `<head>` marks `<html>` with `motion` where IntersectionObserver exists, and an inline observer adds `is-in` to each marked element once and stops watching it. Every starting state is written under `html.motion`, so without JavaScript, or if the script fails, the page is in its final state; printing removes the class too. Scroll-driven timelines were rejected for entrances: they scrub and reverse when the visitor scrolls back. Counters animate a registered integer property into a CSS counter whose alternative text is empty; the real number stays in the DOM for screen readers, search and visitors without JavaScript.
 Only `transform`, `opacity`, `clip-path`, `stroke-dashoffset`, colour, for the alternatives turning muted, and, for the strike, `background-size` animate. The last is the one property that draws across an inline element's wrapped lines in sequence; it repaints and never moves layout. It is painted with a single-colour `linear-gradient`, a flat fill and not a visible gradient. With reduced motion, entrances become 200 ms opacity fades, with no transform, clip or drawing, and counters show their final values. Annotations are overlays positioned in the screenshot's own pixels; the image files are not edited (D-041). GSAP is not added: nothing signed needs it, D-048 stands, and D-005 stays at three. The new tokens are listed in 06.
-*Revisit if* entrance motion pushes LCP past 2.0 s or CLS above 0 on a production build, or a signed effect cannot be built in CSS. That would go through D-048's revisit, with its own entry.
+*Revisit if* entrance motion pushes LCP past 2.0 s, or there is any layout shift caused by motion, or CLS above the 0.05 budget of 11, on a production build, or a signed effect cannot be built in CSS. That would go through D-048's revisit, with its own entry.
 
 ---
 
