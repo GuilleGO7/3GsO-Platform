@@ -2,7 +2,7 @@
 Document Version: 1.0
 Status: Living document
 Purpose: Record meaningful decisions made about the 3G'sO platform, with the reasoning behind them.
-Last Updated: 2026-12-10
+Last Updated: 2026-12-12
 ---
 
 # Decision Record
@@ -319,6 +319,7 @@ The canonical narrative required every full-depth project to say what would be d
 **D-044 · Visual identity v2: the report**
 The site reads as an editorial report: warm paper `#F3F0E8`, ink `#121212`, muted `#6E6A62`, rule `#D9D4C7`, and one accent, signal red `#C4321E`, kept for links, the reading-progress line, focus and crossed-out alternatives. Instrument Serif for display, Geist for text, Geist Mono for labels and data (uppercase, +0.04em); all three under OFL 1.1, self-hosted as Latin woff2. A 12-column grid, 1px rules, no shadows, no gradients, radii 0-4px. Light only. It replaces the dark Fraunces / IBM Plex identity in 04 and 06, which Guillermo rejected on the published page.
 *Revisit if* a dark theme is wanted: it would invert the same tokens.
+*Amended 2026-12-11 by D-053:* the accent also marks the emphasised word of a project title and the line drawn under it, the annotation on a cover figure (ellipse, leader line and label), the arrow in the figures band, and the line drawn through the emphasised words of the decisions heading. Each points at the page's claim or at its evidence. The accent still never fills a surface and never sets text on ink. The figures band inverts paper and ink inside one section of the project page, as this entry's revisit clause anticipated; the site stays light.
 
 **D-045 · A project page is short, scannable and fixed in anatomy**
 Order: a title that states the result, with the product as Fig. 1; a facts row (Role, Period, Status, Built with); figures with margin notes; decisions, each beside the alternative it ruled out, crossed out; dated figures with what is built, one learning and what comes next; a close leading to all work and to a contact line. No section numbers and no labels above headings. The narrative of 05 survives as this anatomy, not as section-by-section prose.
@@ -327,6 +328,7 @@ Order: a title that states the result, with the product as Fig. 1; a facts row (
 **D-046 · Product screenshots: dark appearance, ink outline, no other user's name**
 Screens show the product's dark appearance inside a generic phone outline drawn as a 2px ink line, never a simulated device of a real brand. The status bar is cropped. Photos by other users may appear with their permission; every username becomes @user. This replaces D-041's "only photos taken by Guillermo"; the rest of D-041 stands.
 *Revisit if* a user withdraws permission: their photo leaves the page.
+*Amended 2026-12-11 by D-053:* the outline is drawn in the text colour of its surface: ink on paper, paper on the figures band.
 
 **D-047 · Footer: colophon everywhere, case close on project pages, live Madrid time**
 Every page ends with a colophon: wordmark and full name, the four destinations, the public email, LinkedIn, GitHub and the current time in Madrid. The time is the footer's only script: a few inline lines using Intl with Europe/Madrid, no dependency, no aria-live; without JavaScript it reads "Madrid". Project pages add a close before it: a link to all work and one line inviting questions by email. Connect stays the page and the name of the action (02).
@@ -335,6 +337,7 @@ Every page ends with a colophon: wordmark and full name, the four destinations, 
 **D-048 · Motion without a library**
 CSS transitions, scroll-driven animations and the View Transitions API only. GSAP, proposed by the design research, is not added; D-005 stays at three production dependencies. Everything honours prefers-reduced-motion.
 *Revisit if* a signed interaction cannot be built without it.
+*Amended 2026-12-11 by D-053:* a few inline lines of JavaScript may decide when a CSS entrance starts. The motion itself stays CSS. The View Transitions API remains allowed and unused.
 
 **D-049 · Structure kept; Now closes Journey; the CV downloads from Connect**
 The four destinations in 02 stay. About is Journey's opening, Now is a short dated block at the end of Journey, and the CV is a PDF downloadable from /connect. This closes the open question on the CV. The published PDF is an output; its source stays in resources/ (D-030).
@@ -351,6 +354,16 @@ The header and footer no longer carry a Home link: the wordmark is the only rout
 **D-052 · Design system v2 scale**
 The v2 identity gets a recorded scale so 06 can enforce it. Breakpoints stay 640, 900 and 1200; layouts on the 12-column grid collapse to one column below 900. Type becomes a role scale (display, section, item, figure, lead, body, small, label) that replaces D-016's levels: headline figures use the display face, and labels and tabular data use Geist Mono. Section spacing uses tokens, not raw values. Font files rise to four (Instrument Serif regular and italic, Geist, Geist Mono), and only the display regular is preloaded. Radii of 0–4px apply to the interface; the phone outline is a drawn device illustration and is exempt. Links inside a sentence use WCAG 2.5.5's inline exception to the 44px minimum.
 *Revisit if* a page needs a level the scale does not have.
+
+---
+
+## 2026-12-11 — Motion
+
+**D-053 · Motion layer v1: visible, CSS-first, once**
+Guillermo signed, on 11 December 2026, a motion layer more visible than the "restrained" motion of 09, on the existing pages, before the Home is designed. That brings part of Phase 5 ahead of Phase 3 (10). It has five parts. Title entrance: the words of the project title enter one by one; the emphasised word arrives last, in the accent, and a drawn line underlines it. Annotated Fig. 1: an ellipse marks the evidence on the cover screenshot, with a leader line and a label. Ink band: the figures sit in a full-bleed band that inverts paper and ink; it opens on first view, the phones rise into place, and an arrow joins the Fig. 2 note to what it describes. Decisions and figures: the decisions rise row by row as their crossed-out alternatives are struck, and the standing figures count up once. Hovers: pointer-only hovers on navigation, phone figures and email links.
+The motion is CSS. JavaScript only decides when an entrance starts: an inline line in `<head>` marks `<html>` with `motion` where IntersectionObserver exists, and an inline observer adds `is-in` to each marked element once and stops watching it. Every starting state is written under `html.motion`, so without JavaScript, or if the script fails, the page is in its final state; printing removes the class too. Scroll-driven timelines were rejected for entrances: they scrub and reverse when the visitor scrolls back. Counters animate a registered integer property into a CSS counter whose alternative text is empty; the real number stays in the DOM for screen readers, search and visitors without JavaScript.
+Only `transform`, `opacity`, `clip-path`, `stroke-dashoffset`, colour, for the alternatives turning muted, and, for the strike, `background-size` animate. The last is the one property that draws across an inline element's wrapped lines in sequence; it repaints and never moves layout. It is painted with a single-colour `linear-gradient`, a flat fill and not a visible gradient. With reduced motion, entrances become 200 ms opacity fades, with no transform, clip or drawing, and counters show their final values. Annotations are overlays positioned in the screenshot's own pixels; the image files are not edited (D-041). GSAP is not added: nothing signed needs it, D-048 stands, and D-005 stays at three. The new tokens are listed in 06.
+*Revisit if* entrance motion pushes LCP past 2.0 s or CLS above 0 on a production build, or a signed effect cannot be built in CSS. That would go through D-048's revisit, with its own entry.
 
 ---
 

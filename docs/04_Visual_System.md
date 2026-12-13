@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the visual direction and intent of the 3G'sO platform.
-Last Updated: 2026-12-10
+Last Updated: 2026-12-12
 ---
 
 # Visual System
@@ -29,7 +29,7 @@ It must not look like a generic developer portfolio, a corporate consulting site
 
 A report is read, not browsed. Its authority comes from what it states and how precisely it is set: a serif that carries the voice, a plain sans that carries the reading, and a mono that carries labels and data. Rules divide what belongs apart; whitespace groups what belongs together.
 
-The accent is kept for four things: links, the reading-progress line, focus, and the line through an alternative that was ruled out. Nothing else is red, so red always means something.
+The accent is kept for links, the reading-progress line, focus, the line through an alternative that was ruled out, and the drawn marks that point at a page's claim or its evidence (D-044, as amended by D-053). Nothing else is red, so red always means something.
 
 Light only. There are no shadows, no gradients and no glassmorphism, and radii stay between 0 and 4px. Colour tokens are role-named, so a dark theme, if one is ever wanted, inverts the same tokens. D-044 records why the earlier dark identity (D-034) was replaced.
 
@@ -57,7 +57,7 @@ Light only. There are no shadows, no gradients and no glassmorphism, and radii s
 
 Paper and ink carry almost the whole interface. Muted grey marks what is secondary: labels, captions, metadata. The rule colour draws structure and never carries meaning.
 
-The accent, signal red, is limited to links, the reading-progress line, focus and crossed-out alternatives. It is a signal, not a surface.
+The accent, signal red, is limited to links, the reading-progress line, focus, crossed-out alternatives and the drawn marks of D-053 (D-044, as amended by D-053). It is a signal, not a surface.
 
 Large areas of saturated colour are avoided. Colour supports hierarchy and meaning, never decoration.
 
@@ -99,7 +99,7 @@ The layout system creates structure while preserving freedom for expressive comp
 
 Spacing is part of the visual language, not a byproduct of it.
 
-Generous whitespace creates focus, hierarchy, calmness and separation between ideas. Spacing groups; rules divide. Containers and boxes are not used to group content.
+Generous whitespace creates focus, hierarchy, calmness and separation between ideas. Spacing groups; rules divide. Containers and boxes are not used to group content. A full-bleed inverse band may open a section of evidence (D-053); it is a surface, not a box around content.
 
 Major sections have enough vertical space to feel independent while maintaining a coherent rhythm.
 
@@ -175,7 +175,7 @@ Visual sophistication never reduces usability. Measurable targets are defined in
 - Avoid gradients, shadows, glassmorphism and visual effects.
 - Group with whitespace; divide with rules; never box content in containers.
 - Maintain strong typographic hierarchy.
-- Keep the accent to links, reading progress, focus and crossed-out alternatives.
+- Keep the accent to links, reading progress, focus, crossed-out alternatives and the drawn marks of D-053 (D-044, as amended by D-053).
 - Prefer real project evidence over decorative mockups.
 - Use motion to enhance meaning, not to demonstrate ability.
 - Prefer timeless decisions over short-lived trends.

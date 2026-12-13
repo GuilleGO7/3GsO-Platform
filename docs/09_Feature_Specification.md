@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the functional scope of the 3G'sO platform and the exact boundaries of v1.
-Last Updated: 2026-08-13
+Last Updated: 2026-12-12
 ---
 
 # Feature Specification
@@ -84,7 +84,7 @@ Metadata is foundational, not an optimization step: the project-driven journey d
 
 ### Motion
 
-Subtle transitions, hover and focus feedback, and restrained entrance motion, all honouring `prefers-reduced-motion`. Motion never carries information.
+Visible, purposeful motion built in CSS (D-053): one entrance per element per page load, drawn marks that point at evidence, and hover, focus and press feedback. All of it honours `prefers-reduced-motion`, and the page is complete without JavaScript. Motion never carries information.
 
 ---
 
@@ -99,7 +99,7 @@ Removed or deferred, each with the condition that would bring it back.
 | Contact form | A direct email link demonstrably loses contacts |
 | Analytics | A specific question needs measuring; must remain free and cookieless |
 | Custom domain | Worth the recurring cost; no code impact |
-| A second theme, and any theme switching | The single dark theme proves limiting (D-034) |
+| A second theme, and any theme switching | The single light theme proves limiting (D-044, which replaced the dark theme of D-034) |
 | Spanish / i18n | The audience proves ES-primary; strings already externalized |
 | RSS | Ships alongside Thinking if Thinking ships |
 | MDX | A project page genuinely needs components inline |

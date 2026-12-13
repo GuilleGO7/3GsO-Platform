@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the implementation phases, their order and the exit criteria that move the 3G'sO platform from an empty repository to a public v1.
-Last Updated: 2026-08-13
+Last Updated: 2026-12-12
 ---
 
 # Implementation Roadmap
@@ -51,7 +51,7 @@ No phase is complete until its exit criterion is met. Exit criteria are objectiv
 
 - Implement all tokens from `06_Design_System.md` in `src/styles/tokens.css`.
 - Base styles and prose styles.
-- Self-host and preload Fraunces and IBM Plex Sans, latin subset.
+- Self-host the four font files of the v2 identity, latin subset, and preload only the display regular (D-044, D-052; they replaced Fraunces and IBM Plex Sans).
 - `BaseLayout` and a metadata component covering title, description, canonical, Open Graph and Twitter.
 - Navigation (four destinations + Connect) and footer.
 - Designed `404`.
@@ -114,8 +114,10 @@ Content is written progressively. A small amount of strong, authentic content be
 
 **Objective:** the interaction layer.
 
+*Brought forward for the project page by D-053, before Phase 3 closes.*
+
 - Hover, focus and active feedback.
-- Restrained entrance and scroll-triggered motion where it aids orientation.
+- Entrance and scroll-triggered motion, once per page load (D-053).
 - Navigation transitions.
 - `prefers-reduced-motion` verified across every animated element.
 

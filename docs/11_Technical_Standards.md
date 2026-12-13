@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the engineering standards, measurable quality targets and Git workflow of the 3G'sO codebase.
-Last Updated: 2026-12-10
+Last Updated: 2026-12-12
 ---
 
 # Technical Standards
@@ -29,7 +29,7 @@ These are the numbers. They are verified on a production build, not in developme
 | Headings | One `<h1>` per page, no skipped levels |
 | Images | Alt text on every image; required by content schema |
 | Landmarks | `header`, `nav`, `main`, `footer` on every page, plus a skip link |
-| Motion | `prefers-reduced-motion` honoured; no information conveyed by motion alone |
+| Motion | `prefers-reduced-motion` honoured: entrances reduce to opacity fades; no information conveyed by motion alone; every element visible in its final state without JavaScript (D-053) |
 | Language | `lang` attribute set on `<html>` |
 
 ### Performance

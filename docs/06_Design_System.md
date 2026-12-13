@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the concrete design tokens, component rules and responsive behaviour of the 3G'sO platform.
-Last Updated: 2026-12-10
+Last Updated: 2026-12-12
 ---
 
 # Design System
@@ -23,7 +23,7 @@ Tokens are named by role, not by appearance, so a second theme is a change of va
 
 ## Colour Tokens
 
-Six tokens. Every value below is final (D-044).
+Nine tokens. Every value below is final (D-044, D-053).
 
 | Token | Value | Use |
 |---|---|---|
@@ -33,6 +33,11 @@ Six tokens. Every value below is final (D-044).
 | `--color-rule` | `#D9D4C7` | 1px rules and the reading-progress track — decorative only |
 | `--color-accent` | `#C4321E` | Signal red: links, the reading-progress line, focus, the line through a crossed-out alternative |
 | `--color-accent-contrast` | `#F3F0E8` | Text on accent: `::selection`, the skip link |
+| `--color-inverse-bg` | `#121212` | The figures band (D-053) |
+| `--color-inverse-text` | `#F3F0E8` | Text and the phone outline on the band |
+| `--color-inverse-muted` | `#A9A49A` | Notes and captions on the band |
+
+Inside the band the three inverse tokens stand in for `--color-bg`, `--color-text` and `--color-text-muted`, so components need no inverse variants.
 
 ### Verified Contrast
 
@@ -45,6 +50,11 @@ Measured 2026-12-09 with the WCAG relative-luminance formula, to the thresholds 
 | `--color-accent` on `--color-bg` | 4.82:1 | AA |
 | `--color-accent-contrast` on `--color-accent` | 4.82:1 | AA |
 | `--color-rule` on `--color-bg` | 1.30:1 | Decorative only |
+| `--color-inverse-text` on `--color-inverse-bg` | 16.45:1 | AAA |
+| `--color-inverse-muted` on `--color-inverse-bg` | 7.55:1 | AAA |
+| `--color-accent` on `--color-inverse-bg` | 3.41:1 | Graphics only, never text |
+
+The inverse rows were measured on 2026-12-11.
 
 `--color-text-muted` must stay at or above 4.5:1 on paper: it carries labels at 12px. It is for secondary content only, never for primary reading text.
 
@@ -52,8 +62,8 @@ Measured 2026-12-09 with the WCAG relative-luminance formula, to the thresholds 
 
 ### Colour Rules
 
-- The accent is kept for links, the reading-progress line, focus and crossed-out alternatives (D-044). Nothing else is red.
-- No gradients. No shadows.
+- The accent is kept for links, the reading-progress line, focus, crossed-out alternatives, and the drawn marks of D-053 (title emphasis and its underline, annotations, the band arrow, the drawn strike). Nothing else is red.
+- No gradients. No shadows. The drawn strike is painted with a single-colour gradient, a flat fill (D-053).
 - Semantic colours (success, warning, error) are not defined in v1; no feature consumes them.
 - New colours require a recorded reason in `12_Decision_Record.md`.
 
@@ -162,10 +172,11 @@ No other breakpoints without a recorded reason.
 
 `--rule-thin: 1px` in `--color-rule` — dividers between rows.
 `--rule-thick: 2px` in `--color-text` — the top of a facts row, the first decision row, the header's base, the footer's top, the phone outline.
+`--rule-drawn: 3px` in `--color-accent` — drawn underlines, strikes and annotations (D-053).
 
 `--radius-sm: 4px` — the only interface radius (D-044: 0–4px). Most surfaces are square.
 
-**The phone outline is exempt** (D-052): it is a drawn device illustration, not interface. Its geometry is tokenised: `--phone-width` 282px, `--phone-ratio` 1170 / 2402, `--phone-padding` 7px, `--phone-radius` 46px, `--phone-screen-radius` 37px. It is a generic outline, never a simulated device of a real brand (D-046).
+**The phone outline is exempt** (D-052): it is a drawn device illustration, not interface. Its geometry is tokenised: `--phone-width` 282px, `--phone-ratio` 1170 / 2402, `--phone-padding` 7px, `--phone-radius` 46px, `--phone-screen-radius` 37px. In the figures band, `--phone-width-band` 320px applies from 1200px and the second figure sits `--figure-offset` 56px lower (D-053). It is a generic outline, never a simulated device of a real brand (D-046).
 
 ## Elevation
 
@@ -175,7 +186,7 @@ None. No shadows (D-044).
 
 ## Motion
 
-No library (D-048): CSS transitions, scroll-driven animations and the View Transitions API only.
+No library (D-048): CSS transitions, scroll-driven animations and the View Transitions API only. An inline observer decides when an entrance starts; every entrance runs once per page load (D-053).
 
 | Token | Value | Use |
 |---|---|---|
@@ -184,11 +195,31 @@ No library (D-048): CSS transitions, scroll-driven animations and the View Trans
 | `--duration-slow` | `320ms` | Entrances, larger movements |
 | `--ease-standard` | `cubic-bezier(0.2, 0, 0, 1)` | Default |
 | `--ease-out-strong` | `cubic-bezier(0.23, 1, 0.32, 1)` | The close arrow |
-| `--nudge` | `8px` | How far the close arrow moves |
+| `--nudge` | `8px` | How far the close arrow moves; a phone figure's hover lift |
+| `--duration-entrance` | `900ms` | Title words, the phone of Fig. 1 |
+| `--duration-reveal` | `700ms` | Rows, the lead, the band opening |
+| `--duration-draw` | `600ms` | Underlines, strikes, annotations |
+| `--duration-count` | `1600ms` | The standing figures counting up |
+| `--stagger-word` | `60ms` | Between title words |
+| `--stagger-figure` | `200ms` | Between phones in the band |
+| `--stagger-row` | `350ms` | Between decision rows |
+| `--ease-spring` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Title words: overshoot, then settle |
+| `--ease-in-out-strong` | `cubic-bezier(0.77, 0, 0.175, 1)` | Clip reveals and drawn lines |
+| `--rise-text` | `12px` | How far the lead rises |
+| `--rise-row` | `28px` | How far a decision row rises |
+| `--rise-figure` | `48px` | How far Fig. 1 rises |
+| `--rise-band` | `80px` | How far a phone in the band rises |
+| `--word-start` | `70%` | Where a title word starts, below its line |
+| `--tilt-word` | `7deg` | A title word's starting tilt |
+| `--tilt-figure` | `3deg` | A band phone's starting tilt |
+| `--pop-from` / `--pop-peak` | `0.6` / `1.12` | The emphasised word's scale pop |
+| `--zoom-hover` | `1.04` | A screenshot's zoom on hover |
+| `--press` | `0.97` | An email link when pressed |
+| `--band-inset` | `10% 6%` | The band's clip before it opens |
 
 The reading-progress line on project pages is a scroll-driven animation of `transform: scaleX`, with no JavaScript; where `animation-timeline` is unsupported it is hidden.
 
-`prefers-reduced-motion: reduce` is honoured globally: transitions and animations reduce to near-instant, and no information depends on motion.
+`prefers-reduced-motion: reduce` is honoured globally: entrances become 200ms opacity fades; no transform, clip or drawing; counters show their final values. Without JavaScript every element is in its final state (D-053). No information depends on motion.
 
 ---
 
@@ -198,7 +229,7 @@ Required for every interactive element: **default, hover, focus, active** — pl
 
 **Focus** — `outline: 2px solid var(--color-accent); outline-offset: 2px`, applied via `:focus-visible`. Focus is never removed.
 
-**Hover** — only under `(hover: hover) and (pointer: fine)`. Restrained: colour, or a small translation. Never a layout shift.
+**Hover** — only under `(hover: hover) and (pointer: fine)`. Colour, a small translation, a growing underline or a 1.04 image zoom inside its frame; never a shadow or a layout shift.
 
 **Current destination** — underlined in the accent, 1.5px, offset 5px.
 
@@ -214,9 +245,9 @@ Components are built from tokens and stay minimal.
 
 **Footer** — the colophon (D-047): wordmark and full name, the same four links, the public email, LinkedIn, GitHub and the time in Madrid.
 
-**Project page** — the anatomy of D-045: title block with Fig. 1, facts row, figures with margin notes, decisions with crossed-out alternatives, where it stands, case close.
+**Project page** — the anatomy of D-045: title block with Fig. 1, facts row, figures with margin notes on a full-bleed ink band (D-053), decisions with crossed-out alternatives, where it stands, case close.
 
-**Phone outline** — a figure: the screenshot inside a 2px ink outline, with its caption in the label style.
+**Phone outline** — a figure: the screenshot inside a 2px outline in the text colour of its surface (D-046, amended by D-053), with its caption in the label style.
 
 **Links** — clearly identifiable in prose: accent and underline.
 
