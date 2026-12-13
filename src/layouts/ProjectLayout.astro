@@ -293,10 +293,19 @@ const figureNumber = (index: number) => index + 2;
 		--mark-delay: calc(var(--reveal-delay) + var(--duration-entrance));
 	}
 
+	/*
+	 * The lead rises but is opaque from the first paint, so the largest
+	 * paint at narrow widths, which is the lead, does not wait for a fade.
+	 */
 	:global(html.motion) .lead {
-		--rise: var(--rise-text);
-		animation: project-rise var(--duration-reveal) var(--ease-out-strong)
+		animation: lead-rise var(--duration-reveal) var(--ease-out-strong)
 			calc(6 * var(--stagger-word)) backwards;
+	}
+
+	@keyframes lead-rise {
+		from {
+			transform: translateY(var(--rise-text));
+		}
 	}
 
 	:global(html.motion) .title-figure {
@@ -313,7 +322,10 @@ const figureNumber = (index: number) => index + 2;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		:global(html.motion) .lead,
+		:global(html.motion) .lead {
+			animation: none;
+		}
+
 		:global(html.motion) .title-figure {
 			animation: motion-fade var(--duration-base) var(--ease-standard) backwards;
 		}
