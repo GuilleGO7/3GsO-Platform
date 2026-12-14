@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the Astro repository structure, content model and naming conventions of the 3G'sO platform.
-Last Updated: 2026-12-10
+Last Updated: 2026-12-14
 ---
 
 # Project Structure
@@ -148,7 +148,7 @@ standing         { measured: date,
                    built, learning: { text, em? }, next }
 ```
 
-The page follows the anatomy in `05_Content_Strategy.md` (D-045). A full-depth project is composed entirely from frontmatter and **must have an empty body**: `src/pages/work/[slug].astro` fails the build otherwise. A brief project's body is short prose, rendered between the facts and the close. Headings that every project page shares live in `src/data/ui.ts`.
+The page follows the anatomy in `05_Content_Strategy.md` (D-045). A full-depth project is composed entirely from frontmatter and **must have an empty body**: `src/pages/work/[slug].astro` fails the build otherwise. A brief project's body is short prose, rendered between the title block and the close. Headings that every project page shares live in `src/data/ui.ts`.
 
 **`depth` is the only difference between a project page and a case study.** There is no case-study collection, route or layout.
 

@@ -324,6 +324,7 @@ The site reads as an editorial report: warm paper `#F3F0E8`, ink `#121212`, mute
 **D-045 · A project page is short, scannable and fixed in anatomy**
 Order: a title that states the result, with the product as Fig. 1; a facts row (Role, Period, Status, Built with); figures with margin notes; decisions, each beside the alternative it ruled out, crossed out; dated figures with what is built, one learning and what comes next; a close leading to all work and to a contact line. No section numbers and no labels above headings. The narrative of 05 survives as this anatomy, not as section-by-section prose.
 *Revisit if* a project cannot be told in this anatomy.
+*Amended 2026-12-14:* the facts sit in the title block, as a 2 × 2 grid under the lead beside Fig. 1 (Role, Period / Status, Built with), between a 2px ink rule and a 1px rule, and no longer form a row of their own. Below 900px they come before Fig. 1.
 
 **D-046 · Product screenshots: dark appearance, ink outline, no other user's name**
 Screens show the product's dark appearance inside a generic phone outline drawn as a 2px ink line, never a simulated device of a real brand. The status bar is cropped. Photos by other users may appear with their permission; every username becomes @user. This replaces D-041's "only photos taken by Guillermo"; the rest of D-041 stands.

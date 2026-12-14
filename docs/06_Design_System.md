@@ -124,7 +124,7 @@ Section spacing uses named tokens, not raw values (D-052):
 |---|---|---|
 | `--space-section` | 72 → 120px | Between the sections of a page |
 | `--space-close` | 96 → 160px | Before the case close, and between the close and the footer |
-| `--space-block` | 56px | Above the facts row; above the standing text |
+| `--space-block` | 56px | Between the lead and the facts in the title block |
 | `--space-figures` | 48px | Between figures |
 | `--space-row-start`, `--space-row-end` | 32px, 36px | Inside a decision row |
 | `--space-stack` | 20px | Between stacked text in one column |
@@ -250,7 +250,7 @@ Components are built from tokens and stay minimal.
 
 **Footer** — the colophon (D-047): wordmark and full name, the same four links, the public email, LinkedIn, GitHub and the time in Madrid.
 
-**Project page** — the anatomy of D-045: title block with Fig. 1, facts row, figures with margin notes on a full-bleed ink band (D-053), decisions with crossed-out alternatives, where it stands, case close.
+**Project page** — the anatomy of D-045: title block with Fig. 1 and the facts, figures with margin notes on a full-bleed ink band (D-053), decisions with crossed-out alternatives, where it stands, case close.
 
 **Phone outline** — a figure: the screenshot inside a 2px outline in the text colour of its surface (D-046, amended by D-053), with its caption in the label style.
 

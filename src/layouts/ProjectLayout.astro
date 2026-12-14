@@ -2,14 +2,14 @@
 /**
  * A project page, at either depth (D-011), in the fixed anatomy of D-045:
  *
- *   title block with Fig. 1 → facts row → figures with margin notes, on
+ *   title block with Fig. 1 and the facts → figures with margin notes, on
  *   a full-bleed ink band (D-053) →
  *   decisions beside the alternatives they ruled out → where it stands →
  *   case close, one ruled row
  *
  * A full-depth project is composed entirely from its frontmatter. A brief
  * project has no figures, decisions or standing; its body renders as short
- * prose between the facts and the close (the slot).
+ * prose between the title block and the close (the slot).
  *
  * Everything sits on the 12-column grid and stacks to one column below
  * 900px (D-052). No section numbers and no labels above headings (D-045).
@@ -60,6 +60,26 @@ const figureNumber = (index: number) => index + 2;
 			<div class="title-text">
 				<h1><ProjectTitle {...headline} /></h1>
 				<p class="lead">{lead}</p>
+				<dl class="facts row-list">
+					<div>
+						<dt class="label">{t.role}</dt>
+						<dd>{role}</dd>
+					</div>
+					<div>
+						<dt class="label">{t.period}</dt>
+						<dd>
+							<time datetime={isoMonth(period.start)}>{periodText}</time>
+						</dd>
+					</div>
+					<div>
+						<dt class="label">{t.status}</dt>
+						<dd>{status}</dd>
+					</div>
+					<div>
+						<dt class="label">{t.tech}</dt>
+						<dd>{tech.join(', ')}</dd>
+					</div>
+				</dl>
 			</div>
 			<div class="title-figure">
 				<PhoneFigure
@@ -73,27 +93,6 @@ const figureNumber = (index: number) => index + 2;
 				/>
 			</div>
 		</header>
-
-		<dl class="facts row-list">
-			<div>
-				<dt class="label">{t.role}</dt>
-				<dd>{role}</dd>
-			</div>
-			<div>
-				<dt class="label">{t.period}</dt>
-				<dd>
-					<time datetime={isoMonth(period.start)}>{periodText}</time>
-				</dd>
-			</div>
-			<div>
-				<dt class="label">{t.status}</dt>
-				<dd>{status}</dd>
-			</div>
-			<div>
-				<dt class="label">{t.tech}</dt>
-				<dd>{tech.join(', ')}</dd>
-			</div>
-		</dl>
 
 		{
 			full ? (
@@ -370,8 +369,22 @@ const figureNumber = (index: number) => index + 2;
 		margin-block-start: var(--space-2);
 	}
 
-	.facts {
+	/*
+	 * The facts sit under the lead, beside Fig. 1: two by two at every
+	 * width, a thin rule between the rows. Below 900px they come before
+	 * Fig. 1, in reading order.
+	 */
+	.row-list.facts {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		margin-block-start: var(--space-block);
+	}
+
+	.row-list.facts > div + div {
+		border-block-start: 0;
+	}
+
+	.row-list.facts > div:nth-child(-n + 2) {
+		border-block-end: var(--rule-thin) solid var(--color-rule);
 	}
 
 	/* ---------------------------------------------------------------

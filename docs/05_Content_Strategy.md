@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define what 3G'sO communicates, how work and ideas are structured, and the principles used to create and evolve content.
-Last Updated: 2026-12-10
+Last Updated: 2026-12-14
 ---
 
 # Content Strategy
@@ -74,7 +74,7 @@ Work content is meaningful evidence, not exhaustive documentation.
 Every project is told in one fixed anatomy (D-045). It is short and scannable: a reader judges the work in a minute and finds the reasoning where it is needed.
 
 1. **Title and Fig. 1** — a title that states the result, a lead of one or two sentences, and the product as Fig. 1.
-2. **Facts** — Role, Period, Status, Built with.
+2. **Facts** — Role, Period, Status, Built with, in the title block beside Fig. 1.
 3. **Figures** — the product's screens, each with a margin note that states the rule it shows.
 4. **Decisions** — each decision with its reason, beside the alternative it ruled out, crossed out. *This carries the most weight.*
 5. **Where it stands** — dated figures of what was built (D-041), what is built, one learning and what comes next. What would be done differently appears only when Guillermo chooses it, project by project (D-043).
