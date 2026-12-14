@@ -2,7 +2,7 @@
 Document Version: 1.0
 Status: Approved
 Purpose: Define how Guillermo, Claude in chat and Claude Code work together on this repository.
-Last Updated: 2026-12-12
+Last Updated: 2026-12-14
 ---
 
 # Working Method
@@ -181,6 +181,9 @@ Only footguns observed **in this project**. Inherited footguns are rules without
 | The chat shell sees CRLF files as modified | Through its Linux mount, CRLF files show as modified while `git diff --ignore-cr-at-eol` comes out empty and `git status` on Windows is clean. Check from Windows before reading it as a change |
 | `curl -s` does not follow the 307 from `/work/pidio` to `/work/pidio/` | A check against `/work/pidio` got the redirect, not the page. Request the trailing-slash URL, or add `-L` |
 | Cloudflare reports no checks and no deployments to GitHub for this repository | GitHub cannot confirm that a branch was built. Check its preview directly at `https://<branch-with-dashes>-3gso-platform.guilleggo73.workers.dev`; measured 2026-12-11, `redesign-v2-3gso-platform.guilleggo73.workers.dev/work/pidio` served the `redesign/v2` build |
+| `grep -c` counts lines, not matches | Built HTML puts most of a page on a few long lines: `/work/pidio/` is 51 lines, and `grep -c 'filter="url(#chalk)"'` printed 1 where `grep -o … \| wc -l` printed 7 (measured 2026-12-14). Count markers with `grep -o` piped to `wc -l`, or one grep per marker |
+| Lighthouse and throttled Chromium do not show WebKit's SVG filter cost | Lighthouse mobile scored 100 and Chromium with 4× CPU slowdown scrolled cleanly, while Playwright WebKit with the iPhone 13 descriptor stalled about 800 ms a frame on the chalk filter (R11, 2026-12-14). Check motion in WebKit too |
+| `playwright install <browser>` deletes the browsers no installed Playwright version uses | Installing WebKit for Playwright 1.64.1 removed `chromium-1243`, `chromium_headless_shell-1243` and `ffmpeg-1011` from `%LOCALAPPDATA%\ms-playwright` (R11, 2026-12-14). Check what is there before installing |
 
 Accented characters in prompts to Claude Code have not caused encoding problems in this environment (measured 2026-08-25). Prompts are still written without accents, as a convention shared with Guillermo's other projects.
 
