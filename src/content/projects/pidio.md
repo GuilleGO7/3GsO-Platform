@@ -4,8 +4,8 @@ summary: A Madrid food app built around one question at the table, what should I
 headline:
   text: A menu ranked by what people actually rated
   em: actually
-lead: "Pidio is a Madrid food app for one moment: you are at the table, the menu is in front of you, and you need to know what to order in about ten seconds."
-role: Product and design. I run it on my own today.
+lead: "Pidio is a Madrid food app for one moment: you are at the table, the menu is in front of you, and you want to know what to order."
+role: Founder. Product and design.
 period:
   start: 2026-06-24
 status: Closed beta on iPhone, through TestFlight
@@ -25,7 +25,7 @@ coverCaption: Ranked by real ratings
 coverMark:
   box: [894, 1234, 1062, 1354]
   leaderY: 1478
-  label: Dish No. 1 · rated 10
+  label: Dish No. 1
 rulesLead: Two things Pidio will not do, and where you can see it on screen.
 rules:
   - label: Hundred
@@ -74,9 +74,9 @@ decisions:
       label: Ruled out, for now
       alternative: An Android channel
 standing:
-  # Measured 2026-12-09 19:35 UTC, read-only (D-041); the query and its
+  # Measured 2026-12-13 by the Pidio project, read-only; the query and its
   # result are recorded outside the repository (D-030).
-  measured: 2026-12-09
+  measured: 2026-12-13
   figures:
     - label: Restaurants
       value: "170"
@@ -84,10 +84,10 @@ standing:
       value: "22"
     - label: Dishes
       value: "467"
-  built: "Built: search by neighbourhood, a restaurant page ranked by real ratings, a dish page, and rating with a score, an optional short review and a required photo. Not yet public."
+  built: "Built: search by city, neighbourhood, cuisine or distance, with a map; restaurant pages ranked by real ratings; rating with a score, a required photo and an optional short review; following people and sharing to Instagram. Not yet public."
   learning:
     text: Hiding is an assertion. If nothing sustains an order, it is not shown.
     em: Hiding is an assertion.
-  next: "Next, the closed beta has two jobs: filling the catalogue with real restaurants and dishes, and using the app daily to find what breaks and what does not work in the design. Once both hold up, Pidio goes to the App Store, and the work shifts from building it to getting it known: to people who eat out in Madrid, and to the restaurants themselves."
+  next: "Next: fill the catalogue and use it daily in the closed beta. Then Sign in with Apple and the App Store, and the work shifts to getting it known, to diners and to restaurants."
 draft: false
 ---
