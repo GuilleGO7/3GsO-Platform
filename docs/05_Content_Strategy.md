@@ -80,7 +80,7 @@ Every project is told in one fixed anatomy (D-045). It is short and scannable: a
 5. **Where it stands** — dated figures of what was built (D-041), what is built, one learning and what comes next. What would be done differently appears only when Guillermo chooses it, project by project (D-043).
 6. **Close** — a link to all work and one line inviting questions by email.
 
-There are no section numbers on the page and no labels above headings. The narrative this anatomy replaces — context, problem, role, approach, key decisions, outcome, learnings — survives in it: context and problem in the title and lead, role in the facts, approach and key decisions in the rules and decisions, outcome and learnings in where it stands.
+There are no section numbers on the page and no labels above headings, with one exception: each rule's label (Rule 1 · Fig. 2 — Hundred), which ties the rule to its evidence (D-045, amended 2026-12-14). The narrative this anatomy replaces — context, problem, role, approach, key decisions, outcome, learnings — survives in it: context and problem in the title and lead, role in the facts, approach and key decisions in the rules and decisions, outcome and learnings in where it stands.
 
 ### Two Depths, One Anatomy
 
