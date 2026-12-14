@@ -132,6 +132,7 @@ links            { live?, repo?, doc? }
 cover            image()           — required; Fig. 1
 coverAlt         string            — required
 coverCaption     string
+coverMark        { box, leaderY, label }?  — the chalk loop on Fig. 1 (D-053)
 ogImage          string?
 draft            boolean
 updated          date?
@@ -140,7 +141,9 @@ updated          date?
 `depth: 'full'` adds:
 
 ```
-figures          { image: image(), alt, caption, note }[]   — Fig. 2 onwards
+rulesLead        string            — the lead under "The rules it keeps"
+rules            { label, rule, why, image: image(), alt, caption, note,
+                   ring: { box, leaderY }, underline? }[]     — Fig. 2 onwards
 decisions        { title, reason, figures?: number[],
                    ruledOut: { label, alternative } }[]       — figures must exist
 standing         { measured: date,

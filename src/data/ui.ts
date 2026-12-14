@@ -22,6 +22,9 @@ export const ui = {
 		ongoing: 'present',
 		/** Prefix of a figure number: "Fig. 2". */
 		figure: 'Fig.',
+		/** Prefix of a rule's number: "Rule 1". */
+		rule: 'Rule',
+		rulesHeading: { text: 'The rules it keeps' },
 		decisionsHeading: { text: 'What stayed, and what was crossed out', em: 'crossed out' },
 		standingHeading: { text: 'Where it stands' },
 		/** The date the standing figures were measured. */

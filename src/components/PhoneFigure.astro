@@ -1,18 +1,25 @@
 ---
 /**
- * A product screenshot inside a generic phone outline (D-046): a 2px line
- * in the text colour of its surface, ink on paper and paper on the
- * figures band (D-053), never a simulated device of a real brand. The outline is a drawn illustration, exempt
- * from the interface radii (D-052). Its geometry lives in tokens.css.
+ * A product screenshot inside a generic phone outline (D-046): a 2px ink
+ * line, never a simulated device of a real brand. The outline is a drawn
+ * illustration, exempt from the interface radii (D-052). Its geometry
+ * lives in tokens.css.
  *
  * The screen sits in a frame that clips to the screen radius, so the
- * screenshot can be revealed, and a mark drawn over it, without touching
- * the image (D-041, D-053).
+ * screenshot can be revealed, and marks drawn over it in chalk, without
+ * touching the image (D-041, D-053).
+ *
+ * A rule's figure (D-045, amended 2026-12-14) carries a margin note: real
+ * text, after the caption. From --bp-lg it sits outside the phone on the
+ * mark's side, level with the leader that joins it to the loop; below, it
+ * sits under the caption.
  */
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import Annotation from './Annotation.astro';
 import { ui } from '../data/ui';
+
+type Box = [number, number, number, number];
 
 interface Props {
 	image: ImageMetadata;
@@ -22,23 +29,45 @@ interface Props {
 	number: number;
 	/** Above the fold: load at once rather than lazily. */
 	eager?: boolean;
-	/** In the figures band, which widens the phone from --bp-lg (D-053). */
-	band?: boolean;
+	/** A rule's figure, which widens the phone from --bp-lg (D-053). */
+	wide?: boolean;
 	/** Reveals the screenshot top-down on load (D-053). The parent sets --reveal-delay. */
 	reveal?: boolean;
-	/** A drawn mark: a loop around `box`, and from --bp-lg a leader to `label`. */
+	/**
+	 * A loop around `box` and, from --bp-lg, a leader along `leaderY` out of
+	 * the phone on `side`, to `label` (left) or to the margin note.
+	 */
 	mark?: {
-		box: [number, number, number, number];
+		box: Box;
 		leaderY: number;
-		label: string;
+		label?: string;
+		side?: 'left' | 'right';
 	};
+	/** A short chalk line under `box`. */
+	underline?: Box;
+	/** The margin note, joined to the mark's leader. */
+	note?: string;
 }
 
-const { image, alt, caption, number, eager = false, band = false, reveal = false, mark } =
-	Astro.props;
-/* Image candidates follow --phone-width and, in the band, --phone-width-band. */
-const widths = band ? [282, 320, 564, 640, 846, 960] : [282, 564, 846];
-const sizes = band ? '(min-width: 1200px) 320px, 282px' : '282px';
+const {
+	image,
+	alt,
+	caption,
+	number,
+	eager = false,
+	wide = false,
+	reveal = false,
+	mark,
+	underline,
+	note,
+} = Astro.props;
+/* Image candidates follow --phone-width and, for a rule, --phone-width-rule. */
+const widths = wide ? [282, 320, 564, 640, 846, 960] : [282, 564, 846];
+const sizes = wide ? '(min-width: 1200px) 320px, 282px' : '282px';
+/* Where the leader shows, the phone renders at --phone-width-rule or --phone-width. */
+const phoneWidth = wide ? 320 : 282;
+const side = mark?.side ?? 'left';
+const dims = { width: image.width, height: image.height, phoneWidth };
 ---
 
 <figure class:list={['phone', { reveal }]}>
@@ -54,11 +83,8 @@ const sizes = band ? '(min-width: 1200px) 320px, 282px' : '282px';
 					loading={eager ? 'eager' : 'lazy'}
 					fetchpriority={eager ? 'high' : undefined}
 				/>
-				{
-					mark && (
-						<Annotation kind="ellipse" box={mark.box} width={image.width} height={image.height} />
-					)
-				}
+				{mark && <Annotation kind="ellipse" box={mark.box} side={side} {...dims} />}
+				{underline && <Annotation kind="underline" box={underline} {...dims} />}
 			</div>
 		</div>
 		{
@@ -66,19 +92,30 @@ const sizes = band ? '(min-width: 1200px) 320px, 282px' : '282px';
 				<Annotation
 					kind="leader"
 					box={mark.box}
-					width={image.width}
-					height={image.height}
+					side={side}
 					leaderY={mark.leaderY}
 					label={mark.label}
+					{...dims}
 				/>
 			)
 		}
 	</div>
 	<figcaption class="label">{ui.project.figure} {number} — {caption}</figcaption>
+	{
+		note && (
+			<p
+				class:list={['note', 'label', `note-${side}`]}
+				style={mark ? `--leader-y: ${mark.leaderY / image.height}` : undefined}
+			>
+				{note}
+			</p>
+		)
+	}
 </figure>
 
 <style>
 	.phone {
+		position: relative;
 		inline-size: fit-content;
 		max-inline-size: 100%;
 	}
@@ -144,6 +181,55 @@ const sizes = band ? '(min-width: 1200px) 320px, 282px' : '282px';
 
 	figcaption {
 		margin-block-start: var(--space-caption);
+	}
+
+	/* Accent text on paper, 4.82:1 (docs/06). */
+	.note {
+		margin-block-start: var(--space-2);
+		color: var(--color-accent);
+	}
+
+	/*
+	 * From --bp-lg, beside the phone on the mark's side, centred on the row
+	 * the leader runs along: the outline's border and padding, then that
+	 * share of the screen's height.
+	 */
+	@media (min-width: 1200px) {
+		.note {
+			position: absolute;
+			inset-block-start: calc(
+				var(--rule-thick) + var(--phone-padding) + var(--phone-width) / (var(--phone-ratio)) *
+					var(--leader-y, 0.5)
+			);
+			inline-size: 13ch;
+			margin: 0;
+			translate: 0 -50%;
+		}
+
+		.note-right {
+			inset-inline-start: calc(100% + var(--space-3));
+		}
+
+		.note-left {
+			inset-inline-end: calc(100% + var(--space-3));
+			text-align: end;
+		}
+	}
+
+	/* The note arrives once its leader is drawn (D-053). */
+	:global(html.motion) .note {
+		animation: motion-fade var(--duration-slow) var(--ease-standard)
+			calc(var(--mark-delay, 0ms) + 2 * var(--duration-draw)) backwards;
+	}
+
+	:global(html.motion [data-reveal]:not(.is-in)) .note {
+		animation-play-state: paused;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:global(html.motion) .note {
+			animation: motion-fade var(--duration-base) var(--ease-standard) backwards;
+		}
 	}
 
 	/*

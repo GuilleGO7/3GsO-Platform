@@ -23,7 +23,7 @@ Tokens are named by role, not by appearance, so a second theme is a change of va
 
 ## Colour Tokens
 
-Ten tokens. Every value below is final (D-044, D-053).
+Seven tokens. Every value below is final (D-044, D-053).
 
 | Token | Value | Use |
 |---|---|---|
@@ -34,11 +34,6 @@ Ten tokens. Every value below is final (D-044, D-053).
 | `--color-accent` | `#C4321E` | Signal red: links, the reading-progress line, focus, the line through a crossed-out alternative |
 | `--color-accent-contrast` | `#F3F0E8` | Text on accent: `::selection`, the skip link |
 | `--color-chalk` | `#DD4A32` | Red chalk: marks drawn on screenshots — graphics only, never text (D-053) |
-| `--color-inverse-bg` | `#121212` | The figures band (D-053) |
-| `--color-inverse-text` | `#F3F0E8` | Text and the phone outline on the band |
-| `--color-inverse-muted` | `#A9A49A` | Notes and captions on the band |
-
-Inside the band the three inverse tokens stand in for `--color-bg`, `--color-text` and `--color-text-muted`, so components need no inverse variants.
 
 ### Verified Contrast
 
@@ -51,13 +46,10 @@ Measured 2026-12-09 with the WCAG relative-luminance formula, to the thresholds 
 | `--color-accent` on `--color-bg` | 4.82:1 | AA |
 | `--color-accent-contrast` on `--color-accent` | 4.82:1 | AA |
 | `--color-rule` on `--color-bg` | 1.30:1 | Decorative only |
-| `--color-inverse-text` on `--color-inverse-bg` | 16.45:1 | AAA |
-| `--color-inverse-muted` on `--color-inverse-bg` | 7.55:1 | AAA |
-| `--color-accent` on `--color-inverse-bg` | 3.41:1 | Graphics only, never text |
 | `--color-chalk` on `--color-bg` | 3.62:1 | Graphics only, never text |
 | `--color-chalk` on the dark screens (`#2A2320`, `#28231F`) | 3.75:1, 3.78:1 | Graphics only, never text |
 
-The inverse rows were measured on 2026-12-11; the chalk rows on 2026-12-14. The accent on the same screens gives 2.81:1 and 2.83:1, which is why the chalk is lighter.
+The chalk rows were measured on 2026-12-14. The accent on the same screens gives 2.81:1 and 2.83:1, which is why the chalk is lighter.
 
 `--color-text-muted` must stay at or above 4.5:1 on paper: it carries labels at 12px. It is for secondary content only, never for primary reading text.
 
@@ -65,7 +57,7 @@ The inverse rows were measured on 2026-12-11; the chalk rows on 2026-12-14. The 
 
 ### Colour Rules
 
-- The accent is kept for links, the reading-progress line, focus, crossed-out alternatives, and the drawn marks of D-053 (title emphasis and its underline, annotation labels, the band arrow, the drawn strike). Marks drawn on screenshots are red chalk, in `--color-chalk`. Nothing else is red.
+- The accent is kept for links, the reading-progress line, focus, crossed-out alternatives, and the drawn marks of D-053 (title emphasis and its underline, annotation labels and margin notes, the drawn strike). Marks drawn on screenshots are red chalk, in `--color-chalk`. Nothing else is red.
 - No gradients. No shadows. The drawn strike is painted with a single-colour gradient, a flat fill (D-053).
 - Semantic colours (success, warning, error) are not defined in v1; no feature consumes them.
 - New colours require a recorded reason in `12_Decision_Record.md`.
@@ -96,7 +88,7 @@ Eight roles (D-052). The display-face roles are fluid via `clamp()`: the minimum
 | `--text-item` | 26 → 34px | display | 1.15 | −0.01em | Item headings (`h3`), the learning, a date figure |
 | `--text-lead` | 20 → 24px | body or display | 1.40 | 0 | The lead; a crossed-out alternative (display) |
 | `--text-body` | 17px | body | 1.55 | 0 | Running text, facts, navigation |
-| `--text-small` | 13px | body or mono | 1.60 | 0 | The full name, margin notes, the footer email |
+| `--text-small` | 13px | body or mono | 1.60 | 0 | The full name, the footer email |
 | `--text-label` | 12px | mono, uppercase | 1.40 | +0.04em | Labels, captions, `dt` |
 
 The wordmark sets at `--leading-mark` (0.9) so it sits tight to the name beneath it.
@@ -108,7 +100,7 @@ Headline figures use the display face with `font-variant-numeric: tabular-nums`.
 - No arbitrary font sizes. A size needed twice is a role; a size the scale lacks is a recorded decision (D-052).
 - Never use `--text-label` for running text.
 - Text is stored in natural case; uppercase is set with `text-transform`.
-- Long-form content keeps to a measure: `--width-reading` (68ch) for prose, `--measure-lead` (42ch), `--measure-reason` (44ch), `--measure-note` (28ch).
+- Long-form content keeps to a measure: `--width-reading` (68ch) for prose, `--measure-lead` (42ch), `--measure-reason` (44ch).
 
 ---
 
@@ -125,7 +117,7 @@ Section spacing uses named tokens, not raw values (D-052):
 | `--space-section` | 72 → 120px | Between the sections of a page |
 | `--space-close` | 96 → 160px | Before the case close, and between the close and the footer |
 | `--space-block` | 56px | Between the lead and the facts in the title block |
-| `--space-figures` | 48px | Between figures |
+| `--space-figures` | 48px | From 1200px, between a rule's phone and the centre of the grid |
 | `--space-row-start`, `--space-row-end` | 32px, 36px | Inside a decision row |
 | `--space-stack` | 20px | Between stacked text in one column |
 | `--space-caption` | 14px | Between a figure and its caption |
@@ -181,7 +173,7 @@ Marks drawn on screenshots (the loop, its leader and connecting lines, underline
 
 `--radius-sm: 4px` — the only interface radius (D-044: 0–4px). Most surfaces are square.
 
-**The phone outline is exempt** (D-052): it is a drawn device illustration, not interface. Its geometry is tokenised: `--phone-width` 282px, `--phone-ratio` 1170 / 2402, `--phone-padding` 7px, `--phone-radius` 46px, `--phone-screen-radius` 37px. In the figures band, `--phone-width-band` 320px applies from 1200px and the second figure sits `--figure-offset` 56px lower (D-053). It is a generic outline, never a simulated device of a real brand (D-046).
+**The phone outline is exempt** (D-052): it is a drawn device illustration, not interface. Its geometry is tokenised: `--phone-width` 282px, `--phone-ratio` 1170 / 2402, `--phone-padding` 7px, `--phone-radius` 46px, `--phone-screen-radius` 37px. In the rules section, `--phone-width-rule` 320px applies from 1200px, where each phone starts half way down the one before it (D-045, amended 2026-12-14). It is a generic outline, never a simulated device of a real brand (D-046).
 
 ## Elevation
 
@@ -202,29 +194,26 @@ No library (D-048): CSS transitions, scroll-driven animations and the View Trans
 | `--ease-out-strong` | `cubic-bezier(0.23, 1, 0.32, 1)` | The close arrow |
 | `--nudge` | `8px` | How far the close arrow moves; a phone figure's hover lift |
 | `--duration-entrance` | `900ms` | Title words, the phone of Fig. 1 |
-| `--duration-reveal` | `700ms` | Rows, the lead, the band opening |
+| `--duration-reveal` | `700ms` | Rows, the lead, a rule's text |
 | `--duration-draw` | `600ms` | Underlines, strikes, annotations |
 | `--duration-count` | `1600ms` | The standing figures counting up |
 | `--stagger-word` | `60ms` | Between title words |
-| `--stagger-figure` | `200ms` | Between phones in the band |
+| `--stagger-figure` | `200ms` | Before Fig. 1 enters; between a rule's text and its phone |
 | `--stagger-row` | `350ms` | Between decision rows |
 | `--ease-spring` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Title words: overshoot, then settle |
 | `--ease-in-out-strong` | `cubic-bezier(0.77, 0, 0.175, 1)` | Clip reveals and drawn lines |
 | `--rise-text` | `12px` | How far the lead rises |
 | `--rise-row` | `28px` | How far a decision row rises |
-| `--rise-figure` | `48px` | How far Fig. 1 rises |
-| `--rise-band` | `80px` | How far a phone in the band rises |
+| `--rise-figure` | `48px` | How far Fig. 1 and a rule's phone rise |
 | `--word-start` | `70%` | Where a title word starts, below its line |
 | `--tilt-word` | `7deg` | A title word's starting tilt |
-| `--tilt-figure` | `3deg` | A band phone's starting tilt |
 | `--pop-from` / `--pop-peak` | `0.6` / `1.12` | The emphasised word's scale pop |
 | `--zoom-hover` | `1.04` | A screenshot's zoom on hover |
 | `--press` | `0.97` | An email link when pressed |
-| `--band-inset` | `10% 6%` | The band's clip before it opens |
 
 The reading-progress line on project pages is a scroll-driven animation of `transform: scaleX`, with no JavaScript; where `animation-timeline` is unsupported it is hidden.
 
-`prefers-reduced-motion: reduce` is honoured globally: entrances become 200ms opacity fades; no transform, clip or drawing; counters show their final values. Without JavaScript every element is in its final state (D-053). No information depends on motion.
+`prefers-reduced-motion: reduce` is honoured globally: entrances and drawn marks become 200ms opacity fades; no transform, clip or drawing; hovers change colour only; counters show their final values. Without JavaScript every element is in its final state (D-053). No information depends on motion.
 
 ---
 
@@ -250,9 +239,9 @@ Components are built from tokens and stay minimal.
 
 **Footer** — the colophon (D-047): wordmark and full name, the same four links, the public email, LinkedIn, GitHub and the time in Madrid.
 
-**Project page** — the anatomy of D-045: title block with Fig. 1 and the facts, figures with margin notes on a full-bleed ink band (D-053), decisions with crossed-out alternatives, where it stands, case close.
+**Project page** — the anatomy of D-045: title block with Fig. 1 and the facts, the rules it keeps, each beside the screen that shows it (D-045, amended 2026-12-14), decisions with crossed-out alternatives, where it stands, case close.
 
-**Phone outline** — a figure: the screenshot inside a 2px outline in the text colour of its surface (D-046, amended by D-053), with its caption in the label style.
+**Phone outline** — a figure: the screenshot inside a 2px ink outline (D-046), with its caption in the label style; a rule's figure adds its margin note in the accent.
 
 **Links** — clearly identifiable in prose: accent and underline.
 

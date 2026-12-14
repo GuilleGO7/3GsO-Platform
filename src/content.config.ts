@@ -28,14 +28,17 @@ const emphasised = z
 		message: '`em` must occur inside `text`',
 	});
 
+/** [x1, y1, x2, y2] in source-image pixels. */
+const box = z.tuple([z.number(), z.number(), z.number(), z.number()]);
+
 /*
  * A project page has a fixed anatomy (D-045). Both depths share the title
- * block, the facts row and the close; a full-depth project adds figures,
- * decisions and where it stands, all from frontmatter, and has no body
- * (enforced in src/pages/work/[slug].astro). A brief project renders its
- * body as short prose between the facts and the close.
+ * block, with the facts, and the close; a full-depth project adds the rules
+ * it keeps, decisions and where it stands, all from frontmatter, and has no
+ * body (enforced in src/pages/work/[slug].astro). A brief project renders
+ * its body as short prose between the title block and the close.
  *
- * The cover is Fig. 1; `figures` are numbered from Fig. 2.
+ * The cover is Fig. 1; each rule's figure is numbered from Fig. 2.
  */
 const projects = defineCollection({
 	loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
@@ -87,21 +90,33 @@ const projects = defineCollection({
 		const full = z.object({
 			...shared,
 			depth: z.literal('full'),
-			figures: z
+			/** The lead under "The rules it keeps" (D-045, amended 2026-12-14). */
+			rulesLead: z.string(),
+			/**
+			 * The rules the product keeps, each beside the screen that shows
+			 * it. Rendered "Rule n · Fig. n + 1 — label", numbered by position.
+			 */
+			rules: z
 				.array(
 					z.object({
+						/** The screen's name, after the rule and figure numbers. */
+						label: z.string(),
+						/** The rule itself, the item heading. */
+						rule: z.string(),
+						/** Why, and where it can be seen on screen. */
+						why: z.string(),
 						image: image(),
 						alt: z.string(),
 						caption: z.string(),
-						/** The margin note beside the figures. */
+						/** The margin note beside the phone, joined to the ring. */
 						note: z.string(),
 						/**
-						 * What the note points at (D-053): [x1, y1, x2, y2] in
-						 * source-image pixels. An arrow runs from the note to
-						 * the left of this box. First figure only, the one whose
-						 * note sits level with it.
+						 * A chalk ring around `box` (D-053); from --bp-lg a line
+						 * along the empty row at `leaderY` joins it to the note.
 						 */
-						pointer: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional(),
+						ring: z.object({ box, leaderY: z.number() }),
+						/** A short chalk line under `box`. */
+						underline: box.optional(),
 					}),
 				)
 				.min(1),
@@ -131,15 +146,27 @@ const projects = defineCollection({
 
 		return z.discriminatedUnion('depth', [brief, full]).superRefine((project, ctx) => {
 			if (project.depth !== 'full') return;
-			/* The cover is Fig. 1, so the last figure is Fig. figures.length + 1. */
-			const last = project.figures.length + 1;
-			project.figures.forEach((figure, index) => {
-				if (index > 0 && figure.pointer) {
-					ctx.addIssue({
-						code: 'custom',
-						path: ['figures', index, 'pointer'],
-						message: 'Only the first figure can carry a pointer',
-					});
+			/* The cover is Fig. 1, so the last figure is Fig. rules.length + 1. */
+			const last = project.rules.length + 1;
+			/*
+			 * A box inside out, or before the image's origin, is a typo: fail
+			 * the build. The image's size is not known here (image() resolves
+			 * later), so the far edges are checked by eye against the image.
+			 */
+			const valid = ([x1, y1, x2, y2]: number[]) => x1 >= 0 && y1 >= 0 && x1 < x2 && y1 < y2;
+			project.rules.forEach((rule, index) => {
+				const boxes: [string, number[] | undefined][] = [
+					['ring', rule.ring.box],
+					['underline', rule.underline],
+				];
+				for (const [name, value] of boxes) {
+					if (value && !valid(value)) {
+						ctx.addIssue({
+							code: 'custom',
+							path: ['rules', index, name],
+							message: 'A box is [x1, y1, x2, y2], with x1 < x2 and y1 < y2, from 0',
+						});
+					}
 				}
 			});
 			project.decisions.forEach((decision, index) => {

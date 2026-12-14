@@ -26,30 +26,48 @@ coverMark:
   box: [894, 1234, 1062, 1354]
   leaderY: 1478
   label: Dish No. 1 · rated 10
-figures:
-  - image: ../../assets/images/pidio/pidio-buscar-chamberi-oscuro.jpg
-    alt: "Pidio's search screen in dark mode, filtered to the Chamberí neighbourhood, led by Jingping E Hijo with a 9.3 score."
-    caption: Search by neighbourhood
-    note: "If you would say “I had dinner in X”, X is a neighbourhood."
-    # The "En Chamberí" chip, in pixels of the 1170 × 2402 screenshot.
-    pointer: [60, 300, 410, 382]
-  - image: ../../assets/images/pidio/pidio-hundred-oscuro.jpg
+rulesLead: Two things Pidio will not do, and where you can see it on screen.
+rules:
+  - label: Hundred
+    rule: A menu is ranked only once two dishes are rated.
+    why: Hundred has one rated dish. It shows with its score, but nothing is put in order until a second one is rated.
+    image: ../../assets/images/pidio/pidio-hundred-oscuro.jpg
     alt: "Pidio's page for Hundred in dark mode with a single rated dish, Singular Burguer, and no ranking."
-    caption: One dish rated, no ranking yet
-    note: A menu ranks only once two dishes are rated.
+    caption: Hundred, one dish rated
+    note: 1 rated · not ranked
+    # The "9" badge and "1 valoración", in pixels of the 1170 × 2402
+    # screenshot; the line to the note runs right along the empty row
+    # under the dish (D-053).
+    ring:
+      box: [258, 1100, 580, 1172]
+      leaderY: 1206
+  - label: Rating a dish
+    rule: No rating goes out without a real photo.
+    why: Publish stays off until there is a photo of the dish and a score. The review is optional; the photo is not.
+    image: ../../assets/images/pidio/pidio-valorar-oscuro.jpg
+    alt: "Pidio's rating screen in dark mode: the publish button is off and reads that the photo and the score are missing."
+    caption: Rating, before the photo
+    note: Off until photo + score
+    # "Falta la foto y la nota" and the disabled button, in pixels of the
+    # 1170 × 2402 screenshot; the line to the note runs left along the
+    # empty row below. The underline marks "La foto es obligatoria…".
+    ring:
+      box: [60, 1980, 1110, 2205]
+      leaderY: 2262
+    underline: [60, 690, 1052, 720]
 decisions:
   - title: Rank by real ratings, never by reputation
-    reason: "A hand-assigned “fame” score went in September 2026: nobody could say where a new restaurant’s fame would come from."
+    reason: A recommendation whose source can’t be stated is not published.
     figures: [1, 3]
     ruledOut:
       label: Ruled out
-      alternative: "A “We recommend” block above the ranking"
-  - title: Neighbourhoods as people in Madrid say them
-    reason: Search matches stored values exactly, so the list is closed at 22 and only grows by decision.
+      alternative: A hand-assigned fame score
+  - title: A restaurant’s score is the average of its rated dishes
+    reason: It needs two rated dishes or more; with fewer, the restaurant has no score and no order.
     figures: [2]
     ruledOut:
       label: Ruled out
-      alternative: The administrative map
+      alternative: The No. 1 dish’s score as the restaurant’s
   - title: An iPhone beta, without a Mac
     reason: Everyone in the beta uses an iPhone. The app is compiled in the cloud from Windows and shipped through TestFlight.
     ruledOut:

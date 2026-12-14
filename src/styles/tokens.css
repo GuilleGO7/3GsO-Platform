@@ -42,19 +42,6 @@
 	 */
 	--color-chalk: #DD4A32;
 
-	/*
-	 * The inverse surface: the figures band of a project page (D-053).
-	 * Inside the band these are mapped onto bg, text and text-muted, so
-	 * components need no inverse variants. Measured on inverse-bg:
-	 *
-	 *   inverse-text    16.45:1   AAA
-	 *   inverse-muted    7.55:1   AAA  — notes and captions
-	 *   accent           3.41:1   graphics only, never text
-	 */
-	--color-inverse-bg: #121212;
-	--color-inverse-text: #F3F0E8;
-	--color-inverse-muted: #A9A49A;
-
 	/* ---------------------------------------------------------------
 	 * Typography (D-044, D-052)
 	 *
@@ -111,7 +98,6 @@
 	/* Line lengths for running text, in the face that sets them. */
 	--measure-lead: 42ch;
 	--measure-reason: 44ch;
-	--measure-note: 28ch;
 	--width-reading: 68ch;
 
 	/* ---------------------------------------------------------------
@@ -133,7 +119,7 @@
 	/* Between the sections of a page; between the last section and the close. */
 	--space-section: 4.5rem;
 	--space-close: 6rem;
-	/* Above the facts row; between figures; above the standing text. */
+	/* Above the facts; between rules, stacked; a rule's phone from the centre. */
 	--space-block: 3.5rem;
 	--space-figures: 3rem;
 	/* Inside a decision row, and between stacked text in a column. */
@@ -191,10 +177,8 @@
 	--phone-padding: 7px;
 	--phone-radius: 46px;
 	--phone-screen-radius: 37px;
-	/* In the figures band from --bp-lg, where two fit side by side (D-053). */
-	--phone-width-band: 320px;
-	/* The second figure in the band sits this much lower. */
-	--figure-offset: 3.5rem;
+	/* A rule's phone from --bp-lg, where the rules stagger (D-045, amended). */
+	--phone-width-rule: 320px;
 
 	/* ---------------------------------------------------------------
 	 * Motion (D-048, D-053)
@@ -208,7 +192,7 @@
 	--duration-slow: 320ms;
 	/* Title words; the phone of Fig. 1. */
 	--duration-entrance: 900ms;
-	/* Rows, the lead, the band opening. */
+	/* Rows, the lead, a rule's text. */
 	--duration-reveal: 700ms;
 	/* Underlines, strikes, annotations. */
 	--duration-draw: 600ms;
@@ -230,15 +214,12 @@
 	--rise-text: var(--space-3); /* 12px */
 	--rise-row: 1.75rem; /* 28px */
 	--rise-figure: var(--space-7); /* 48px */
-	--rise-band: 5rem; /* 80px */
 	--word-start: 70%;
 	--tilt-word: 7deg;
-	--tilt-figure: 3deg;
 	--pop-from: 0.6;
 	--pop-peak: 1.12;
 	--zoom-hover: 1.04;
 	--press: 0.97;
-	--band-inset: 10% 6%;
 }
 
 /* Desktop distances from md upward (--bp-md). */

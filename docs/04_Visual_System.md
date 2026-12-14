@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the visual direction and intent of the 3G'sO platform.
-Last Updated: 2026-12-12
+Last Updated: 2026-12-14
 ---
 
 # Visual System
@@ -99,7 +99,7 @@ The layout system creates structure while preserving freedom for expressive comp
 
 Spacing is part of the visual language, not a byproduct of it.
 
-Generous whitespace creates focus, hierarchy, calmness and separation between ideas. Spacing groups; rules divide. Containers and boxes are not used to group content. A full-bleed inverse band may open a section of evidence (D-053); it is a surface, not a box around content.
+Generous whitespace creates focus, hierarchy, calmness and separation between ideas. Spacing groups; rules divide. Containers and boxes are not used to group content.
 
 Major sections have enough vertical space to feel independent while maintaining a coherent rhythm.
 

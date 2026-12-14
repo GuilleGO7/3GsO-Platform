@@ -1,60 +1,75 @@
 ---
 /**
- * A drawn mark over a screenshot (D-053): an accent stroke that points at
- * the evidence. The image file is never edited (D-041); the mark is an
- * overlay placed in the source image's own pixels, so it stays on its
- * target at any rendered size. Every mark is aria-hidden: the figure's
- * alt text already says what it points at.
+ * A drawn mark over a screenshot (D-053): a stroke of red chalk that
+ * points at the evidence. The image file is never edited (D-041); the mark
+ * is an overlay placed in the source image's own pixels, so it stays on
+ * its target at any rendered size. Every mark is aria-hidden: the figure's
+ * alt text, and a rule's margin note, already say what it points at.
  *
- *   ellipse  a hand-drawn loop around `box`, inside the screen frame
- *   leader   a line from that loop, along the empty row at `leaderY`, out
- *            of the phone to a mono label on its left. It shows only from
- *            --bp-lg, where there is room for the label beside Fig. 1.
- *   arrow    from a margin note to the left of `box` in the figure beside
- *            it, ending just outside the phone, so it runs on the band's
- *            ink only (accent 3.41:1, graphics). Placed inside the note;
- *            the parent sets --figure-start, the distance from the note's
- *            start to the figure's. It shows from --bp-md.
+ *   ellipse    a hand-drawn loop around `box`, inside the screen frame. It
+ *              starts on the side its leader leaves from.
+ *   leader     a line from that loop, along the empty row at `leaderY`, out
+ *              of the phone on `side`. On the left it ends at a mono
+ *              `label` (Fig. 1); on the right, or without a label, it ends
+ *              where the figure places its margin note. It shows only from
+ *              --bp-lg, where there is room beside the phone.
+ *   underline  a short line drawn under `box`, inside the screen frame.
  *
- * The loop and the leader are drawn in red chalk (ChalkFilter.astro) in
- * --color-chalk, lighter than the accent so it holds 3:1 with no halo:
- * 3.74:1 to 3.78:1 on the dark screens, 3.62:1 on paper (docs/06). The
- * label stays in the accent, without chalk.
+ * Every mark is drawn in red chalk (ChalkFilter.astro) in --color-chalk,
+ * lighter than the accent so it holds 3:1 with no halo: 3.74:1 to 3.78:1
+ * on the dark screens, 3.62:1 on paper (docs/06). The label stays in the
+ * accent, without chalk.
  *
- * The ellipse and leader overlays have the image's own proportions, so
- * they scale evenly and their strokes can be drawn with stroke-dashoffset.
- * Stroke widths are set in source pixels through --mark-scale, for
- * Fig. 1's --phone-width. The arrow stretches with the layout, so it keeps
- * its stroke with non-scaling-stroke and is drawn by a clip from the left.
+ * The overlays have the image's own proportions, so they scale evenly and
+ * their strokes can be drawn with stroke-dashoffset. Stroke widths are set
+ * in source pixels through --mark-scale, for `phoneWidth`, the width the
+ * phone renders at wherever the leader shows.
  */
 interface Props {
-	kind: 'ellipse' | 'leader' | 'arrow';
+	kind: 'ellipse' | 'leader' | 'underline';
 	/** [x1, y1, x2, y2] in source-image pixels. */
 	box: [number, number, number, number];
 	/** Source-image size, for the viewBox. */
 	width: number;
 	height: number;
+	/** ellipse, leader: the side the leader leaves the phone from. */
+	side?: 'left' | 'right';
+	/** The width the phone renders at where the leader shows, in CSS pixels. */
+	phoneWidth?: number;
 	/** leader: the y, in source pixels, of an empty row to run along. */
 	leaderY?: number;
-	/** leader: the label's text, stored in natural case. */
+	/** leader: the label's text, stored in natural case. Left side only. */
 	label?: string;
 }
 
-const { kind, box, width, height, leaderY = 0, label = '' } = Astro.props;
+const {
+	kind,
+	box,
+	width,
+	height,
+	side = 'left',
+	phoneWidth = 282,
+	leaderY = 0,
+	label = '',
+} = Astro.props;
 const [x1, y1, x2, y2] = box;
+const fixed = (n: number) => Math.round(n * 10) / 10;
+const viewBox = `0 0 ${width} ${height}`;
+const scale = `--mark-scale: ${fixed(width / phoneWidth)}`;
 
 /*
  * The loop: an ellipse a little larger than the box, tilted, drawn past
- * its own start and closing slightly wide, as a pen would.
+ * its own start and closing slightly wide, as a pen would. The tilt is
+ * capped so the ends of a wide loop lift no more than 20 source pixels.
  */
 const cx = (x1 + x2) / 2;
 const cy = (y1 + y2) / 2;
 const rx = (x2 - x1) / 2 + 28;
 const ry = (y2 - y1) / 2 + 26;
-const tilt = (-5 * Math.PI) / 180;
-const start = 0.62 * Math.PI;
-const sweep = 2 * Math.PI + 0.45;
-const steps = 48;
+const tilt = -Math.min((5 * Math.PI) / 180, Math.asin(Math.min(1, 20 / rx)));
+const start = side === 'left' ? 0.62 * Math.PI : 0.38 * Math.PI;
+const sweep = (side === 'left' ? 1 : -1) * (2 * Math.PI + 0.45);
+const steps = 64;
 const point = (t: number) => {
 	const theta = start + t * sweep;
 	const grow = 1 + 0.07 * (t - 0.5);
@@ -65,42 +80,38 @@ const point = (t: number) => {
 		cy + ex * Math.sin(tilt) + ey * Math.cos(tilt),
 	] as const;
 };
-const fixed = (n: number) => Math.round(n * 10) / 10;
 const loop = Array.from({ length: steps + 1 }, (_, k) => point(k / steps))
 	.map(([x, y], k) => `${k === 0 ? 'M' : 'L'}${fixed(x)} ${fixed(y)}`)
 	.join('');
 
 /*
- * The leader starts where the loop starts, drops to the empty row, and
- * runs left out of the phone. Fig. 1 renders at --phone-width (282px)
- * wherever the leader shows, so 15px left of the screen, which ends it
- * 6px outside the outline, is a fixed distance in source pixels.
+ * The leader starts where the loop starts, bends to the empty row, and
+ * runs out of the phone on its side, ending 15px outside the screen: 6px
+ * outside the outline, a fixed distance in source pixels at phoneWidth.
  */
-const PHONE_WIDTH = 282;
 const OUTSIDE = 15;
 const [sx, sy] = point(0);
-const endX = fixed((-OUTSIDE * width) / PHONE_WIDTH);
-const leader = `M${fixed(sx)} ${fixed(sy)}C${fixed(sx - 6)} ${fixed(sy + (leaderY - sy) * 0.7)} ${fixed(sx - 22)} ${leaderY} ${fixed(sx - 70)} ${leaderY}L${endX} ${leaderY}`;
-const viewBox = `0 0 ${width} ${height}`;
-const scale = `--mark-scale: ${fixed(width / PHONE_WIDTH)}`;
-/* The arrow lands level with the middle of the box, as a share of the image width. */
-const target = `--target-y: ${Math.round((cy / width) * 10000) / 10000}`;
+const dir = side === 'left' ? -1 : 1;
+const endX = fixed(side === 'left' ? (-OUTSIDE * width) / phoneWidth : width + (OUTSIDE * width) / phoneWidth);
+const leader = `M${fixed(sx)} ${fixed(sy)}C${fixed(sx + dir * 6)} ${fixed(sy + (leaderY - sy) * 0.7)} ${fixed(sx + dir * 22)} ${leaderY} ${fixed(sx + dir * 70)} ${leaderY}L${endX} ${leaderY}`;
+
+/* The underline: just below the box, with a slight waver. */
+const uy = y2 + 10;
+const uw = x2 - x1;
+const underline = `M${x1} ${uy + 3}C${fixed(x1 + uw * 0.3)} ${uy - 4} ${fixed(x1 + uw * 0.62)} ${uy + 6} ${x2} ${uy - 2}`;
 ---
 
 {
-	kind === 'arrow' ? (
-		<span class="arrow" style={target} aria-hidden="true">
-			<svg class="arrow-line" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
-				<path d="M0 0C55 0 40 100 100 100" />
-			</svg>
-			<svg class="arrow-head" viewBox="0 0 12 12" focusable="false">
-				<path d="M3 2L10 6L3 10" />
-			</svg>
-		</span>
-	) : kind === 'ellipse' ? (
+	kind === 'ellipse' ? (
 		<svg class="mark ellipse" viewBox={viewBox} style={scale} aria-hidden="true" focusable="false">
 			<g filter="url(#chalk)">
 				<path class="stroke" d={loop} pathLength="1" />
+			</g>
+		</svg>
+	) : kind === 'underline' ? (
+		<svg class="mark underline" viewBox={viewBox} style={scale} aria-hidden="true" focusable="false">
+			<g filter="url(#chalk)">
+				<path class="stroke" d={underline} pathLength="1" />
 			</g>
 		</svg>
 	) : (
@@ -110,9 +121,11 @@ const target = `--target-y: ${Math.round((cy / width) * 10000) / 10000}`;
 					<path class="stroke" d={leader} pathLength="1" />
 				</g>
 			</svg>
-			<span class="leader-label label" style={`--leader-y: ${leaderY / height}`} aria-hidden="true">
-				{label}
-			</span>
+			{label && (
+				<span class="leader-label label" style={`--leader-y: ${leaderY / height}`} aria-hidden="true">
+					{label}
+				</span>
+			)}
 		</>
 	)
 }
@@ -162,61 +175,9 @@ const target = `--target-y: ${Math.round((cy / width) * 10000) / 10000}`;
 		pointer-events: none;
 	}
 
-	/*
-	 * The arrow starts beside the note's first line and ends 4px left of
-	 * the phone's outline, level with the box, arriving horizontally.
-	 */
-	.arrow {
-		position: absolute;
-		inset-inline-start: calc(100% + var(--space-2));
-		inset-block-start: calc(var(--leading-small) * 0.5em);
-		inline-size: calc(var(--figure-start) - 100% - var(--space-2) - var(--space-1));
-		block-size: calc(
-			var(--rule-thick) + var(--phone-padding) + var(--phone-width) * var(--target-y) -
-				var(--leading-small) * 0.5em
-		);
-		pointer-events: none;
-	}
-
-	.arrow svg {
-		position: absolute;
-		overflow: visible;
-		fill: none;
-		stroke: var(--color-accent);
-		stroke-width: var(--rule-drawn);
-		stroke-linecap: round;
-		stroke-linejoin: round;
-	}
-
-	.arrow path {
-		vector-effect: non-scaling-stroke;
-	}
-
-	.arrow-line {
-		inset: 0;
-		inline-size: 100%;
-		max-inline-size: none;
-		block-size: 100%;
-	}
-
-	.arrow-head {
-		inset-inline-end: 0;
-		inset-block-end: 0;
-		inline-size: var(--space-3);
-		block-size: var(--space-3);
-		translate: 0 50%;
-	}
-
 	.leader,
-	.leader-label,
-	.arrow {
+	.leader-label {
 		display: none;
-	}
-
-	@media (min-width: 900px) {
-		.arrow {
-			display: block;
-		}
 	}
 
 	@media (min-width: 1200px) {
@@ -227,8 +188,9 @@ const target = `--target-y: ${Math.round((cy / width) * 10000) / 10000}`;
 	}
 
 	/* ---------------------------------------------------------------
-	 * Drawn once, after the screen is revealed (D-053). The parent sets
-	 * --mark-delay; loop, then leader, then label.
+	 * Drawn once (D-053): loop, then leader and underline, then label.
+	 * The parent sets --mark-delay. Inside a row that reveals on entry,
+	 * the drawing waits, paused, until the row is in.
 	 * --------------------------------------------------------------- */
 
 	:global(html.motion) .ellipse path {
@@ -236,7 +198,8 @@ const target = `--target-y: ${Math.round((cy / width) * 10000) / 10000}`;
 			backwards;
 	}
 
-	:global(html.motion) .leader path {
+	:global(html.motion) .leader path,
+	:global(html.motion) .underline path {
 		animation: mark-draw var(--duration-draw) var(--ease-in-out-strong)
 			calc(var(--mark-delay, 0ms) + var(--duration-draw)) backwards;
 	}
@@ -246,27 +209,9 @@ const target = `--target-y: ${Math.round((cy / width) * 10000) / 10000}`;
 			calc(var(--mark-delay, 0ms) + 2 * var(--duration-draw)) backwards;
 	}
 
-	/*
-	 * The arrow, once its band is revealed (D-053): wiped in from the left
-	 * after the phones land. The parent sets --arrow-delay.
-	 */
-	:global(html.motion [data-reveal]:not(.is-in)) .arrow {
-		clip-path: inset(calc(-1 * var(--space-2)) calc(100% + var(--space-2)) calc(-1 * var(--space-2)) calc(-1 * var(--space-2)));
-	}
-
-	:global(html.motion .is-in) .arrow {
-		animation: arrow-draw var(--duration-draw) var(--ease-in-out-strong) var(--arrow-delay, 0ms)
-			backwards;
-	}
-
-	@keyframes arrow-draw {
-		from {
-			clip-path: inset(calc(-1 * var(--space-2)) calc(100% + var(--space-2)) calc(-1 * var(--space-2)) calc(-1 * var(--space-2)));
-		}
-
-		to {
-			clip-path: inset(calc(-1 * var(--space-2)));
-		}
+	:global(html.motion [data-reveal]:not(.is-in)) .mark path,
+	:global(html.motion [data-reveal]:not(.is-in)) .leader-label {
+		animation-play-state: paused;
 	}
 
 	@keyframes mark-draw {
@@ -278,15 +223,6 @@ const target = `--target-y: ${Math.round((cy / width) * 10000) / 10000}`;
 	@media (prefers-reduced-motion: reduce) {
 		:global(html.motion) .mark path,
 		:global(html.motion) .leader-label {
-			animation: motion-fade var(--duration-base) var(--ease-standard) backwards;
-		}
-
-		:global(html.motion [data-reveal]:not(.is-in)) .arrow {
-			clip-path: none;
-			opacity: 0;
-		}
-
-		:global(html.motion .is-in) .arrow {
 			animation: motion-fade var(--duration-base) var(--ease-standard) backwards;
 		}
 	}
