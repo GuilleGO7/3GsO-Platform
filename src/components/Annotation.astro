@@ -16,8 +16,10 @@
  *            the parent sets --figure-start, the distance from the note's
  *            start to the figure's. It shows from --bp-md.
  *
- * Where an accent stroke crosses the screenshot it runs over a paper halo,
- * which keeps it above 3:1 against the dark screen.
+ * The loop and the leader are drawn in red chalk (ChalkFilter.astro) in
+ * --color-chalk, lighter than the accent so it holds 3:1 with no halo:
+ * 3.74:1 to 3.78:1 on the dark screens, 3.62:1 on paper (docs/06). The
+ * label stays in the accent, without chalk.
  *
  * The ellipse and leader overlays have the image's own proportions, so
  * they scale evenly and their strokes can be drawn with stroke-dashoffset.
@@ -97,14 +99,16 @@ const target = `--target-y: ${Math.round((cy / width) * 10000) / 10000}`;
 		</span>
 	) : kind === 'ellipse' ? (
 		<svg class="mark ellipse" viewBox={viewBox} style={scale} aria-hidden="true" focusable="false">
-			<path class="halo" d={loop} pathLength="1" />
-			<path class="stroke" d={loop} pathLength="1" />
+			<g filter="url(#chalk)">
+				<path class="stroke" d={loop} pathLength="1" />
+			</g>
 		</svg>
 	) : (
 		<>
 			<svg class="mark leader" viewBox={viewBox} style={scale} aria-hidden="true" focusable="false">
-				<path class="halo" d={leader} pathLength="1" />
-				<path class="stroke" d={leader} pathLength="1" />
+				<g filter="url(#chalk)">
+					<path class="stroke" d={leader} pathLength="1" />
+				</g>
 			</svg>
 			<span class="leader-label label" style={`--leader-y: ${leaderY / height}`} aria-hidden="true">
 				{label}
@@ -140,14 +144,8 @@ const target = `--target-y: ${Math.round((cy / width) * 10000) / 10000}`;
 	}
 
 	.stroke {
-		stroke: var(--color-accent);
+		stroke: var(--color-chalk);
 		stroke-width: calc(var(--rule-drawn) * var(--mark-scale));
-	}
-
-	/* 2px of paper either side of the stroke. */
-	.halo {
-		stroke: var(--color-bg);
-		stroke-width: calc((var(--rule-drawn) + 2 * var(--rule-thick)) * var(--mark-scale));
 	}
 
 	/* Accent text on paper, 4.82:1 (docs/06). */

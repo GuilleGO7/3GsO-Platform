@@ -1,0 +1,56 @@
+---
+/**
+ * The red chalk of the drawn marks (D-053, amended 2026-12-14): rendered
+ * once per page, referenced by the marks as url(#chalk).
+ *
+ * The stroke is displaced by fractal noise, so its edge wobbles as a hand
+ * would draw it, then masked by a finer grain, so it breaks up as chalk
+ * does on a rough surface. The marks live in the screenshot's own pixels
+ * (1170 wide, shown at 282 or 320px, about 3.7 to 4.2 source pixels to the
+ * CSS pixel), so the values below are in source pixels. SVG filter
+ * attributes cannot read CSS custom properties; this is the one place
+ * visual values live outside tokens.css (docs/06).
+ *
+ * The region is in user space, not the bounding box: a straight underline
+ * has a bounding box of zero height, which would clip it away entirely.
+ */
+---
+
+<svg class="chalk-defs" width="0" height="0" aria-hidden="true" focusable="false">
+	<filter
+		id="chalk"
+		filterUnits="userSpaceOnUse"
+		x="-600"
+		y="-200"
+		width="2400"
+		height="2800"
+		color-interpolation-filters="sRGB"
+	>
+		<feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="2" seed="3" result="wobble"
+		></feTurbulence>
+		<feDisplacementMap
+			in="SourceGraphic"
+			in2="wobble"
+			scale="11"
+			xChannelSelector="R"
+			yChannelSelector="G"
+			result="drawn"></feDisplacementMap>
+		<feTurbulence type="fractalNoise" baseFrequency="0.3" numOctaves="1" seed="9" result="grain"
+		></feTurbulence>
+		<feColorMatrix
+			in="grain"
+			type="matrix"
+			values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.9"
+			result="mask"></feColorMatrix>
+		<feComposite in="drawn" in2="mask" operator="in"></feComposite>
+	</filter>
+</svg>
+
+<style>
+	.chalk-defs {
+		position: absolute;
+		inline-size: 0;
+		block-size: 0;
+		overflow: hidden;
+	}
+</style>

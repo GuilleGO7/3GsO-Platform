@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the concrete design tokens, component rules and responsive behaviour of the 3G'sO platform.
-Last Updated: 2026-12-12
+Last Updated: 2026-12-14
 ---
 
 # Design System
@@ -23,7 +23,7 @@ Tokens are named by role, not by appearance, so a second theme is a change of va
 
 ## Colour Tokens
 
-Nine tokens. Every value below is final (D-044, D-053).
+Ten tokens. Every value below is final (D-044, D-053).
 
 | Token | Value | Use |
 |---|---|---|
@@ -33,6 +33,7 @@ Nine tokens. Every value below is final (D-044, D-053).
 | `--color-rule` | `#D9D4C7` | 1px rules and the reading-progress track — decorative only |
 | `--color-accent` | `#C4321E` | Signal red: links, the reading-progress line, focus, the line through a crossed-out alternative |
 | `--color-accent-contrast` | `#F3F0E8` | Text on accent: `::selection`, the skip link |
+| `--color-chalk` | `#DD4A32` | Red chalk: marks drawn on screenshots — graphics only, never text (D-053) |
 | `--color-inverse-bg` | `#121212` | The figures band (D-053) |
 | `--color-inverse-text` | `#F3F0E8` | Text and the phone outline on the band |
 | `--color-inverse-muted` | `#A9A49A` | Notes and captions on the band |
@@ -53,8 +54,10 @@ Measured 2026-12-09 with the WCAG relative-luminance formula, to the thresholds 
 | `--color-inverse-text` on `--color-inverse-bg` | 16.45:1 | AAA |
 | `--color-inverse-muted` on `--color-inverse-bg` | 7.55:1 | AAA |
 | `--color-accent` on `--color-inverse-bg` | 3.41:1 | Graphics only, never text |
+| `--color-chalk` on `--color-bg` | 3.62:1 | Graphics only, never text |
+| `--color-chalk` on the dark screens (`#2A2320`, `#28231F`) | 3.75:1, 3.78:1 | Graphics only, never text |
 
-The inverse rows were measured on 2026-12-11.
+The inverse rows were measured on 2026-12-11; the chalk rows on 2026-12-14. The accent on the same screens gives 2.81:1 and 2.83:1, which is why the chalk is lighter.
 
 `--color-text-muted` must stay at or above 4.5:1 on paper: it carries labels at 12px. It is for secondary content only, never for primary reading text.
 
@@ -62,7 +65,7 @@ The inverse rows were measured on 2026-12-11.
 
 ### Colour Rules
 
-- The accent is kept for links, the reading-progress line, focus, crossed-out alternatives, and the drawn marks of D-053 (title emphasis and its underline, annotations, the band arrow, the drawn strike). Nothing else is red.
+- The accent is kept for links, the reading-progress line, focus, crossed-out alternatives, and the drawn marks of D-053 (title emphasis and its underline, annotation labels, the band arrow, the drawn strike). Marks drawn on screenshots are red chalk, in `--color-chalk`. Nothing else is red.
 - No gradients. No shadows. The drawn strike is painted with a single-colour gradient, a flat fill (D-053).
 - Semantic colours (success, warning, error) are not defined in v1; no feature consumes them.
 - New colours require a recorded reason in `12_Decision_Record.md`.
@@ -173,6 +176,8 @@ No other breakpoints without a recorded reason.
 `--rule-thin: 1px` in `--color-rule` — dividers between rows.
 `--rule-thick: 2px` in `--color-text` — the top of a facts row, the first decision row, the header's base, the footer's top, the phone outline.
 `--rule-drawn: 3px` in `--color-accent` — drawn underlines, strikes and annotations (D-053).
+
+Marks drawn on screenshots (the loop, its leader and connecting lines, underlines) are drawn in red chalk: `--rule-drawn` in `--color-chalk`, through the SVG filter `#chalk` in `ChalkFilter.astro` (feTurbulence 0.22 displacing the stroke by 11 source pixels, then a grain from feTurbulence 0.3 masked through feColorMatrix). No halo: the chalk token is light enough to hold 3:1 on the dark screens and on paper. The filter's values are SVG attributes in source-image pixels, the one place visual values live outside `tokens.css`. Labels and margin notes beside the marks stay in `--color-accent`, Geist Mono, without chalk.
 
 `--radius-sm: 4px` — the only interface radius (D-044: 0–4px). Most surfaces are square.
 

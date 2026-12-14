@@ -17,6 +17,7 @@
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import Annotation from '../components/Annotation.astro';
+import ChalkFilter from '../components/ChalkFilter.astro';
 import Emphasis from '../components/Emphasis.astro';
 import PhoneFigure from '../components/PhoneFigure.astro';
 import ProjectTitle from '../components/ProjectTitle.astro';
@@ -54,6 +55,7 @@ const figureNumber = (index: number) => index + 2;
 
 <BaseLayout title={title} description={summary} type="article" image={ogImage} progress motion>
 	<article class="project">
+		<ChalkFilter />
 		<header class="title-block grid" data-motion>
 			<div class="title-text">
 				<h1><ProjectTitle {...headline} /></h1>
