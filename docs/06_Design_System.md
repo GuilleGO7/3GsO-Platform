@@ -241,7 +241,7 @@ Components are built from tokens and stay minimal.
 
 **Project page** — the anatomy of D-045: title block with Fig. 1 and the facts, the rules it keeps, each beside the screen that shows it (D-045, amended 2026-12-14), decisions with crossed-out alternatives, where it stands, case close.
 
-**Phone outline** — a figure: the screenshot inside a 2px ink outline (D-046), with its caption in the label style; a rule's figure adds its margin note in the accent.
+**Phone outline** — a figure: the screenshot inside a 2px ink outline (D-046), with its caption in the label style; a rule's figure adds its margin note in the accent. From 900px Fig. 1 sits flush with the content's right edge, where the navigation ends. Below 900px every phone, its caption and its note are centred in the column; running text stays left-aligned (D-045, amended).
 
 **Links** — clearly identifiable in prose: accent and underline.
 

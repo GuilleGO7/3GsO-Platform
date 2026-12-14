@@ -286,6 +286,8 @@ const figureNumber = (index: number) => index + 2;
 
 		.grid > .title-figure {
 			grid-column: 9 / 13;
+			/* Flush with the content's right edge, where the navigation ends, so the right margin mirrors the left. */
+			justify-self: end;
 		}
 	}
 

@@ -183,6 +183,18 @@ const dims = { width: image.width, height: image.height, phoneWidth };
 		margin-block-start: var(--space-caption);
 	}
 
+	/* Below --bp-md the page is one column: the phone, its caption and its note are centred in it. Running text stays left-aligned. */
+	@media (max-width: 899px) {
+		.phone {
+			margin-inline: auto;
+		}
+
+		figcaption,
+		.note {
+			text-align: center;
+		}
+	}
+
 	/* Accent text on paper, 4.82:1 (docs/06). */
 	.note {
 		margin-block-start: var(--space-2);
