@@ -132,7 +132,7 @@ Section spacing uses named tokens, not raw values (D-052):
 | `--space-header-start`, `--space-header-end` | 22px, 18px | The header row |
 | `--space-footer-start`, `--space-footer-end` | 28px, 24px | The footer's first row |
 
-Spacing communicates relationship first. Rules mark the structure spacing alone cannot carry: the top and bottom of a facts row, decision rows, the header and the footer.
+Spacing communicates relationship first. Rules mark the structure spacing alone cannot carry: the top and bottom of a facts row, decision rows, the case close, the header and the footer.
 
 ---
 

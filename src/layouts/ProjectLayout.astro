@@ -5,7 +5,7 @@
  *   title block with Fig. 1 → facts row → figures with margin notes, on
  *   a full-bleed ink band (D-053) →
  *   decisions beside the alternatives they ruled out → where it stands →
- *   case close
+ *   case close, one ruled row
  *
  * A full-depth project is composed entirely from its frontmatter. A brief
  * project has no figures, decisions or standing; its body renders as short
@@ -206,23 +206,26 @@ const figureNumber = (index: number) => index + 2;
 			)
 		}
 
-		<footer class="close grid">
+		<footer class="close grid" data-reveal data-motion>
 			<a class="all-work" href="/work">
-				<Emphasis {...t.allWork} />
-				<svg
-					class="arrow"
-					width="56"
-					height="32"
-					viewBox="0 0 56 32"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="2"
-					aria-hidden="true"
-				>
-					<path d="M0 16h53M39 2l14 14-14 14" />
-				</svg>
+				<span class="all-work-text"><Emphasis {...t.allWork} /></span>
+				<span class="pointer" aria-hidden="true">
+					<span class="pointer-line"></span>
+					<svg
+						class="pointer-head"
+						width="24"
+						height="32"
+						viewBox="0 0 24 32"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						focusable="false"
+					>
+						<path d="M0 16h22M8 2l14 14-14 14" />
+					</svg>
+				</span>
 			</a>
-			<p class="questions" data-motion>
+			<p class="questions">
 				{t.questions(title)}<a href={`mailto:${profile.email}`}>{profile.email}</a>
 			</p>
 		</footer>
@@ -820,16 +823,23 @@ const figureNumber = (index: number) => index + 2;
 	 * Case close (D-047)
 	 * --------------------------------------------------------------- */
 
+	/*
+	 * One row between two thin rules: All work, and a drawn line that runs
+	 * across until it points at the contact line. Below 900px the line
+	 * keeps a short fixed length and the contact line sits underneath.
+	 */
 	.close {
 		margin-block-start: var(--space-close);
-		row-gap: var(--space-6);
+		padding-block: var(--space-6);
+		row-gap: var(--space-5);
+		align-items: center;
+		border-block: var(--rule-thin) solid var(--color-rule);
 	}
 
 	.all-work {
-		display: inline-flex;
+		display: flex;
 		align-items: center;
 		gap: var(--space-4);
-		justify-self: start;
 		font-family: var(--font-display);
 		font-size: var(--text-figure);
 		line-height: var(--leading-figure);
@@ -839,20 +849,70 @@ const figureNumber = (index: number) => index + 2;
 		transition: color var(--duration-base) var(--ease-standard);
 	}
 
-	.arrow {
+	.all-work-text {
 		flex: none;
-		inline-size: 56px;
-		block-size: 32px;
+	}
+
+	.pointer {
+		display: flex;
+		flex: 0 0 var(--space-8);
+		align-items: center;
 		transition: transform var(--duration-base) var(--ease-out-strong);
+	}
+
+	.pointer-line {
+		flex: 1 1 auto;
+		block-size: var(--rule-thick);
+		background-color: currentColor;
+	}
+
+	.pointer-head {
+		flex: none;
+		inline-size: var(--space-5);
+		block-size: var(--space-6);
 	}
 
 	@media (hover: hover) and (pointer: fine) {
 		.all-work:hover {
 			color: var(--color-accent);
 		}
+	}
 
-		.all-work:hover .arrow {
+	/* The pointer moves on hover only where motion is welcome (D-053). */
+	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+		.all-work:hover .pointer {
 			transform: translateX(var(--nudge));
+		}
+	}
+
+	/* Drawn once, from the left, when the close enters (D-053). */
+	@media (prefers-reduced-motion: no-preference) {
+		:global(html.motion) .close:not(.is-in) .pointer {
+			clip-path: inset(0 100% 0 0);
+		}
+
+		:global(html.motion) .close.is-in .pointer {
+			animation: pointer-draw var(--duration-draw) var(--ease-in-out-strong) backwards;
+		}
+	}
+
+	@keyframes pointer-draw {
+		from {
+			clip-path: inset(0 100% 0 0);
+		}
+
+		to {
+			clip-path: inset(0);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:global(html.motion) .close:not(.is-in) .pointer {
+			opacity: 0;
+		}
+
+		:global(html.motion) .close.is-in .pointer {
+			animation: motion-fade var(--duration-base) var(--ease-standard) backwards;
 		}
 	}
 
@@ -913,12 +973,15 @@ const figureNumber = (index: number) => index + 2;
 
 	@media (min-width: 900px) {
 		.grid > .all-work {
-			grid-column: 4 / 9;
+			grid-column: 1 / 9;
+		}
+
+		.pointer {
+			flex: 1 1 auto;
 		}
 
 		.grid > .questions {
 			grid-column: 9 / 13;
-			align-self: end;
 		}
 	}
 </style>
