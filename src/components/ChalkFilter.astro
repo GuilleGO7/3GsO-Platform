@@ -1,7 +1,7 @@
 ---
 /**
- * The red chalk of the drawn marks (D-053, amended 2026-12-14): rendered
- * once per page, referenced by the marks as url(#chalk).
+ * The red chalk of the drawn marks (D-053, amended 2026-12-14): one filter
+ * per mark, rendered by Annotation.astro inside the mark's own SVG.
  *
  * The stroke is displaced by fractal noise, so its edge wobbles as a hand
  * would draw it, then masked by a finer grain, so it breaks up as chalk
@@ -11,46 +11,56 @@
  * attributes cannot read CSS custom properties; this is the one place
  * visual values live outside tokens.css (docs/06).
  *
- * The region is in user space, not the bounding box: a straight underline
- * has a bounding box of zero height, which would clip it away entirely.
+ * The region is in user space, the screenshot's pixels, so the noise is the
+ * same at every mark as it was under one page-wide filter; only the area
+ * computed changes. It is the mark's path box plus PAD on every side
+ * (Annotation.astro), not the whole screen: a region of 2400 × 2800 source
+ * pixels per mark stalled WebKit for about 800 ms a frame (measured
+ * 2026-12-14, R11). Not the bounding box units either: a nearly straight
+ * underline has a box a few pixels tall, which would clip it away.
+ *
+ * PAD, set in Annotation.astro, is 24 source pixels. The ink reaches past
+ * the path by half the stroke, --rule-drawn × --mark-scale = 3 × 4.1 / 2,
+ * about 6.2 at most, plus the displacement, scale 11, so at most 5.5:
+ * about 12. 24 is twice that.
  */
+
+interface Props {
+	id: string;
+	/** The filter region, in source-image pixels. */
+	x: number;
+	y: number;
+	width: number;
+	height: number;
+}
+
+const { id, x, y, width, height } = Astro.props;
 ---
 
-<svg class="chalk-defs" width="0" height="0" aria-hidden="true" focusable="false">
-	<filter
-		id="chalk"
-		filterUnits="userSpaceOnUse"
-		x="-600"
-		y="-200"
-		width="2400"
-		height="2800"
-		color-interpolation-filters="sRGB"
-	>
-		<feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="2" seed="3" result="wobble"
-		></feTurbulence>
-		<feDisplacementMap
-			in="SourceGraphic"
-			in2="wobble"
-			scale="11"
-			xChannelSelector="R"
-			yChannelSelector="G"
-			result="drawn"></feDisplacementMap>
-		<feTurbulence type="fractalNoise" baseFrequency="0.3" numOctaves="1" seed="9" result="grain"
-		></feTurbulence>
-		<feColorMatrix
-			in="grain"
-			type="matrix"
-			values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.9"
-			result="mask"></feColorMatrix>
-		<feComposite in="drawn" in2="mask" operator="in"></feComposite>
-	</filter>
-</svg>
-
-<style>
-	.chalk-defs {
-		position: absolute;
-		inline-size: 0;
-		block-size: 0;
-		overflow: hidden;
-	}
-</style>
+<filter
+	id={id}
+	filterUnits="userSpaceOnUse"
+	x={x}
+	y={y}
+	width={width}
+	height={height}
+	color-interpolation-filters="sRGB"
+>
+	<feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="2" seed="3" result="wobble"
+	></feTurbulence>
+	<feDisplacementMap
+		in="SourceGraphic"
+		in2="wobble"
+		scale="11"
+		xChannelSelector="R"
+		yChannelSelector="G"
+		result="drawn"></feDisplacementMap>
+	<feTurbulence type="fractalNoise" baseFrequency="0.3" numOctaves="1" seed="9" result="grain"
+	></feTurbulence>
+	<feColorMatrix
+		in="grain"
+		type="matrix"
+		values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.9"
+		result="mask"></feColorMatrix>
+	<feComposite in="drawn" in2="mask" operator="in"></feComposite>
+</filter>

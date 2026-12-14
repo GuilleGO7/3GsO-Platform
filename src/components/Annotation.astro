@@ -15,8 +15,9 @@
  *              --bp-lg, where there is room beside the phone.
  *   underline  a short line drawn under `box`, inside the screen frame.
  *
- * Every mark is drawn in red chalk (ChalkFilter.astro) in --color-chalk,
- * lighter than the accent so it holds 3:1 with no halo: 3.74:1 to 3.78:1
+ * Every mark is drawn in red chalk in --color-chalk, through its own
+ * filter (ChalkFilter.astro) whose region is the mark's box plus PAD,
+ * lighter than the accent so it holds 3:1 with no halo: 3.75:1 and 3.78:1
  * on the dark screens, 3.62:1 on paper (docs/06). The label stays in the
  * accent, without chalk.
  *
@@ -25,6 +26,8 @@
  * in source pixels through --mark-scale, for `phoneWidth`, the width the
  * phone renders at wherever the leader shows.
  */
+import ChalkFilter from './ChalkFilter.astro';
+
 interface Props {
 	kind: 'ellipse' | 'leader' | 'underline';
 	/** [x1, y1, x2, y2] in source-image pixels. */
@@ -99,25 +102,57 @@ const leader = `M${fixed(sx)} ${fixed(sy)}C${fixed(sx + dir * 6)} ${fixed(sy + (
 const uy = y2 + 10;
 const uw = x2 - x1;
 const underline = `M${x1} ${uy + 3}C${fixed(x1 + uw * 0.3)} ${uy - 4} ${fixed(x1 + uw * 0.62)} ${uy + 6} ${x2} ${uy - 2}`;
+
+/*
+ * The chalk filter's region: the box of the path's points, control points
+ * included, so it holds the curve, plus PAD source pixels on every side
+ * (why 24 is enough: ChalkFilter.astro). Its id hashes the kind and the
+ * path, so two marks never share one.
+ */
+const PAD = 24;
+const d = kind === 'ellipse' ? loop : kind === 'underline' ? underline : leader;
+const numbers = (d.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
+const xs = numbers.filter((_, i) => i % 2 === 0);
+const ys = numbers.filter((_, i) => i % 2 === 1);
+const region = {
+	x: fixed(Math.min(...xs) - PAD),
+	y: fixed(Math.min(...ys) - PAD),
+	width: fixed(Math.max(...xs) - Math.min(...xs) + 2 * PAD),
+	height: fixed(Math.max(...ys) - Math.min(...ys) + 2 * PAD),
+};
+/* FNV-1a, 32 bits, in base 36. */
+const hash = (text: string) => {
+	let h = 0x811c9dc5;
+	for (let i = 0; i < text.length; i++) {
+		h ^= text.charCodeAt(i);
+		h = Math.imul(h, 0x01000193);
+	}
+	return (h >>> 0).toString(36);
+};
+const filterId = `chalk-${kind}-${hash(kind + d)}`;
+const filterUrl = `url(#${filterId})`;
 ---
 
 {
 	kind === 'ellipse' ? (
 		<svg class="mark ellipse" viewBox={viewBox} style={scale} aria-hidden="true" focusable="false">
-			<g filter="url(#chalk)">
+			<defs><ChalkFilter id={filterId} {...region} /></defs>
+			<g filter={filterUrl}>
 				<path class="stroke" d={loop} pathLength="1" />
 			</g>
 		</svg>
 	) : kind === 'underline' ? (
 		<svg class="mark underline" viewBox={viewBox} style={scale} aria-hidden="true" focusable="false">
-			<g filter="url(#chalk)">
+			<defs><ChalkFilter id={filterId} {...region} /></defs>
+			<g filter={filterUrl}>
 				<path class="stroke" d={underline} pathLength="1" />
 			</g>
 		</svg>
 	) : (
 		<>
 			<svg class="mark leader" viewBox={viewBox} style={scale} aria-hidden="true" focusable="false">
-				<g filter="url(#chalk)">
+				<defs><ChalkFilter id={filterId} {...region} /></defs>
+				<g filter={filterUrl}>
 					<path class="stroke" d={leader} pathLength="1" />
 				</g>
 			</svg>
