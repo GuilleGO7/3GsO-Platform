@@ -32,9 +32,9 @@
 	--color-accent-contrast: #F3F0E8;
 
 	/*
-	 * The red chalk of marks drawn on screenshots (D-053, amended
-	 * 2026-12-14): lighter than the accent, so it holds 3:1 on the dark
-	 * screens without a halo. Graphics only, never text:
+	 * The red chalk of marks drawn on screenshots, and of the drawings
+	 * beside a rule's phone (D-053, amended): lighter than the accent, so
+	 * it holds 3:1 on the dark screens without a halo. Graphics only, never text:
 	 *
 	 *   chalk  on #2A2320 (screen)   3.75:1
 	 *   chalk  on #28231F (screen)   3.78:1
@@ -179,6 +179,8 @@
 	--phone-screen-radius: 37px;
 	/* A rule's phone from --bp-lg, where the rules stagger (D-045, amended). */
 	--phone-width-rule: 320px;
+	/* The most a chalk drawing beside a rule's phone takes, from --bp-lg (D-045, amended). */
+	--drawing-width: 300px;
 
 	/* ---------------------------------------------------------------
 	 * Motion (D-048, D-053)

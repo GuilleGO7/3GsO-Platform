@@ -27,6 +27,7 @@
  * phone renders at wherever the leader shows.
  */
 import ChalkFilter from './ChalkFilter.astro';
+import { PAD, chalkId } from '../lib/chalk';
 
 interface Props {
 	kind: 'ellipse' | 'leader' | 'underline';
@@ -109,7 +110,6 @@ const underline = `M${x1} ${uy + 3}C${fixed(x1 + uw * 0.3)} ${uy - 4} ${fixed(x1
  * (why 24 is enough: ChalkFilter.astro). Its id hashes the kind and the
  * path, so two marks never share one.
  */
-const PAD = 24;
 const d = kind === 'ellipse' ? loop : kind === 'underline' ? underline : leader;
 const numbers = (d.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
 const xs = numbers.filter((_, i) => i % 2 === 0);
@@ -120,16 +120,7 @@ const region = {
 	width: fixed(Math.max(...xs) - Math.min(...xs) + 2 * PAD),
 	height: fixed(Math.max(...ys) - Math.min(...ys) + 2 * PAD),
 };
-/* FNV-1a, 32 bits, in base 36. */
-const hash = (text: string) => {
-	let h = 0x811c9dc5;
-	for (let i = 0; i < text.length; i++) {
-		h ^= text.charCodeAt(i);
-		h = Math.imul(h, 0x01000193);
-	}
-	return (h >>> 0).toString(36);
-};
-const filterId = `chalk-${kind}-${hash(kind + d)}`;
+const filterId = chalkId(kind, d);
 const filterUrl = `url(#${filterId})`;
 ---
 

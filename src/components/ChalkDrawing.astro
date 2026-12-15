@@ -1,0 +1,145 @@
+---
+/**
+ * A small drawing in red chalk, beside a rule's phone (D-045 and D-053,
+ * amended 2026-12-15): the rule again, as a picture, in the gap the
+ * staggered phones leave. It shows only from --bp-lg, where there is a gap;
+ * ProjectLayout places it and sets the width it may take. All of it is
+ * aria-hidden, label included: the rule's text already says it.
+ *
+ *   podium  an empty three-step podium, with a question mark over its top
+ *   camera  a camera, with its flash
+ *
+ * One viewBox unit is one source pixel of the marks, 1170 to the 320px of
+ * --phone-width-rule, so ChalkFilter's values and the stroke are the marks'
+ * own. A drawing narrower than its viewBox at that scale shrinks its stroke
+ * and its grain with it.
+ */
+import ChalkFilter from './ChalkFilter.astro';
+import { PAD, chalkId } from '../lib/chalk';
+
+interface Props {
+	kind: 'podium' | 'camera';
+	/** Under the drawing, stored in natural case. */
+	label: string;
+}
+
+const { kind, label } = Astro.props;
+
+/*
+ * Each stroke is its own path, so each is drawn from its own start. `box`
+ * is [x1, y1, x2, y2] around every stroke, control points included.
+ */
+const DRAWINGS = {
+	podium: {
+		width: 1280,
+		height: 1280,
+		box: [18, 22, 1261, 1265],
+		strokes: [
+			'M128 1243L128 804L457 804L457 512L786 512L786 951L1115 951L1115 1243Z',
+			'M18 1250C494 1236 859 1265 1261 1243',
+			'M559 146C552 37 713 22 713 117C713 190 625 197 625 293',
+			'M625 380L629 391',
+		],
+	},
+	camera: {
+		width: 1262,
+		height: 1083,
+		box: [29, 15, 1258, 1068],
+		strokes: [
+			'M37 351L329 351L417 234L695 234L782 351L1170 351C1214 351 1229 373 1229 417L1229 1009C1229 1053 1207 1068 1170 1068L95 1068C51 1068 29 1046 29 1002L29 417C29 373 44 351 37 351',
+			'M402 709a227 227 0 1 0 454 0a227 227 0 1 0 -454 0',
+			'M519 709a110 110 0 1 0 220 0a110 110 0 1 0 -220 0',
+			'M1024 168L1112 66',
+			'M1133 241L1258 197',
+			'M921 132L936 15',
+		],
+	},
+} as const;
+
+const { width, height, box, strokes } = DRAWINGS[kind];
+const [x1, y1, x2, y2] = box;
+const region = { x: x1 - PAD, y: y1 - PAD, width: x2 - x1 + 2 * PAD, height: y2 - y1 + 2 * PAD };
+/* The label too, so one drawing used by two rules still gets two ids. */
+const filterId = chalkId(kind, strokes.join('') + label);
+---
+
+<div class="drawing" aria-hidden="true">
+	<svg viewBox={`0 0 ${width} ${height}`} focusable="false">
+		<defs><ChalkFilter id={filterId} {...region} /></defs>
+		<g filter={`url(#${filterId})`}>
+			{strokes.map((d) => <path d={d} pathLength="1" />)}
+		</g>
+	</svg>
+	<p class="drawing-label label">{label}</p>
+</div>
+
+<style>
+	.drawing {
+		/* Source pixels to the CSS pixel at --phone-width-rule, as the marks. */
+		--mark-scale: calc(1170 / 320);
+		inline-size: 100%;
+		max-inline-size: var(--drawing-width);
+	}
+
+	svg {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+		overflow: visible;
+		fill: none;
+		stroke: var(--color-chalk);
+		stroke-width: calc(var(--rule-drawn) * var(--mark-scale));
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	path {
+		/* A gap longer than the dash, so no end cap shows before it draws. */
+		stroke-dasharray: 1 2;
+	}
+
+	.drawing-label {
+		margin-block-start: var(--space-2);
+		text-align: center;
+		text-wrap: balance;
+	}
+
+	/*
+	 * Drawn once (D-053), after the rule's marks and its note: the loop,
+	 * the leader, then the note's fade. Its label follows. The parent sets
+	 * --mark-delay, and the drawing waits, paused, until its rule is in.
+	 */
+	.drawing {
+		--drawing-delay: calc(
+			var(--mark-delay, 0ms) + 2 * var(--duration-draw) + var(--duration-slow)
+		);
+	}
+
+	:global(html.motion) .drawing path {
+		animation: drawing-draw var(--duration-draw) var(--ease-in-out-strong) var(--drawing-delay)
+			backwards;
+	}
+
+	:global(html.motion) .drawing-label {
+		animation: motion-fade var(--duration-slow) var(--ease-standard)
+			calc(var(--drawing-delay) + var(--duration-draw)) backwards;
+	}
+
+	:global(html.motion [data-reveal]:not(.is-in)) .drawing path,
+	:global(html.motion [data-reveal]:not(.is-in)) .drawing-label {
+		animation-play-state: paused;
+	}
+
+	@keyframes drawing-draw {
+		from {
+			stroke-dashoffset: 1;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:global(html.motion) .drawing path,
+		:global(html.motion) .drawing-label {
+			animation: motion-fade var(--duration-base) var(--ease-standard) backwards;
+		}
+	}
+</style>

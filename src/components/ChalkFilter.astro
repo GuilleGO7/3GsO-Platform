@@ -1,7 +1,8 @@
 ---
 /**
  * The red chalk of the drawn marks (D-053, amended 2026-12-14): one filter
- * per mark, rendered by Annotation.astro inside the mark's own SVG.
+ * per mark, rendered by Annotation.astro inside the mark's own SVG, and one
+ * per drawing beside a phone, by ChalkDrawing.astro, at the marks' scale.
  *
  * The stroke is displaced by fractal noise, so its edge wobbles as a hand
  * would draw it, then masked by a finer grain, so it breaks up as chalk
@@ -14,12 +15,12 @@
  * The region is in user space, the screenshot's pixels, so the noise is the
  * same at every mark as it was under one page-wide filter; only the area
  * computed changes. It is the mark's path box plus PAD on every side
- * (Annotation.astro), not the whole screen: a region of 2400 × 2800 source
+ * (src/lib/chalk.ts), not the whole screen: a region of 2400 × 2800 source
  * pixels per mark stalled WebKit for about 800 ms a frame (measured
  * 2026-12-14, R11). Not the bounding box units either: a nearly straight
  * underline has a box a few pixels tall, which would clip it away.
  *
- * PAD, set in Annotation.astro, is 24 source pixels. The ink reaches past
+ * PAD, set in src/lib/chalk.ts, is 24 source pixels. The ink reaches past
  * the path by half the stroke, --rule-drawn × --mark-scale = 3 × 4.1 / 2,
  * about 6.2 at most, plus the displacement, scale 11, so at most 5.5:
  * about 12. 24 is twice that.

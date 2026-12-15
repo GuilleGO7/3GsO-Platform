@@ -117,6 +117,14 @@ const projects = defineCollection({
 						ring: z.object({ box, leaderY: z.number() }),
 						/** A short chalk line under `box`. */
 						underline: box.optional(),
+						/**
+						 * A chalk drawing in the gap beside the phone, from --bp-lg
+						 * (D-045, amended 2026-12-15), and the label under it. Both
+						 * are decorative: the rule's text already says it.
+						 */
+						drawing: z
+							.object({ kind: z.enum(['podium', 'camera']), label: z.string() })
+							.optional(),
 					}),
 				)
 				.min(1),

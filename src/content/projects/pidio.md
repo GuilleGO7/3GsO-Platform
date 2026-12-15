@@ -41,6 +41,9 @@ rules:
     ring:
       box: [258, 1100, 580, 1172]
       leaderY: 1206
+    drawing:
+      kind: podium
+      label: No podium with one dish
   - label: Rating a dish
     rule: No rating goes out without a real photo.
     why: Publish stays off until there is a photo of the dish and a score. The review is optional; the photo is not.
@@ -55,6 +58,9 @@ rules:
       box: [60, 1980, 1110, 2205]
       leaderY: 2262
     underline: [60, 690, 1052, 720]
+    drawing:
+      kind: camera
+      label: The photo comes first
 decisions:
   - title: Rank by real ratings, never by reputation
     reason: A recommendation whose source can’t be stated is not published.

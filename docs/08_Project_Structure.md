@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the Astro repository structure, content model and naming conventions of the 3G'sO platform.
-Last Updated: 2026-12-14
+Last Updated: 2026-12-15
 ---
 
 # Project Structure
@@ -143,7 +143,8 @@ updated          date?
 ```
 rulesLead        string            — the lead under "The rules it keeps"
 rules            { label, rule, why, image: image(), alt, caption, note,
-                   ring: { box, leaderY }, underline? }[]     — Fig. 2 onwards
+                   ring: { box, leaderY }, underline?,
+                   drawing?: { kind: 'podium' | 'camera', label } }[]  — Fig. 2 onwards
 decisions        { title, reason, figures?: number[],
                    ruledOut: { label, alternative } }[]       — figures must exist
 standing         { measured: date,

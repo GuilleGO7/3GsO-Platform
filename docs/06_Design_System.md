@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the concrete design tokens, component rules and responsive behaviour of the 3G'sO platform.
-Last Updated: 2026-12-14
+Last Updated: 2026-12-15
 ---
 
 # Design System
@@ -57,7 +57,7 @@ The chalk rows were measured on 2026-12-14. The accent on the same screens gives
 
 ### Colour Rules
 
-- The accent is kept for links, the reading-progress line, focus, crossed-out alternatives, and the drawn marks of D-053 (title emphasis and its underline, annotation labels and margin notes, the drawn strike). Marks drawn on screenshots are red chalk, in `--color-chalk`. Nothing else is red.
+- The accent is kept for links, the reading-progress line, focus, crossed-out alternatives, and the drawn marks of D-053 (title emphasis and its underline, annotation labels and margin notes, the drawn strike). Marks drawn on screenshots, and the drawings beside a rule's phone, are red chalk, in `--color-chalk`. Nothing else is red.
 - No gradients. No shadows. The drawn strike is painted with a single-colour gradient, a flat fill (D-053).
 - Semantic colours (success, warning, error) are not defined in v1; no feature consumes them.
 - New colours require a recorded reason in `12_Decision_Record.md`.
@@ -171,6 +171,8 @@ No other breakpoints without a recorded reason.
 
 Marks drawn on screenshots (the loop, its leader and connecting lines, underlines) are drawn in red chalk: `--rule-drawn` in `--color-chalk`, through an SVG filter from `ChalkFilter.astro` (feTurbulence 0.22 displacing the stroke by 11 source pixels, then a grain from feTurbulence 0.3 masked through feColorMatrix). Each mark has its own filter, `chalk-<kind>-<hash>`, whose region is the mark's path box plus 24 source pixels on every side, in the screenshot's user space, so the noise is unchanged and only the area computed shrinks (D-053, amended). No halo: the chalk token is light enough to hold 3:1 on the dark screens and on paper. The filter's values are SVG attributes in source-image pixels, the one place visual values live outside `tokens.css`. Labels and margin notes beside the marks stay in `--color-accent`, Geist Mono, without chalk.
 
+**Chalk drawings** (`ChalkDrawing.astro`; D-045, D-053, amended 2026-12-15): `podium` and `camera`, one per rule at most, from 1200px, in the gap between the phone and the content edge. `--drawing-width` 300px is the most a drawing takes; in a narrower gap it takes the gap less `--space-5` on each side. One viewBox unit is one source pixel of the marks, so the stroke and the filter are theirs; a drawing shown smaller than that scale shrinks its stroke and grain with it. Its label sits `--space-2` under it, in the label role and `--color-text-muted`. Drawing and label are `aria-hidden`.
+
 `--radius-sm: 4px` — the only interface radius (D-044: 0–4px). Most surfaces are square.
 
 **The phone outline is exempt** (D-052): it is a drawn device illustration, not interface. Its geometry is tokenised: `--phone-width` 282px, `--phone-ratio` 1170 / 2402, `--phone-padding` 7px, `--phone-radius` 46px, `--phone-screen-radius` 37px. In the rules section, `--phone-width-rule` 320px applies from 1200px, where each phone starts half way down the one before it (D-045, amended 2026-12-14). It is a generic outline, never a simulated device of a real brand (D-046).
@@ -195,7 +197,7 @@ No library (D-048): CSS transitions, scroll-driven animations and the View Trans
 | `--nudge` | `8px` | How far the close arrow moves; a phone figure's hover lift |
 | `--duration-entrance` | `900ms` | Title words, the phone of Fig. 1 |
 | `--duration-reveal` | `700ms` | Rows, the lead, a rule's text |
-| `--duration-draw` | `600ms` | Underlines, strikes, annotations |
+| `--duration-draw` | `600ms` | Underlines, strikes, annotations, chalk drawings |
 | `--duration-count` | `1600ms` | The standing figures counting up |
 | `--stagger-word` | `60ms` | Between title words |
 | `--stagger-figure` | `200ms` | Before Fig. 1 enters; between a rule's text and its phone |
