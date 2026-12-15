@@ -2,7 +2,7 @@
 Document Version: 1.0
 Status: Living document
 Purpose: Record meaningful decisions made about the 3G'sO platform, with the reasoning behind them.
-Last Updated: 2026-12-14
+Last Updated: 2026-12-15
 ---
 
 # Decision Record
@@ -368,6 +368,7 @@ Only `transform`, `opacity`, `clip-path`, `stroke-dashoffset`, colour, for the a
 *Revisit if* entrance motion pushes LCP past 2.0 s, or there is any layout shift caused by motion, or CLS above the 0.05 budget of 11, on a production build, or a signed effect cannot be built in CSS. That would go through D-048's revisit, with its own entry.
 *Amended 2026-12-14:* the marks drawn on screenshots (the loop, its leader and connecting lines, underlines) are drawn in red chalk: an SVG filter displaces the stroke with fractal noise and masks it with a grain. The chalk has its own token, `--color-chalk` `#DD4A32`, lighter than the accent and with no halo: 3.75:1 and 3.78:1 on the dark screens (`#2A2320`, `#28231F`), where the accent gives 2.81:1 and 2.83:1, and 3.62:1 on paper where a connector leaves the phone. Labels and margin notes stay in the accent, in Geist Mono, without chalk. The case close becomes one row between two thin rules, where a line drawn once from the left runs from All work until it points at the contact line; with reduced motion it fades in, and on hover it changes colour without moving. The ink band is removed: the rules section (D-045, amended) sits on paper, and nothing on the project page inverts paper and ink. The inverse colour tokens, the band's motion tokens (`--figure-offset`, `--rise-band`, `--tilt-figure`, `--band-inset`), the arrow from a margin note and the notes' measure, `--measure-note`, go with it; `--phone-width-band` becomes `--phone-width-rule`. Each rule rises once when it enters, its text then its phone, and its chalk marks then draw once over `--duration-draw`, followed by its note. With reduced motion nothing moves, clips or draws: entrances, marks and notes appear by 200 ms opacity fades, and hovers change colour only.
 *Amended 2026-12-14 (R11):* each mark has its own chalk filter, whose region is the mark's path box plus 24 source pixels on every side, instead of one filter of 2400 × 2800 source pixels shared by every mark. The region stays in the screenshot's user space, so the noise and the look are unchanged: within 1 channel level on at most 48 pixels per figure (measured 2026-12-14, WebKit). On an iPhone-sized WebKit, the shared region stalled frames for about 800 ms while the rules entered; per-mark regions remove every frame over 50 ms. Lighthouse and Chromium with 4× CPU slowdown showed neither. A static filtered layer revealed by a mask was measured and rejected: it gained nothing on top of the tight region and changed how the loop's tail draws in. *Revisit if* a mark's stroke or displacement grows beyond what 24 source pixels hold.
+*Amended 2026-12-15 (R12):* the counter resets to `calc(var(--count))`, because WebKit interpolates the registered integer as a fraction, which makes `counter-reset` invalid, so the figures read 0 until the count ended: an iPhone-sized WebKit showed 0 of 25 frames between zero and the final values before, and 13 of 25 after, as in Chromium (measured 2026-12-15).
 
 ---
 

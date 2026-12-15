@@ -772,6 +772,9 @@ const figureNumber = (index: number) => index + 2;
 	 * driven by a registered integer, whose alternative text is empty, so
 	 * nothing is read twice and the layout never moves. Browsers without
 	 * empty alternative text, and reduced motion, show the number as is.
+	 * WebKit interpolates the registered integer as a fraction, and a
+	 * fraction makes counter-reset invalid, so the counter would read 0:
+	 * calc() rounds it to a whole number in every engine.
 	 */
 	@media (prefers-reduced-motion: no-preference) {
 		@supports (content: 'x' / '') {
@@ -783,7 +786,7 @@ const figureNumber = (index: number) => index + 2;
 			:global(html.motion) .count::after {
 				--count: var(--to);
 				content: counter(count) / '';
-				counter-reset: count var(--count);
+				counter-reset: count calc(var(--count));
 				position: absolute;
 				inset: 0;
 				color: var(--color-text);
