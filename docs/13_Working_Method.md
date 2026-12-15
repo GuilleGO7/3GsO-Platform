@@ -2,7 +2,7 @@
 Document Version: 1.0
 Status: Approved
 Purpose: Define how Guillermo, Claude in chat and Claude Code work together on this repository.
-Last Updated: 2026-12-14
+Last Updated: 2026-12-15
 ---
 
 # Working Method
@@ -184,6 +184,7 @@ Only footguns observed **in this project**. Inherited footguns are rules without
 | `grep -c` counts lines, not matches | Built HTML puts most of a page on a few long lines: `/work/pidio/` is 51 lines, and `grep -c 'filter="url(#chalk)"'` printed 1 where `grep -o … \| wc -l` printed 7 (measured 2026-12-14). Count markers with `grep -o` piped to `wc -l`, or one grep per marker |
 | Lighthouse and throttled Chromium do not show WebKit's SVG filter cost | Lighthouse mobile scored 100 and Chromium with 4× CPU slowdown scrolled cleanly, while Playwright WebKit with the iPhone 13 descriptor stalled about 800 ms a frame on the chalk filter (R11, 2026-12-14). Check motion in WebKit too |
 | `playwright install <browser>` deletes the browsers no installed Playwright version uses | Installing WebKit for Playwright 1.64.1 removed `chromium-1243`, `chromium_headless_shell-1243` and `ffmpeg-1011` from `%LOCALAPPDATA%\ms-playwright` (R11, 2026-12-14). Check what is there before installing |
+| WebKit animates a registered `<integer>` as a fraction | Playwright WebKit (iPhone 13) computed `--count` as 48.99… mid-animation, so `counter-reset: count var(--count)` computed to `none` and the figures read 0 until the end (R12, 2026-12-15). Chromium rounds. Wrap it: `calc(var(--count))` |
 
 Accented characters in prompts to Claude Code have not caused encoding problems in this environment (measured 2026-08-25). Prompts are still written without accents, as a convention shared with Guillermo's other projects.
 
