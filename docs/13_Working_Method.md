@@ -2,7 +2,7 @@
 Document Version: 1.0
 Status: Approved
 Purpose: Define how Guillermo, Claude in chat and Claude Code work together on this repository.
-Last Updated: 2026-12-15
+Last Updated: 2026-12-16
 ---
 
 # Working Method
@@ -185,6 +185,7 @@ Only footguns observed **in this project**. Inherited footguns are rules without
 | Lighthouse and throttled Chromium do not show WebKit's SVG filter cost | Lighthouse mobile scored 100 and Chromium with 4× CPU slowdown scrolled cleanly, while Playwright WebKit with the iPhone 13 descriptor stalled about 800 ms a frame on the chalk filter (R11, 2026-12-14). Check motion in WebKit too |
 | `playwright install <browser>` deletes the browsers no installed Playwright version uses | Installing WebKit for Playwright 1.64.1 removed `chromium-1243`, `chromium_headless_shell-1243` and `ffmpeg-1011` from `%LOCALAPPDATA%\ms-playwright` (R11, 2026-12-14). Check what is there before installing |
 | WebKit animates a registered `<integer>` as a fraction | Playwright WebKit (iPhone 13) computed `--count` as 48.99… mid-animation, so `counter-reset: count var(--count)` computed to `none` and the figures read 0 until the end (R12, 2026-12-15). Chromium rounds. Wrap it: `calc(var(--count))` |
+| A scroll performance run misses what draws after a delay | The R11 harness scrolls 1000px a second and reported no frame over 50 ms at 1440 × 900, but a rule's drawing starts 2.6 s after its rule enters, when the harness has already passed it. Staying on the drawings at 2× pixel density showed WebKit frames of about 110 ms (R12, 2026-12-15). Measure a delayed animation with it on screen |
 
 Accented characters in prompts to Claude Code have not caused encoding problems in this environment (measured 2026-08-25). Prompts are still written without accents, as a convention shared with Guillermo's other projects.
 

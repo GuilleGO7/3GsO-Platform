@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the concrete design tokens, component rules and responsive behaviour of the 3G'sO platform.
-Last Updated: 2026-12-15
+Last Updated: 2026-12-16
 ---
 
 # Design System
@@ -171,7 +171,7 @@ No other breakpoints without a recorded reason.
 
 Marks drawn on screenshots (the loop, its leader and connecting lines, underlines) are drawn in red chalk: `--rule-drawn` in `--color-chalk`, through an SVG filter from `ChalkFilter.astro` (feTurbulence 0.22 displacing the stroke by 11 source pixels, then a grain from feTurbulence 0.3 masked through feColorMatrix). Each mark has its own filter, `chalk-<kind>-<hash>`, whose region is the mark's path box plus 24 source pixels on every side, in the screenshot's user space, so the noise is unchanged and only the area computed shrinks (D-053, amended). No halo: the chalk token is light enough to hold 3:1 on the dark screens and on paper. The filter's values are SVG attributes in source-image pixels, the one place visual values live outside `tokens.css`. Labels and margin notes beside the marks stay in `--color-accent`, Geist Mono, without chalk.
 
-**Chalk drawings** (`ChalkDrawing.astro`; D-045, D-053, amended 2026-12-15): `podium` and `camera`, one per rule at most, from 1200px, in the gap between the phone and the content edge. `--drawing-width` 300px is the most a drawing takes; in a narrower gap it takes the gap less `--space-5` on each side. One viewBox unit is one source pixel of the marks, so the stroke and the filter are theirs; a drawing shown smaller than that scale shrinks its stroke and grain with it. Its label sits `--space-2` under it, in the label role and `--color-text-muted`. Drawing and label are `aria-hidden`.
+**Chalk drawings** (`ChalkDrawing.astro`; D-045, D-053, amended 2026-12-15): `podium` and `camera`, one per rule at most, from 1200px, in the gap between the phone and the content edge. `--drawing-width` 300px is the most a drawing takes; in a narrower gap it takes the gap less `--space-5` on each side. One viewBox unit is one source pixel of the marks, so the stroke and the filter are theirs; a drawing shown smaller than that scale shrinks its stroke and grain with it. The chalk is static; what animates is a cover over it, the same strokes in `--color-bg` at three times the width, so a drawing must sit on flat paper. Its label sits `--space-2` under it, in the label role and `--color-text-muted`. Drawing and label are `aria-hidden`.
 
 `--radius-sm: 4px` — the only interface radius (D-044: 0–4px). Most surfaces are square.
 

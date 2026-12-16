@@ -25,11 +25,22 @@ interface Props {
 
 const { kind, label } = Astro.props;
 
+interface Drawing {
+	width: number;
+	height: number;
+	box: [number, number, number, number];
+	strokes: string[];
+	covers?: Record<number, { d?: string; length?: number }>;
+}
+
 /*
  * Each stroke is its own path, so each is drawn from its own start. `box`
  * is [x1, y1, x2, y2] around every stroke, control points included.
+ * `covers` changes the cover of a stroke, by index, where its own path
+ * would not do: `d` replaces the path, and `length`, its pathLength, is the
+ * share of the draw it takes to uncover.
  */
-const DRAWINGS = {
+const DRAWINGS: Record<Props['kind'], Drawing> = {
 	podium: {
 		width: 1280,
 		height: 1280,
@@ -40,6 +51,13 @@ const DRAWINGS = {
 			'M559 146C552 37 713 22 713 117C713 190 625 197 625 293',
 			'M625 380L629 391',
 		],
+		covers: {
+			/* The steps without their bottom edge, 2449 of 3436 units: it lies on the ground, whose cover uncovers both. */
+			0: { d: 'M128 1243L128 804L457 804L457 512L786 512L786 951L1115 951L1115 1243', length: 0.713 },
+			1: { d: 'M18 1247L1261 1247' },
+			/* The dot is shorter than its cover's caps: uncovered at once. */
+			3: { length: 0.05 },
+		},
 	},
 	camera: {
 		width: 1262,
@@ -54,9 +72,9 @@ const DRAWINGS = {
 			'M921 132L936 15',
 		],
 	},
-} as const;
+};
 
-const { width, height, box, strokes } = DRAWINGS[kind];
+const { width, height, box, strokes, covers = {} } = DRAWINGS[kind];
 const [x1, y1, x2, y2] = box;
 const region = { x: x1 - PAD, y: y1 - PAD, width: x2 - x1 + 2 * PAD, height: y2 - y1 + 2 * PAD };
 /* The label too, so one drawing used by two rules still gets two ids. */
@@ -64,11 +82,14 @@ const filterId = chalkId(kind, strokes.join('') + label);
 ---
 
 <div class="drawing" aria-hidden="true">
-	<svg viewBox={`0 0 ${width} ${height}`} focusable="false">
+	<svg class="chalk" viewBox={`0 0 ${width} ${height}`} focusable="false">
 		<defs><ChalkFilter id={filterId} {...region} /></defs>
 		<g filter={`url(#${filterId})`}>
 			{strokes.map((d) => <path d={d} pathLength="1" />)}
 		</g>
+	</svg>
+	<svg class="cover" viewBox={`0 0 ${width} ${height}`} focusable="false">
+		{strokes.map((d, i) => <path d={covers[i]?.d ?? d} pathLength={covers[i]?.length ?? 1} />)}
 	</svg>
 	<p class="drawing-label label">{label}</p>
 </div>
@@ -77,6 +98,7 @@ const filterId = chalkId(kind, strokes.join('') + label);
 	.drawing {
 		/* Source pixels to the CSS pixel at --phone-width-rule, as the marks. */
 		--mark-scale: calc(1170 / 320);
+		position: relative;
 		inline-size: 100%;
 		max-inline-size: var(--drawing-width);
 	}
@@ -98,6 +120,31 @@ const filterId = chalkId(kind, strokes.join('') + label);
 		stroke-dasharray: 1 2;
 	}
 
+	/*
+	 * The chalk never animates: redrawing its filter on every frame dropped
+	 * frames in WebKit. Over it lie the same strokes in the paper's colour,
+	 * three strokes wide to hide the chalk's rough edge, and they withdraw
+	 * along their paths, so the chalk appears to be drawn. Without motion
+	 * there is no cover.
+	 */
+	.cover {
+		display: none;
+		position: absolute;
+		inset: 0 0 auto;
+		stroke: var(--color-bg);
+		stroke-width: calc(3 * var(--rule-drawn) * var(--mark-scale));
+	}
+
+	.cover path {
+		stroke-dashoffset: -1.5;
+	}
+
+	@media (forced-colors: active) {
+		.cover {
+			stroke: Canvas;
+		}
+	}
+
 	.drawing-label {
 		margin-block-start: var(--space-2);
 		text-align: center;
@@ -115,9 +162,17 @@ const filterId = chalkId(kind, strokes.join('') + label);
 		);
 	}
 
-	:global(html.motion) .drawing path {
-		animation: drawing-draw var(--duration-draw) var(--ease-in-out-strong) var(--drawing-delay)
-			backwards;
+	@media (prefers-reduced-motion: no-preference) {
+		/* A layer of its own, over the chalk. */
+		:global(html.motion) .cover {
+			display: block;
+			will-change: transform;
+		}
+
+		:global(html.motion) .cover path {
+			animation: drawing-uncover var(--duration-draw) var(--ease-in-out-strong)
+				var(--drawing-delay) backwards;
+		}
 	}
 
 	:global(html.motion) .drawing-label {
@@ -130,14 +185,18 @@ const filterId = chalkId(kind, strokes.join('') + label);
 		animation-play-state: paused;
 	}
 
-	@keyframes drawing-draw {
+	@keyframes drawing-uncover {
 		from {
-			stroke-dashoffset: 1;
+			stroke-dashoffset: 0;
+		}
+
+		to {
+			stroke-dashoffset: -1;
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		:global(html.motion) .drawing path,
+		:global(html.motion) .chalk path,
 		:global(html.motion) .drawing-label {
 			animation: motion-fade var(--duration-base) var(--ease-standard) backwards;
 		}
