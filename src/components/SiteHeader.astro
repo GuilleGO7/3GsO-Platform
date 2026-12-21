@@ -4,15 +4,15 @@
  *
  * The identity block is Home's link (D-051): it wraps the wordmark and the
  * full name, so the target meets 44×44px by itself and its accessible name
- * is its visible text. The navigation lists the other three destinations
- * and Connect, in nav.ts order.
+ * is its visible text. The navigation lists the destinations that exist, as
+ * nav.ts decides (D-055).
  *
  * On project pages only, a 2px line above the row shows reading progress
  * (D-044). It is a CSS scroll-driven animation of transform: scaleX, with
  * no JavaScript (D-048), and it is hidden where animation-timeline is not
  * supported.
  */
-import { primaryNav, connectNav, isCurrent } from '../data/nav';
+import { isCurrent, menu } from '../data/nav';
 import { profile } from '../data/profile';
 import { ui } from '../data/ui';
 
@@ -23,7 +23,6 @@ interface Props {
 
 const { progress = false } = Astro.props;
 const path = Astro.url.pathname;
-const items = [...primaryNav.filter((item) => item.href !== '/'), connectNav];
 ---
 
 <header class="site-header">
@@ -38,7 +37,7 @@ const items = [...primaryNav.filter((item) => item.href !== '/'), connectNav];
 		<nav aria-label={ui.primaryNavLabel} data-motion>
 			<ul>
 				{
-					items.map((item) => (
+					menu.map((item) => (
 						<li>
 							<a
 								href={item.href}

@@ -7,42 +7,23 @@
  * footer, so a change to the architecture cannot leave it stale.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { primaryNav, connectNav } from '../data/nav';
+import LinkRows from '../components/LinkRows.astro';
+import { menu } from '../data/nav';
 import { ui } from '../data/ui';
-
-const destinations = [...primaryNav.filter((item) => item.href !== '/'), connectNav];
 ---
 
 <BaseLayout title={ui.notFound.title} description={ui.notFound.description} noindex>
-	<section class="not-found">
+	<section class="page">
 		<p class="code label">{ui.notFound.code}</p>
 		<h1>{ui.notFound.title}</h1>
 		<p class="lede">{ui.notFound.body}</p>
 
 		<h2 class="next-heading label">{ui.notFound.nextHeading}</h2>
-		<ul class="destinations">
-			{
-				destinations.map((item) => (
-					<li>
-						<a href={item.href}>
-							<span class="destination">{item.label}</span>
-							<span class="marker" aria-hidden="true">
-								&rarr;
-							</span>
-						</a>
-					</li>
-				))
-			}
-		</ul>
+		<div class="destinations"><LinkRows items={menu} /></div>
 	</section>
 </BaseLayout>
 
 <style>
-	.not-found {
-		padding-block: var(--space-9) var(--space-section);
-		padding-inline: var(--page-margin);
-	}
-
 	/*
 	 * Each block rises into place in sequence. `backwards` keeps the fill from
 	 * the animation rather than from a base rule, so the content is visible
@@ -94,55 +75,7 @@ const destinations = [...primaryNav.filter((item) => item.href !== '/'), connect
 	}
 
 	.destinations {
-		max-width: var(--width-reading);
 		margin-block-start: var(--space-5);
-		padding: 0;
-		list-style: none;
-		border-block-start: var(--rule-thick) solid var(--color-text);
-	}
-
-	.destinations li {
-		border-block-end: var(--rule-thin) solid var(--color-rule);
-	}
-
-	/*
-	 * The whole row is the target, which keeps it comfortably above the
-	 * 44px minimum without padding a small text link.
-	 */
-	.destinations a {
-		display: flex;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: var(--space-4);
-		padding-block: var(--space-5);
-		color: var(--color-text);
-		text-decoration: none;
-		transition: color var(--duration-base) var(--ease-standard);
-	}
-
-	.destination {
-		font-family: var(--font-display);
-		font-size: var(--text-item);
-		line-height: var(--leading-item);
-		letter-spacing: var(--tracking-heading);
-		transition: transform var(--duration-base) var(--ease-standard);
-	}
-
-	/* The marker moves rather than appears: nothing is communicated by motion. */
-	.marker {
-		color: var(--color-accent);
-		transition: transform var(--duration-base) var(--ease-standard);
-	}
-
-	@media (hover: hover) and (pointer: fine) {
-		.destinations a:hover {
-			color: var(--color-accent);
-		}
-
-		.destinations a:hover .destination,
-		.destinations a:hover .marker {
-			transform: translateX(var(--space-2));
-		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
@@ -152,11 +85,6 @@ const destinations = [...primaryNav.filter((item) => item.href !== '/'), connect
 		.next-heading,
 		.destinations {
 			animation-delay: 0s;
-		}
-
-		.destinations a .destination,
-		.destinations a .marker {
-			transform: none !important;
 		}
 	}
 </style>

@@ -202,6 +202,15 @@ a {
 }
 
 /* ---------------------------------------------------------------
+ * A simple page: one column under the header (404, /work, /connect)
+ * --------------------------------------------------------------- */
+
+.page {
+	padding-block: var(--space-9) var(--space-section);
+	padding-inline: var(--page-margin);
+}
+
+/* ---------------------------------------------------------------
  * Media
  * --------------------------------------------------------------- */
 
@@ -231,7 +240,7 @@ textarea {
 }
 
 button {
-	min-height: 44px;
+	min-height: var(--target-min);
 	padding: var(--space-2) var(--space-4);
 	border: var(--rule-thin) solid transparent;
 	border-radius: var(--radius-sm);

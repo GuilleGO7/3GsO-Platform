@@ -1,0 +1,24 @@
+---
+/**
+ * /connect: direct ways to reach Guillermo, and the CV once it is published
+ * (D-049). No contact form (docs/09_Feature_Specification.md).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LinkRows from '../components/LinkRows.astro';
+import { contact } from '../data/contact';
+import { connect } from '../data/nav';
+import { ui } from '../data/ui';
+---
+
+<BaseLayout title={connect.label} description={ui.connect.description}>
+	<section class="page">
+		<h1>{connect.label}</h1>
+		<div class="ways"><LinkRows items={contact} /></div>
+	</section>
+</BaseLayout>
+
+<style>
+	.ways {
+		margin-block-start: var(--space-7);
+	}
+</style>

@@ -1,0 +1,100 @@
+---
+/**
+ * /work: the curated index. Each published project shows its headline and a
+ * link to its page; UniTogether has no page in this version, so it is a
+ * heading, a label and a text (D-050, amended).
+ */
+import { getCollection } from 'astro:content';
+import Emphasis from '../../components/Emphasis.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { work } from '../../data/nav';
+import { ui } from '../../data/ui';
+import { unitogether } from '../../data/unitogether';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
+	(a, b) => a.data.order - b.data.order,
+);
+---
+
+<BaseLayout title={work.label} description={ui.work.description}>
+	<section class="page">
+		<h1>{work.label}</h1>
+
+		<ul class="index">
+			{
+				projects.map((project) => (
+					<li>
+						<h2>{project.data.title}</h2>
+						<div class="about">
+							<p class="headline">
+								<Emphasis {...project.data.headline} />
+							</p>
+							<p>
+								<a class="read" href={`${work.href}${project.id}/`}>
+									{ui.work.readCase}
+								</a>
+							</p>
+						</div>
+					</li>
+				))
+			}
+			<li>
+				<h2>{unitogether.title}</h2>
+				<div class="about">
+					<p class="label">{unitogether.label}</p>
+					<p class="text">{unitogether.text}</p>
+				</div>
+			</li>
+		</ul>
+	</section>
+</BaseLayout>
+
+<style>
+	.index {
+		margin: var(--space-7) 0 0;
+		padding: 0;
+		list-style: none;
+		border-block-start: var(--rule-thick) solid var(--color-text);
+	}
+
+	li {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-4) var(--grid-gutter);
+		padding-block: var(--space-row-start) var(--space-row-end);
+		border-block-end: var(--rule-thin) solid var(--color-rule);
+	}
+
+	.about {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3);
+	}
+
+	.headline {
+		max-inline-size: var(--measure-reason);
+		font-family: var(--font-display);
+		font-size: var(--text-item);
+		line-height: var(--leading-item);
+		letter-spacing: var(--tracking-heading);
+		text-wrap: balance;
+	}
+
+	.text {
+		max-inline-size: var(--measure-lead);
+		font-size: var(--text-lead);
+		line-height: var(--leading-lead);
+	}
+
+	.read {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: var(--target-min);
+	}
+
+	@media (min-width: 900px) {
+		li {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+</style>

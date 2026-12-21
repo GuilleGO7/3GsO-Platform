@@ -21,6 +21,7 @@ import ChalkDrawing from '../components/ChalkDrawing.astro';
 import Emphasis from '../components/Emphasis.astro';
 import PhoneFigure from '../components/PhoneFigure.astro';
 import ProjectTitle from '../components/ProjectTitle.astro';
+import { isPublished, work } from '../data/nav';
 import { profile } from '../data/profile';
 import { ui } from '../data/ui';
 
@@ -215,24 +216,28 @@ const figureNumber = (index: number) => index + 2;
 		}
 
 		<footer class="close grid" data-reveal data-motion>
-			<a class="all-work" href="/work">
-				<span class="all-work-text"><Emphasis {...t.allWork} /></span>
-				<span class="pointer" aria-hidden="true">
-					<span class="pointer-line"></span>
-					<svg
-						class="pointer-head"
-						width="24"
-						height="32"
-						viewBox="0 0 24 32"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						focusable="false"
-					>
-						<path d="M0 16h22M8 2l14 14-14 14" />
-					</svg>
-				</span>
-			</a>
+			{
+				isPublished(work.href) && (
+					<a class="all-work" href={work.href}>
+						<span class="all-work-text"><Emphasis {...t.allWork} /></span>
+						<span class="pointer" aria-hidden="true">
+							<span class="pointer-line"></span>
+							<svg
+								class="pointer-head"
+								width="24"
+								height="32"
+								viewBox="0 0 24 32"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								focusable="false"
+							>
+								<path d="M0 16h22M8 2l14 14-14 14" />
+							</svg>
+						</span>
+					</a>
+				)
+			}
 			<p class="questions">
 				{t.questions(title)}<a href={`mailto:${profile.email}`}>{profile.email}</a>
 			</p>

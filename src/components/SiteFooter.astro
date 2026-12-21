@@ -3,7 +3,7 @@
  * The colophon, on every page (D-047).
  *
  * First row: the identity block, which is Home's link (D-051), and the
- * same four links as the header. Second row: the public email, the
+ * same links as the header. Second row: the public email, the
  * external profiles from links.ts, and the current time in Madrid.
  *
  * The time is the footer's only script: a few inline lines using Intl with
@@ -11,13 +11,12 @@
  * line reads "Madrid"; with it, the script appends ", HH:MM" as a <time>
  * element and refreshes it every 30 seconds.
  */
-import { primaryNav, connectNav, isCurrent } from '../data/nav';
+import { isCurrent, menu } from '../data/nav';
 import { links } from '../data/links';
 import { profile } from '../data/profile';
 import { ui } from '../data/ui';
 
 const path = Astro.url.pathname;
-const items = [...primaryNav.filter((item) => item.href !== '/'), connectNav];
 ---
 
 <footer class="site-footer">
@@ -30,7 +29,7 @@ const items = [...primaryNav.filter((item) => item.href !== '/'), connectNav];
 		<nav aria-label={ui.footerNavLabel} data-motion>
 			<ul>
 				{
-					items.map((item) => (
+					menu.map((item) => (
 						<li>
 							<a
 								href={item.href}

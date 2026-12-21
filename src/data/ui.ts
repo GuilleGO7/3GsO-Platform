@@ -33,6 +33,16 @@ export const ui = {
 		/** The close's contact line, followed by the public email. */
 		questions: (title: string) => `Questions about ${title}? Write to `,
 	},
+	work: {
+		description: 'Projects by Guillermo Guzmán González Ortiz: Pidio and UniTogether.',
+		readCase: 'Read the case',
+	},
+	connect: {
+		description:
+			'How to reach Guillermo Guzmán González Ortiz: email, LinkedIn and GitHub.',
+		email: 'Email',
+		cv: 'CV',
+	},
 	notFound: {
 		code: '404',
 		title: 'Page not found',

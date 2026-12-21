@@ -142,6 +142,8 @@
 	--grid-columns: 12;
 	--grid-gutter: 1.5rem;
 	--page-margin: clamp(1.25rem, 4vw, 4rem);
+	/* The touch-target minimum of docs/11_Technical_Standards.md. */
+	--target-min: 44px;
 
 	/* ---------------------------------------------------------------
 	 * Breakpoints
