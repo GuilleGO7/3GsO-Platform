@@ -124,7 +124,7 @@ Headline figures use the display face with `font-variant-numeric: tabular-nums`.
 - No arbitrary font sizes. A size needed twice is a role; a size the scale lacks is a recorded decision (D-052).
 - Never use `--text-label` for running text.
 - Text is stored in natural case; uppercase is set with `text-transform`.
-- Long-form content keeps to a measure: `--width-reading` (68ch) for prose, `--measure-lead` (42ch), `--measure-reason` (44ch).
+- Long-form content keeps to a measure: `--width-reading` (68ch) for prose, `--measure-lead` (42ch), `--measure-reason` (44ch), `--measure-bio` (52ch, the Home's texts), `--measure-project` (26ch, a project's headline on the Home).
 
 ---
 
@@ -202,6 +202,8 @@ Marks drawn on screenshots (the loop, its leader and connecting lines, underline
 **The drawn cards of the Home are exempt** (D-054): `--radius-drawing` 18px, a 2px outline in `--color-outline`, on `--color-surface`.
 
 **The phone outline is exempt** (D-052): it is a drawn device illustration, not interface, in `--color-outline`. Its geometry is tokenised: `--phone-width` 282px, `--phone-ratio` 1170 / 2402, `--phone-ratio-full` 1170 / 2532 for a screenshot whose status bar is covered rather than cropped (`PhoneFigure` picks it from the image's own size, and any other size fails the build), `--phone-padding` 7px, `--phone-radius` 46px, `--phone-screen-radius` 37px. In the rules section, `--phone-width-rule` 320px applies from 1200px, where each phone starts half way down the one before it (D-045, amended 2026-12-14). It is a generic outline, never a simulated device of a real brand (D-046).
+
+**The drawings of the Home** (D-054), in `tokens.css` under their own heading: `--tree-unit`, a 120th of `--text-hero`, scales the forks with the sentence; `--tree-width` 336 units, from the tree's line to the content's right edge; `--tree-line` 1.25px; nodes 14px, leaves 4px, halos 44px at `--halo-rest` 0.45; ticks 18px; `--tree-indent` 32px; `--tree-gap` 48px between branches. In the cards, `--card-height` 256px at least, `--seat` 18px, `--radius-drawing-inner` 10px. The forks' curves are SVG paths in `HomeTree.astro`, as the chalk drawings' are in theirs. The underline of "worth" is the chalk underline at 4.5 to 7px.
 
 ## Elevation
 

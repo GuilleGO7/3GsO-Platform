@@ -1,0 +1,86 @@
+---
+/**
+ * Pidio's phone on the Home (D-054): one outline and two light screenshots,
+ * the second over the first. At rest it shows the second, Fig. 2, with the
+ * chalk loop on its score.
+ *
+ * The outline is the phone outline of D-046, in --color-outline; its
+ * geometry and its marks are those of a project's figures.
+ */
+import { Image } from 'astro:assets';
+import Annotation from '../Annotation.astro';
+import dishImage from '../../assets/images/pidio/pidio-vaca-claro.jpg';
+import searchImage from '../../assets/images/pidio/pidio-buscar-chamberi-claro.jpg';
+import { home } from '../../data/home';
+import { ui } from '../../data/ui';
+
+const widths = [282, 564, 846];
+const { mark } = home.dish;
+const dims = { width: dishImage.width, height: dishImage.height, phoneWidth: 282 };
+---
+
+<figure class="phone">
+	<div class="outline">
+		<div class="screen-frame">
+			<Image class="screen" src={searchImage} alt={home.search.alt} widths={widths} sizes="282px" />
+			<Image class="screen over" src={dishImage} alt={home.dish.alt} widths={widths} sizes="282px" />
+			<Annotation kind="ellipse" box={mark.box} {...dims} />
+		</div>
+		<Annotation kind="leader" box={mark.box} leaderY={mark.leaderY} label={mark.label} {...dims} />
+	</div>
+	<figcaption class="label">
+		<span class="caption first">{ui.project.figure} 1 · {home.search.caption}</span>
+		<span class="caption second">{ui.project.figure} 2 · {home.dish.caption}</span>
+	</figcaption>
+</figure>
+
+<style>
+	.phone {
+		position: relative;
+		inline-size: fit-content;
+		max-inline-size: 100%;
+	}
+
+	.outline {
+		position: relative;
+		padding: var(--phone-padding);
+		border: var(--rule-thick) solid var(--color-outline);
+		border-radius: var(--phone-radius);
+		background-color: var(--color-bg);
+	}
+
+	.screen-frame {
+		position: relative;
+		overflow: hidden;
+		border-radius: var(--phone-screen-radius);
+	}
+
+	.screen {
+		display: block;
+		inline-size: var(--phone-width);
+		max-inline-size: 100%;
+		block-size: auto;
+		aspect-ratio: var(--phone-ratio);
+		object-fit: cover;
+	}
+
+	.over {
+		position: absolute;
+		inset: 0;
+	}
+
+	/* Both captions share one cell, so swapping them moves nothing. */
+	figcaption {
+		display: grid;
+		margin-block-start: var(--space-caption);
+		text-align: center;
+	}
+
+	.caption {
+		grid-area: 1 / 1;
+	}
+
+	.first {
+		opacity: 0;
+	}
+</style>

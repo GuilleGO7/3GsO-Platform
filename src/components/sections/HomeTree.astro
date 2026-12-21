@@ -1,0 +1,335 @@
+---
+/**
+ * The branches of the Home's tree (D-054): Journey, Connect and Work, each a
+ * heading with its leaves. The trunk is the chalk underline of the sentence,
+ * drawn by the page.
+ *
+ * From --bp-lg the tree stands to the right of the sentence. Its forks are
+ * one drawing in units of the sentence's size, --tree-unit, so they keep
+ * their shape while the trunk takes up any extra width. Below, a single line
+ * runs down the left and each branch hangs from it. Nothing is measured by a
+ * script: every branch starts at a known height, and its node is half a link
+ * below its top.
+ *
+ * A branch or a leaf is a link only when what it points to exists (D-055).
+ */
+import type { CollectionEntry } from 'astro:content';
+import TreeLine from '../TreeLine.astro';
+import { contact } from '../../data/contact';
+import { home } from '../../data/home';
+import { connect, isPublished, journey, work } from '../../data/nav';
+import { unitogether } from '../../data/unitogether';
+
+interface Props {
+	projects: CollectionEntry<'projects'>[];
+}
+
+const { projects } = Astro.props;
+
+const linkTo = (href: string) => (isPublished(href) ? href : undefined);
+const links = [
+	{ key: 'connect', ...connect, leaves: contact },
+	{
+		key: 'work',
+		...work,
+		leaves: [
+			...projects.map((project) => ({
+				label: project.data.title,
+				href: `${work.href}${project.id}/`,
+			})),
+			{ label: unitogether.title, href: `#${unitogether.id}` },
+		],
+	},
+];
+---
+
+<div class="tree">
+	{
+		/*
+		 * The forks, 302.3 × 670 units: x from the first fork to the nodes, y
+		 * from the top of the sentence, which the page lines up with the tree.
+		 */
+	}
+	<svg class="forks" viewBox="0 0 302.3 670" aria-hidden="true" focusable="false">
+		<path d="M0 453C60.4 453 60.5 207.9 120.9 207.9"></path>
+		<path d="M120.9 207.9C211.6 207.9 211.6 14 302.3 14"></path>
+		<path d="M120.9 207.9C211.6 207.9 211.6 401.8 302.3 401.8"></path>
+		<path d="M0 453C241.8 453 241.8 663.8 302.3 663.8"></path>
+		<circle cx="0" cy="453" r="3.5"></circle>
+		<circle cx="120.9" cy="207.9" r="3"></circle>
+	</svg>
+
+	<section class="branch journey">
+		<TreeLine />
+		<div class="name-row">
+			<h2 class="name">
+				{
+					linkTo(journey.href) ? (
+						<a href={journey.href}>
+							{journey.label} <span aria-hidden="true">&rarr;</span>
+						</a>
+					) : (
+						journey.label
+					)
+				}
+			</h2>
+			<slot name="journey" />
+		</div>
+		<ul class="leaves places">
+			{
+				home.journey.map((leaf) => (
+					<li>
+						{leaf.place}
+						<span class="label">{leaf.role}</span>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	{
+		links.map((branch) => (
+			<section class:list={['branch', branch.key]}>
+				<TreeLine />
+				<h2 class="name">
+					{linkTo(branch.href) ? (
+						<a href={branch.href}>
+							{branch.label} <span aria-hidden="true">&rarr;</span>
+						</a>
+					) : (
+						branch.label
+					)}
+				</h2>
+				<ul class="leaves">
+					{branch.leaves.map((leaf) => (
+						<li>
+							<a class="label" href={leaf.href}>
+								{leaf.label}
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		))
+	}
+</div>
+
+<style>
+	.forks {
+		display: none;
+	}
+
+	/* ---------------------------------------------------------------
+	 * A branch: its node, its name, and its leaves on ticks
+	 * --------------------------------------------------------------- */
+
+	.branch {
+		position: relative;
+		padding-inline-start: var(--tree-indent);
+	}
+
+	.branch + .branch {
+		margin-block-start: var(--tree-gap);
+	}
+
+	/* The first and the middle stretch reach the next node; the last, the end of the hero. */
+	.branch {
+		--line-start: calc(var(--target-min) / 2);
+		--line-end: calc(-1 * (var(--tree-gap) + var(--target-min) / 2));
+	}
+
+	.work {
+		--line-end: calc(-1 * var(--space-section));
+	}
+
+	/*
+	 * The node: a point of light over a soft halo. The halo is drawn once,
+	 * the one exception to no gradients (D-044, amended).
+	 */
+	.branch::before,
+	.branch::after {
+		content: '';
+		position: absolute;
+		inset-block-start: calc(var(--target-min) / 2);
+		inset-inline-start: var(--tree-x);
+		border-radius: 50%;
+		translate: -50% -50%;
+		pointer-events: none;
+	}
+
+	.branch::before {
+		inline-size: var(--tree-halo);
+		block-size: var(--tree-halo);
+		background-image: radial-gradient(closest-side, var(--color-light), transparent);
+		opacity: var(--halo-rest);
+	}
+
+	.branch::after {
+		inline-size: var(--tree-node);
+		block-size: var(--tree-node);
+		background-color: var(--color-light);
+	}
+
+	.name-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-4);
+	}
+
+	.name {
+		display: flex;
+		align-items: center;
+		min-block-size: var(--target-min);
+		font-size: var(--text-destination);
+		line-height: var(--leading-destination);
+		letter-spacing: var(--tracking-heading);
+	}
+
+	.name a {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-3);
+		min-block-size: var(--target-min);
+		color: var(--color-text);
+		text-decoration: none;
+		transition: color var(--duration-fast) var(--ease-standard);
+	}
+
+	.name span {
+		font-family: var(--font-body);
+		font-size: var(--text-lead);
+		transition: transform var(--duration-base) var(--ease-out-strong);
+	}
+
+	.leaves {
+		padding: 0;
+		list-style: none;
+	}
+
+	.leaves li {
+		--tick: calc(var(--target-min) / 2);
+		position: relative;
+	}
+
+	/* A tick from the line, and the leaf's own point of light. */
+	.leaves li::before,
+	.leaves li::after {
+		content: '';
+		position: absolute;
+		inset-block-start: var(--tick);
+		translate: 0 -50%;
+		pointer-events: none;
+	}
+
+	.leaves li::before {
+		inset-inline-start: calc(var(--tree-x) - var(--tree-indent));
+		inline-size: var(--tree-tick);
+		block-size: var(--tree-line);
+		background-color: var(--color-tree);
+	}
+
+	.leaves li::after {
+		inset-inline-start: calc(var(--tree-x) - var(--tree-indent) + var(--tree-tick));
+		inline-size: var(--tree-leaf);
+		block-size: var(--tree-leaf);
+		border-radius: 50%;
+		background-color: var(--color-light);
+		translate: -50% -50%;
+	}
+
+	.leaves a {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: var(--target-min);
+		min-inline-size: var(--target-min);
+		text-decoration: none;
+		transition: color var(--duration-fast) var(--ease-standard);
+	}
+
+	/* Plain text, so it needs no target: two compact lines a place. */
+	.places {
+		display: grid;
+		gap: var(--space-2);
+		margin-block-start: var(--space-2);
+	}
+
+	.places li {
+		--tick: calc(var(--text-body) * var(--leading-body) / 2);
+	}
+
+	.places .label {
+		display: block;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.name a:hover,
+		.leaves a:hover {
+			color: var(--color-accent);
+		}
+
+		.name a:hover span {
+			transform: translateX(var(--nudge));
+		}
+	}
+
+	/* ---------------------------------------------------------------
+	 * From --bp-lg: beside the sentence. The rows put each node where its
+	 * fork ends; a line reaches only its own last leaf, except Work's,
+	 * which runs on to the phone.
+	 * --------------------------------------------------------------- */
+
+	@media (min-width: 1200px) {
+		.tree {
+			--node-top: calc(14 * var(--tree-unit) - var(--target-min) / 2);
+			position: relative;
+			display: grid;
+			grid-template-rows: calc(387.8 * var(--tree-unit)) calc(262 * var(--tree-unit)) 1fr;
+			margin-block-start: var(--node-top);
+		}
+
+		.forks {
+			display: block;
+			position: absolute;
+			inset-block-start: calc(-1 * var(--node-top));
+			inset-inline-end: calc(100% - var(--tree-x));
+			inline-size: calc(302.3 * var(--tree-unit));
+			max-inline-size: none;
+			overflow: visible;
+			fill: none;
+			stroke: var(--color-tree);
+			stroke-width: var(--tree-line);
+			stroke-linecap: round;
+			pointer-events: none;
+		}
+
+		.forks circle {
+			fill: var(--color-tree);
+			stroke: none;
+		}
+
+		.branch + .branch {
+			margin-block-start: 0;
+		}
+
+		.journey,
+		.connect {
+			align-self: start;
+		}
+
+		.connect {
+			--line-end: calc(var(--target-min) / 2);
+		}
+
+		/* The last place's second line and the lower half of its first. */
+		.journey {
+			--line-end: calc(
+				var(--text-body) * var(--leading-body) / 2 + var(--text-label) * var(--leading-label)
+			);
+		}
+
+		.work {
+			--line-end: 0px;
+		}
+	}
+</style>

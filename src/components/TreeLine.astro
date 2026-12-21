@@ -1,0 +1,21 @@
+---
+/**
+ * A straight, vertical stretch of the Home's tree (D-054). It fills its
+ * parent from --line-start to --line-end, both measured inwards from the
+ * parent's own edges, so each stretch reaches the next without a script.
+ * Decorative: headings and lists carry the same structure.
+ */
+---
+
+<span class="tree-line" aria-hidden="true"></span>
+
+<style>
+	.tree-line {
+		position: absolute;
+		inset-block: var(--line-start, 0px) var(--line-end, 0px);
+		inset-inline-start: calc(var(--tree-x) - var(--tree-line) / 2);
+		inline-size: var(--tree-line);
+		background-color: var(--color-tree);
+		pointer-events: none;
+	}
+</style>

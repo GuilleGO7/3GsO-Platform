@@ -11,6 +11,9 @@
  *
  * --drawn, set by the parent, is 1 for drawn and 0 for not. Changing it
  * draws the stroke, or withdraws it, over --duration-underline.
+ * --underline-top places it elsewhere than under the line box, and
+ * --underline-stroke sets another width, up to 9px: more would leave the
+ * filter's region.
  */
 import ChalkFilter from './ChalkFilter.astro';
 import { PAD, chalkId } from '../lib/chalk';
@@ -58,14 +61,14 @@ const id = chalkId(scope, d);
 	.chalk-underline {
 		position: absolute;
 		inset-inline-start: -4%;
-		inset-block-start: calc(100% - var(--rule-thick));
+		inset-block-start: var(--underline-top, calc(100% - var(--rule-thick)));
 		inline-size: 108%;
 		max-inline-size: none;
 		block-size: calc(var(--rule-drawn) * 4);
 		overflow: visible;
 		fill: none;
 		stroke: var(--color-chalk);
-		stroke-width: calc(var(--rule-drawn) * 1170 / 320);
+		stroke-width: calc(var(--underline-stroke, var(--rule-drawn)) * 1170 / 320);
 		stroke-linecap: round;
 		pointer-events: none;
 	}

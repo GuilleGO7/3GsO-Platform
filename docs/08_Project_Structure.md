@@ -193,10 +193,12 @@ relatedProjects  string[]         — project slugs
 Typed singletons — not collections, because there is exactly one of each:
 
 - **`profile.ts`** — name, the sentence, bio and AI line of the Home, long bio (Journey), location, email. The single source for identity copy across both surfaces.
+- **`home.ts`** — the Home's own strings: the leaves of its Journey branch, the heading of the selected work, the phone's captions, alts and mark (D-054).
 - **`links.ts`** — external profiles.
+- **`contact.ts`** — the ways to get in touch, as the Home's tree lists them: email, profiles and, once published, the CV.
 - **`nav.ts`** — navigation structure, and which destinations exist: it reads the files in `src/pages/` at build time (D-055).
 - **`cv.ts`** — the path of the published CV, or nothing while the PDF is not in `public/cv/` (D-049).
-- **`unitogether.ts`** — UniTogether's heading, label and text, until it has a page (D-050).
+- **`unitogether.ts`** — UniTogether's heading, label, text and the strings of its three cards, until it has a page (D-050).
 - **`ui.ts`** — user-facing interface strings, kept out of components so the platform stays i18n-ready at no cost.
 
 ### Absent Content Types

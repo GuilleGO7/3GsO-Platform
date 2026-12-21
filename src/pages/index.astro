@@ -1,35 +1,409 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { ui } from '../data/ui';
-import { profile } from '../data/profile';
-
-/*
- * The Home page is composed in Phase 3. Until then this route carries the
- * identity and nothing else — but it still has to render a valid document,
- * which means exactly one h1 (docs/11_Technical_Standards.md).
+/**
+ * The Home (D-054), on the night ground: one sentence whose underline is the
+ * trunk of a tree, a bio, and the selected work.
  *
- * The heading is hidden visually rather than removed: the header already shows
- * the wordmark, so rendering it again would read as a duplicate. It stays in
- * the accessibility tree, and Phase 3 replaces it with the real hero heading.
- *
- * The description is identity copy, so it is read from profile.ts.
+ * From --bp-lg the sentence and the tree stand side by side and the Work
+ * branch runs down to the phone. Below, one line leaves the word "worth",
+ * runs down the left past every branch and the text of the selected work,
+ * and ends at the phone.
  */
+import { getCollection, getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import wordmark from '../assets/images/pidio/pidio-wordmark.png';
+import ChalkUnderline from '../components/ChalkUnderline.astro';
+import Emphasis from '../components/Emphasis.astro';
+import TreeLine from '../components/TreeLine.astro';
+import HomePhone from '../components/sections/HomePhone.astro';
+import HomeTree from '../components/sections/HomeTree.astro';
+import UniTogetherCards from '../components/sections/UniTogetherCards.astro';
+import { home } from '../data/home';
+import { work } from '../data/nav';
+import { profile } from '../data/profile';
+import { ui } from '../data/ui';
+import { unitogether } from '../data/unitogether';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
+	(a, b) => a.data.order - b.data.order,
+);
+const pidio = await getEntry('projects', 'pidio');
+if (!pidio) throw new Error('The Home needs src/content/projects/pidio.md (D-054).');
+
+/* The sentence as words on their lines; the emphasised one starts the trunk. */
+const lines = profile.sentence.map((line) => line.split(' '));
+const isTrunk = (word: string) => word === profile.sentenceEmphasis;
 ---
 
-<BaseLayout title={ui.siteName} description={profile.siteDescription}>
-	<h1 class="visually-hidden">{ui.siteName}</h1>
+<BaseLayout title={ui.siteName} description={profile.siteDescription} theme="night">
+	<div class="home">
+		<div class="hero">
+			<div class="statement">
+				<h1>
+					{
+						lines.map((words, index) => (
+							<Fragment>
+								<span class="line" style={`--line: ${index}`}>
+									<span class="words">
+										{words.map((word, i) => (
+											<Fragment>
+												{i > 0 && ' '}
+												{isTrunk(word) ? (
+													<Fragment>
+														<br class="narrow" />
+														<span class="word worth">
+															<span class="mask">
+																<span class="ink">{word}</span>
+															</span>
+															<ChalkUnderline scope="worth" width={232} />
+														</span>
+													</Fragment>
+												) : (
+													<span class="word">
+														<span class="mask">
+															<span class="ink">{word}</span>
+														</span>
+													</span>
+												)}
+											</Fragment>
+										))}
+									</span>
+									{words.some(isTrunk) && <span class="trunk" aria-hidden="true" />}
+								</span>{' '}
+							</Fragment>
+						))
+					}
+				</h1>
+
+				<div class="bio">
+					<TreeLine />
+					<p>{profile.bio}</p>
+					<p class="ai">{profile.ai}</p>
+				</div>
+			</div>
+
+			<HomeTree projects={projects} />
+		</div>
+
+		<section class="selected" aria-labelledby="selected-heading">
+			<div class="pidio">
+				<TreeLine />
+				<div class="heading-row">
+					<h2 id="selected-heading">{home.selected}</h2>
+				</div>
+				<div class="wordmark">
+					<Image src={wordmark} alt={pidio.data.title} widths={[260, 520, 685]} sizes="260px" />
+				</div>
+				<h3><Emphasis {...pidio.data.headline} /></h3>
+				<p class="text">{pidio.data.summary}</p>
+				<p>
+					<a class="read" href={`${work.href}${pidio.id}/`}>
+						{ui.work.readCase} <span aria-hidden="true">&rarr;</span>
+					</a>
+				</p>
+			</div>
+
+			<div class="pidio-phone">
+				{/* The end of the Work branch: it bends from the line to the phone's top. */}
+				<svg
+					class="bend"
+					viewBox="0 0 100 100"
+					preserveAspectRatio="none"
+					aria-hidden="true"
+					focusable="false"
+				>
+					<path d="M0 0C0 58 100 33 100 100"></path>
+				</svg>
+				<HomePhone />
+			</div>
+
+			<section class="unitogether" id={unitogether.id}>
+				<div class="intro">
+					<h3>{unitogether.title}</h3>
+					<p class="text">{unitogether.text}</p>
+					<p class="label">{unitogether.label}</p>
+				</div>
+				<UniTogetherCards />
+			</section>
+		</section>
+	</div>
 </BaseLayout>
 
 <style>
-	.visually-hidden {
+	.home {
+		padding-block: var(--space-7) var(--space-section);
+		padding-inline: var(--page-margin);
+	}
+
+	/* ---------------------------------------------------------------
+	 * The sentence
+	 * --------------------------------------------------------------- */
+
+	h1 {
+		font-size: var(--text-hero);
+		line-height: var(--leading-hero);
+		letter-spacing: var(--tracking-hero);
+	}
+
+	.word,
+	.mask,
+	.ink {
+		display: inline-block;
+	}
+
+	/*
+	 * The chalk hangs just below the baseline: 0.895em down a line of
+	 * --leading-hero, less half of the drawing's height. The trunk leaves
+	 * at the same height.
+	 */
+	.worth {
+		--underline-top: calc(0.895em - 2 * var(--rule-drawn));
+		/* Heavier than a link's, as the word is: 4.5px on a phone, about 7px at 120px. */
+		--underline-stroke: max(1.5 * var(--rule-drawn), 0.06em);
+		position: relative;
+		color: var(--color-accent);
+	}
+
+	.trunk {
+		display: none;
+	}
+
+	.bio {
+		position: relative;
+		max-inline-size: calc(var(--measure-bio) + var(--tree-indent));
+		margin-block-start: var(--space-7);
+		padding-inline-start: var(--tree-indent);
+		font-family: var(--font-display);
+		font-size: var(--text-lead);
+		line-height: var(--leading-bio);
+		/* From the underline of "worth", on the sentence's last line, to Journey's node. */
+		--line-start: calc(-1 * (var(--space-7) + (var(--leading-hero) - 0.895) * var(--text-hero)));
+		--line-end: calc(-1 * (var(--tree-gap) + var(--target-min) / 2));
+	}
+
+	.ai {
+		margin-block-start: var(--space-4);
+		color: var(--color-text-muted);
+	}
+
+	.hero > :global(.tree) {
+		margin-block-start: var(--tree-gap);
+	}
+
+	/* ---------------------------------------------------------------
+	 * Selected work
+	 * --------------------------------------------------------------- */
+
+	.selected {
+		margin-block-start: var(--space-section);
+	}
+
+	.pidio {
+		position: relative;
+		padding-inline-start: var(--tree-indent);
+	}
+
+	.heading-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-4);
+		padding-block-end: var(--space-4);
+		border-block-end: var(--rule-thick) solid var(--color-text);
+	}
+
+	.wordmark {
+		position: relative;
+		inline-size: var(--wordmark-width);
+		max-inline-size: 100%;
+		margin-block-start: var(--space-5);
+	}
+
+	/* The light in the wordmark's O, over the image, in shares of its box. */
+	.wordmark::after {
+		content: '';
 		position: absolute;
-		width: 1px;
-		height: 1px;
-		padding: 0;
-		margin: -1px;
-		overflow: hidden;
-		clip: rect(0, 0, 0, 0);
-		white-space: nowrap;
-		border: 0;
+		inset-block-start: 31%;
+		inset-inline-start: 71.6%;
+		inline-size: 22%;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background-image: radial-gradient(closest-side, var(--color-light), transparent);
+		opacity: var(--halo-rest);
+	}
+
+	h3 {
+		font-size: var(--text-figure);
+		line-height: var(--leading-figure);
+		letter-spacing: var(--tracking-display);
+	}
+
+	.pidio h3 {
+		max-inline-size: var(--measure-project);
+		margin-block-start: var(--space-5);
+		text-wrap: wrap;
+	}
+
+	.text {
+		max-inline-size: var(--measure-bio);
+	}
+
+	.pidio .text {
+		margin-block-start: var(--space-stack);
+	}
+
+	.read {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		min-block-size: var(--target-min);
+		margin-block-start: var(--space-4);
+		color: var(--color-text);
+		text-decoration-color: var(--color-accent);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.read:hover {
+			color: var(--color-accent);
+		}
+	}
+
+	/* The bend, from the line on the left to the middle of the phone. */
+	.pidio-phone {
+		position: relative;
+		padding-block-start: var(--space-8);
+	}
+
+	.pidio-phone :global(.phone) {
+		margin-inline: auto;
+	}
+
+	.bend {
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline-start: var(--tree-x);
+		inline-size: calc(50% - var(--tree-x));
+		block-size: var(--space-8);
+		overflow: visible;
+		fill: none;
+		stroke: var(--color-tree);
+		stroke-width: var(--tree-line);
+	}
+
+	.bend path {
+		vector-effect: non-scaling-stroke;
+	}
+
+	/* ---------------------------------------------------------------
+	 * UniTogether
+	 * --------------------------------------------------------------- */
+
+	.unitogether {
+		margin-block-start: var(--space-section);
+		margin-inline-start: var(--tree-indent);
+		padding-block-start: var(--space-7);
+		border-block-start: var(--rule-thin) solid var(--color-rule);
+	}
+
+	.intro {
+		display: grid;
+		gap: var(--space-4) var(--grid-gutter);
+		margin-block-end: var(--space-7);
+	}
+
+	/* ---------------------------------------------------------------
+	 * From --bp-lg: the tree beside the sentence, the phone beside the text
+	 * --------------------------------------------------------------- */
+
+	@media (min-width: 1200px) {
+		.home {
+			padding-block-start: var(--space-8);
+		}
+
+		/* The second column starts at the tree's line. */
+		.hero {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) var(--tree-width);
+		}
+
+		.hero > :global(.tree) {
+			margin-block-start: var(--node-top);
+		}
+
+		.line {
+			display: block;
+			white-space: nowrap;
+		}
+
+		.narrow {
+			display: none;
+		}
+
+		.line:has(.trunk) {
+			display: flex;
+		}
+
+		/* From the chalk's end to the first fork, whatever the width. */
+		.trunk {
+			display: block;
+			flex: 1;
+			block-size: var(--rule-thick);
+			margin-block-start: calc(0.895em - var(--rule-thick) / 2);
+			margin-inline: 0.04em calc(302.3 * var(--tree-unit) - var(--tree-x));
+			background-color: var(--color-tree);
+		}
+
+		.bio {
+			max-inline-size: var(--measure-bio);
+			padding-inline-start: 0;
+		}
+
+		.bio > :global(.tree-line),
+		.pidio > :global(.tree-line) {
+			display: none;
+		}
+
+		.selected {
+			display: grid;
+			grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+			column-gap: var(--grid-gutter);
+		}
+
+		.pidio {
+			grid-column: 1 / 8;
+			padding-block-start: var(--space-7);
+			padding-inline-start: 0;
+		}
+
+		/* Flush with the content's right edge, as Fig. 1 of a project is. */
+		.pidio-phone {
+			grid-column: 9 / 13;
+			justify-self: end;
+			padding-block-start: 0;
+		}
+
+		/* It fills the gap above: from the Work branch's line to the phone's middle. */
+		.bend {
+			inset-block-start: calc(-1 * var(--space-section));
+			inset-inline: auto 50%;
+			inline-size: calc(var(--tree-width) - var(--tree-x) - var(--phone-outer) / 2);
+			block-size: var(--space-section);
+		}
+
+		.unitogether {
+			grid-column: 1 / -1;
+			margin-block-start: var(--space-8);
+			margin-inline-start: 0;
+		}
+
+		.intro {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			align-items: end;
+		}
+
+		.intro .text {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+		}
 	}
 </style>

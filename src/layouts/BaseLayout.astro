@@ -28,6 +28,8 @@ interface Props {
 	noindex?: boolean;
 	/** Shows the reading-progress line in the header. Project pages only (D-044). */
 	progress?: boolean;
+	/** `night` sets the dark ground of the Home (D-054). Every other page is on paper. */
+	theme?: 'night';
 	/** Runs the entrance motion of D-053: the gate in <head> and the reveal observer. */
 	motion?: boolean;
 }
@@ -40,6 +42,7 @@ const {
 	type = 'website',
 	noindex = false,
 	progress = false,
+	theme,
 	motion = false,
 } = Astro.props;
 
@@ -57,7 +60,7 @@ const DEFAULT_OG_IMAGE = '/og/default.png';
 const imageUrl = new URL(image ?? DEFAULT_OG_IMAGE, Astro.site);
 ---
 
-<html lang="en">
+<html lang="en" data-theme={theme}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />

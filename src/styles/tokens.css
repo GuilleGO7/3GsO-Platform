@@ -42,6 +42,9 @@
 	 */
 	--color-chalk: #DD4A32;
 
+	/* The phone outline, and the outline of the drawn cards (D-054). */
+	--color-outline: #121212;
+
 	/* ---------------------------------------------------------------
 	 * Typography (D-044, D-052)
 	 *
@@ -59,7 +62,7 @@
 	--weight-semibold: 600;
 
 	/*
-	 * Eight roles (D-052). The four display-face roles are fluid: the
+	 * Twelve roles (D-052, amended). The display-face roles are fluid: the
 	 * minimum holds below about 375px and the maximum, the signed desktop
 	 * value, from about 1270px. The text roles are fixed.
 	 */
@@ -73,6 +76,7 @@
 	 * Home's sentence. Fluid from 390px to 1440px. The email starts at 18px
 	 * at 320px, where it has 280px to fit in.
 	 */
+	--text-hero: clamp(3.25rem, 1.671rem + 6.476vw, 7.5rem); /* 52 → 120 */
 	--text-destination: clamp(1.875rem, 1.6429rem + 0.9524vw, 2.5rem); /* 30 → 40 */
 	--text-nav: clamp(1.5rem, 1.4536rem + 0.1905vw, 1.625rem); /* 24 → 26 */
 	--text-contact: clamp(1.125rem, 0.839rem + 1.4286vw, 2.125rem); /* 18 → 34 */
@@ -81,6 +85,7 @@
 	--text-small: 0.8125rem; /* 13 */
 	--text-label: 0.75rem; /* 12 */
 
+	--leading-hero: 0.96;
 	--leading-display: 1;
 	--leading-figure: 1;
 	--leading-section: 1.05;
@@ -89,12 +94,15 @@
 	--leading-nav: 1.1;
 	--leading-contact: 1.15;
 	--leading-lead: 1.4;
+	/* The lead in the display face, as the Home's bio sets it. */
+	--leading-bio: 1.25;
 	--leading-body: 1.55;
 	--leading-small: 1.6;
 	--leading-label: 1.4;
 	/* The wordmark sits tight to the name beneath it. */
 	--leading-mark: 0.9;
 
+	--tracking-hero: -0.025em;
 	--tracking-display: -0.02em;
 	--tracking-heading: -0.01em;
 	--tracking-normal: 0;
@@ -109,6 +117,8 @@
 
 	/* Line lengths for running text, in the face that sets them. */
 	--measure-lead: 42ch;
+	--measure-bio: 52ch;
+	--measure-project: 26ch;
 	--measure-reason: 44ch;
 	--width-reading: 68ch;
 
@@ -191,10 +201,39 @@
 	--phone-padding: 7px;
 	--phone-radius: 46px;
 	--phone-screen-radius: 37px;
+	/* The outline's width: the screen, its padding and its border. */
+	--phone-outer: calc(var(--phone-width) + 2 * (var(--phone-padding) + var(--rule-thick)));
 	/* A rule's phone from --bp-lg, where the rules stagger (D-045, amended). */
 	--phone-width-rule: 320px;
 	/* The most a chalk drawing beside a rule's phone takes, from --bp-lg (D-045, amended). */
 	--drawing-width: 300px;
+
+	/* ---------------------------------------------------------------
+	 * The drawings of the Home (D-054): the tree and the cards
+	 *
+	 * The tree's forks are drawn in units of the sentence's size, 120 to
+	 * --text-hero, so they keep their shape as it grows.
+	 * --------------------------------------------------------------- */
+
+	--tree-unit: calc(var(--text-hero) / 120);
+	/* From the tree's line to the content's right edge, from --bp-lg. */
+	--tree-width: calc(336 * var(--tree-unit));
+	--tree-line: 1.25px;
+	--tree-node: 14px;
+	--tree-leaf: 4px;
+	--tree-halo: 44px;
+	--tree-tick: 18px;
+	/* The line's middle, from the left edge of what it runs beside. */
+	--tree-x: calc(var(--tree-node) / 2);
+	--tree-indent: var(--space-6);
+	--tree-gap: var(--space-7);
+	/* The halo of a point of light, at rest. */
+	--halo-rest: 0.45;
+	--wordmark-width: 260px;
+	--card-height: 256px;
+	--seat: 18px;
+	--radius-drawing: 18px;
+	--radius-drawing-inner: 10px;
 
 	/* ---------------------------------------------------------------
 	 * Motion (D-048, D-053)
@@ -246,4 +285,26 @@
 		--space-section: 7.5rem;
 		--space-close: 10rem;
 	}
+}
+
+/*
+ * Night (D-054): the same roles on a dark ground, for the Home only. The
+ * page asks for it (BaseLayout, theme); there is no switch. Measured
+ * 2026-12-21; the pairs are listed in docs/06_Design_System.md. The last
+ * three have no use on paper.
+ */
+:root[data-theme='night'] {
+	color-scheme: dark;
+
+	--color-bg: #121110;
+	--color-text: #EDEAE3;
+	--color-text-muted: #A9A49A;
+	--color-rule: #34302A;
+	--color-accent: #E5452E;
+	--color-accent-contrast: #121110;
+	--color-chalk: #E5452E;
+	--color-outline: #8C877D;
+	--color-surface: #1A1816;
+	--color-tree: #5A544A;
+	--color-light: #FF6A4D;
 }

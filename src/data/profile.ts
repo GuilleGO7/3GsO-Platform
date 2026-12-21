@@ -8,9 +8,17 @@
  */
 export interface Profile {
 	name: string;
-	headline: string;
+	/**
+	 * The Home's sentence (D-050, D-054), one entry per line as it is set
+	 * from --bp-lg; below, it wraps as running text. Joined with spaces.
+	 */
+	sentence: readonly string[];
+	/** The word of the sentence in the accent, underlined in chalk. */
+	sentenceEmphasis: string;
 	/** Condensed narrative for Home. */
-	shortBio: string;
+	bio: string;
+	/** One line on AI, under the bio. */
+	ai: string;
 	location: string;
 	/** Public contact address, used only for the platform. */
 	email: string;
@@ -20,9 +28,16 @@ export interface Profile {
 
 export const profile: Profile = {
 	name: 'Guillermo Guzmán González Ortiz',
-	headline: 'Analyst in cybersecurity and regulatory compliance at Deloitte',
-	shortBio:
-		'Analyst in cybersecurity and regulatory compliance at Deloitte. Before that, technology consulting and software engineering at Accenture. Outside work I build products, most recently Pidio.',
+	sentence: [
+		'I know how systems',
+		'work inside, and',
+		'use it to decide',
+		'what is worth',
+		'building.',
+	],
+	sentenceEmphasis: 'worth',
+	bio: 'I work on cyber strategy at Deloitte, helping a financial institution decide how it governs security: who owns what, which gaps to close first, and how to get there. Before that, I built backend services for a bank at Accenture. Outside work, I’m building Pidio on my own.',
+	ai: 'AI is part of my everyday work now, and I’m learning where it adds value and where it doesn’t.',
 	location: 'Madrid, Spain',
 	email: 'guillermoguzmangonzalezortiz@gmail.com',
 	/* The definition in docs/00_Project_Vision.md rather than new copy. */
