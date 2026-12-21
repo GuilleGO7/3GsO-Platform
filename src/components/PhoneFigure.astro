@@ -13,6 +13,10 @@
  * text, after the caption. From --bp-lg it sits outside the phone on the
  * mark's side, level with the leader that joins it to the loop; below, it
  * sits under the caption.
+ *
+ * The screenshot's own size decides the phone's proportions: cropped below
+ * the status bar (1170 × 2402), or a full screen with it covered
+ * (1170 × 2532; D-046, amended 2026-12-21). Any other size fails the build.
  */
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
@@ -31,6 +35,12 @@ interface Props {
 	eager?: boolean;
 	/** A rule's figure, which widens the phone from --bp-lg (D-053). */
 	wide?: boolean;
+	/**
+	 * One of three in a row (D-045, amended 2026-12-21): from --bp-md the
+	 * phone takes its column, up to --phone-width-rule, and its caption is
+	 * centred under it.
+	 */
+	fill?: boolean;
 	/** Reveals the screenshot top-down on load (D-053). The parent sets --reveal-delay. */
 	reveal?: boolean;
 	/**
@@ -56,21 +66,33 @@ const {
 	number,
 	eager = false,
 	wide = false,
+	fill = false,
 	reveal = false,
 	mark,
 	underline,
 	note,
 } = Astro.props;
 /* Image candidates follow --phone-width and, for a rule, --phone-width-rule. */
-const widths = wide ? [282, 320, 564, 640, 846, 960] : [282, 564, 846];
-const sizes = wide ? '(min-width: 1200px) 320px, 282px' : '282px';
+const widths = wide || fill ? [282, 320, 564, 640, 846, 960] : [282, 564, 846];
+const sizes = fill
+	? '(min-width: 1200px) 320px, (min-width: 900px) 27vw, 282px'
+	: wide
+		? '(min-width: 1200px) 320px, 282px'
+		: '282px';
 /* Where the leader shows, the phone renders at --phone-width-rule or --phone-width. */
 const phoneWidth = wide ? 320 : 282;
 const side = mark?.side ?? 'left';
+const heights: Record<number, string> = { 2402: 'cropped', 2532: 'full' };
+const proportions = image.width === 1170 ? heights[image.height] : undefined;
+if (!proportions) {
+	throw new Error(
+		`Fig. ${number} ("${caption}") is ${image.width} × ${image.height}; a screenshot is 1170 × 2402 or 1170 × 2532 (D-046).`,
+	);
+}
 const dims = { width: image.width, height: image.height, phoneWidth };
 ---
 
-<figure class:list={['phone', { reveal }]}>
+<figure class:list={['phone', proportions, { reveal, fill }]}>
 	<div class="outline">
 		<div class="screen-frame">
 			<div class="screen-zoom">
@@ -118,6 +140,10 @@ const dims = { width: image.width, height: image.height, phoneWidth };
 		position: relative;
 		inline-size: fit-content;
 		max-inline-size: 100%;
+	}
+
+	.full {
+		--phone-ratio: var(--phone-ratio-full);
 	}
 
 	.outline {
@@ -181,6 +207,16 @@ const dims = { width: image.width, height: image.height, phoneWidth };
 
 	figcaption {
 		margin-block-start: var(--space-caption);
+	}
+
+	@media (min-width: 900px) {
+		.fill {
+			--phone-width: var(--phone-width-rule);
+		}
+
+		.fill figcaption {
+			text-align: center;
+		}
 	}
 
 	/* Below --bp-md the page is one column: the phone, its caption and its note are centred in it. Running text stays left-aligned. */

@@ -4,8 +4,8 @@
  *
  *   title block with Fig. 1 and the facts → the rules it keeps, each
  *   beside the screen that shows it →
- *   decisions beside the alternatives they ruled out → where it stands →
- *   case close, one ruled row
+ *   decisions beside the alternatives they ruled out → optionally, three
+ *   screens in use → where it stands → case close, one ruled row
  *
  * A full-depth project is composed entirely from its frontmatter. A brief
  * project has no rules, decisions or standing; its body renders as short
@@ -50,8 +50,9 @@ const countedDate = new Intl.DateTimeFormat('en-GB', {
 const full = data.depth === 'full' ? data : undefined;
 /* Only whole numbers count up (D-053); anything else is shown as written. */
 const countable = (value: string) => /^\d+$/.test(value);
-/* The cover is Fig. 1, so a figure at index i is Fig. i + 2. */
+/* The cover is Fig. 1, so a rule's figure at index i is Fig. i + 2; the screens in use follow them. */
 const figureNumber = (index: number) => index + 2;
+const inUseNumber = (index: number) => figureNumber((full?.rules.length ?? 0) + index);
 ---
 
 <BaseLayout title={title} description={summary} type="article" image={ogImage} progress motion>
@@ -167,6 +168,29 @@ const figureNumber = (index: number) => index + 2;
 							))}
 						</ol>
 					</section>
+
+					{full.inUse && (
+						<section class="in-use" aria-labelledby="in-use-heading" data-motion>
+							<h2 id="in-use-heading">
+								<Emphasis {...full.inUse.heading} />
+							</h2>
+							<ul class="screens">
+								{full.inUse.screens.map((screen, index) => (
+									<li data-reveal>
+										<PhoneFigure
+											image={screen.image}
+											alt={screen.alt}
+											caption={screen.label}
+											number={inUseNumber(index)}
+											fill
+										/>
+										<h3>{screen.title}</h3>
+										<p>{screen.text}</p>
+									</li>
+								))}
+							</ul>
+						</section>
+					)}
 
 					<section class="standing" aria-labelledby="standing-heading">
 						<div class="grid">
@@ -618,6 +642,7 @@ const figureNumber = (index: number) => index + 2;
 	 * --------------------------------------------------------------- */
 
 	.decisions,
+	.in-use,
 	.standing {
 		margin-block-start: var(--space-section);
 	}
@@ -804,6 +829,67 @@ const figureNumber = (index: number) => index + 2;
 
 	@media (prefers-reduced-motion: reduce) {
 		:global(html.motion) .decision.is-in {
+			animation: motion-fade var(--duration-base) var(--ease-standard) backwards;
+		}
+	}
+
+	/* ---------------------------------------------------------------
+	 * In use (D-045, amended 2026-12-21): three screens under an ink rule.
+	 * From --bp-md they run from margin to margin with equal gaps; below,
+	 * they stack. Everything is centred on its phone at every width.
+	 * --------------------------------------------------------------- */
+
+	.in-use {
+		text-align: center;
+	}
+
+	.screens {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-block);
+		margin-block-start: var(--space-7);
+		padding: var(--space-7) 0 0;
+		list-style: none;
+		border-block-start: var(--rule-thick) solid var(--color-text);
+	}
+
+	.screens h3 {
+		margin-block-start: var(--space-3);
+	}
+
+	.screens p {
+		margin-block-start: var(--space-2);
+		color: var(--color-text-muted);
+		text-wrap: balance;
+	}
+
+	@media (min-width: 900px) {
+		.screens {
+			flex-direction: row;
+			justify-content: space-between;
+			gap: var(--grid-gutter);
+		}
+
+		/* The width of a phone's outline: its screen, its padding and its border. */
+		.screens > li {
+			flex: 0 1 calc(var(--phone-width-rule) + 2 * (var(--phone-padding) + var(--rule-thick)));
+			min-inline-size: 0;
+		}
+	}
+
+	/* Once, on first view (D-053): each rises, after the one entering with it. */
+	:global(html.motion) .screens > li:not(.is-in) {
+		opacity: 0;
+	}
+
+	:global(html.motion) .screens > li.is-in {
+		--rise: var(--rise-figure);
+		animation: project-rise var(--duration-entrance) var(--ease-out-strong)
+			calc(var(--order, 0) * var(--stagger-figure)) backwards;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:global(html.motion) .screens > li.is-in {
 			animation: motion-fade var(--duration-base) var(--ease-standard) backwards;
 		}
 	}

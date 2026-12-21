@@ -34,11 +34,12 @@ const box = z.tuple([z.number(), z.number(), z.number(), z.number()]);
 /*
  * A project page has a fixed anatomy (D-045). Both depths share the title
  * block, with the facts, and the close; a full-depth project adds the rules
- * it keeps, decisions and where it stands, all from frontmatter, and has no
- * body (enforced in src/pages/work/[slug].astro). A brief project renders
+ * it keeps, decisions, optionally three screens in use, and where it stands,
+ * all from frontmatter, and has no body (enforced in src/pages/work/[slug].astro). A brief project renders
  * its body as short prose between the title block and the close.
  *
- * The cover is Fig. 1; each rule's figure is numbered from Fig. 2.
+ * The cover is Fig. 1; each rule's figure is numbered from Fig. 2, and the
+ * screens in use follow the last rule's.
  */
 const projects = defineCollection({
 	loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
@@ -142,6 +143,28 @@ const projects = defineCollection({
 					}),
 				)
 				.min(1),
+			/**
+			 * Three screens of the product in use, between the decisions and
+			 * where it stands (D-045, amended 2026-12-21). Their figures are
+			 * numbered after the rules'.
+			 */
+			inUse: z
+				.object({
+					heading: emphasised,
+					screens: z
+						.array(
+							z.object({
+								/** The screen's name, after the figure number. */
+								label: z.string(),
+								title: z.string(),
+								text: z.string(),
+								image: image(),
+								alt: z.string(),
+							}),
+						)
+						.length(3),
+				})
+				.optional(),
 			standing: z.object({
 				/** When the figures were measured (D-041). */
 				measured: z.coerce.date(),
@@ -154,8 +177,8 @@ const projects = defineCollection({
 
 		return z.discriminatedUnion('depth', [brief, full]).superRefine((project, ctx) => {
 			if (project.depth !== 'full') return;
-			/* The cover is Fig. 1, so the last figure is Fig. rules.length + 1. */
-			const last = project.rules.length + 1;
+			/* The cover is Fig. 1, then the rules' figures, then the screens in use. */
+			const last = 1 + project.rules.length + (project.inUse?.screens.length ?? 0);
 			/*
 			 * A box inside out, or before the image's origin, is a typo: fail
 			 * the build. The image's size is not known here (image() resolves

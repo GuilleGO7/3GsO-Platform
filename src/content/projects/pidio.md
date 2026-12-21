@@ -79,6 +79,28 @@ decisions:
     ruledOut:
       label: Ruled out, for now
       alternative: An Android channel
+inUse:
+  heading:
+    text: Before, during and after the meal
+    em: after
+  # Full screens, 1170 × 2532: the status bar is covered, not cropped, and
+  # two were edited, as D-041 (amended 2026-12-21) records.
+  screens:
+    - label: The map
+      title: Where to eat
+      text: Restaurants with rated dishes carry their score on the map.
+      image: ../../assets/images/pidio/pidio-mapa-oscuro.jpg
+      alt: "Pidio’s map of central Madrid in dark mode, with restaurant scores pinned around El Retiro."
+    - label: Bar Mistela
+      title: What to order
+      text: Dish No. 1 first, then the rest, each with its score and its price.
+      image: ../../assets/images/pidio/pidio-mistela-oscuro.jpg
+      alt: "Pidio’s page for Bar Mistela in dark mode: dish number one, meatballs with chips, rated 9.5."
+    - label: The profile
+      title: What you ate
+      text: "Every dish you rate stays with you: your photo and your score."
+      image: ../../assets/images/pidio/pidio-perfil-oscuro.jpg
+      alt: "A Pidio profile in dark mode: a grid of dish photos, each with its score."
 standing:
   # Measured 2026-12-13 by the Pidio project, read-only; the query and its
   # result are recorded outside the repository (D-030).

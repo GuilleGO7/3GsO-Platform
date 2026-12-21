@@ -186,6 +186,8 @@
 
 	--phone-width: 282px;
 	--phone-ratio: 1170 / 2402;
+	/* A full screen, its status bar covered instead of cropped (D-046, amended). */
+	--phone-ratio-full: 1170 / 2532;
 	--phone-padding: 7px;
 	--phone-radius: 46px;
 	--phone-screen-radius: 37px;
