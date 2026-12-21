@@ -2,7 +2,7 @@
 Document Version: 1.0
 Status: Living document
 Purpose: Record meaningful decisions made about the 3G'sO platform, with the reasoning behind them.
-Last Updated: 2026-12-16
+Last Updated: 2026-12-22
 ---
 
 # Decision Record
@@ -303,6 +303,7 @@ Guillermo's decisions are recorded literally, with their date, in a signatures l
 Each figure carries the date it was measured and comes from a recorded query. Usage counts — ratings, users, testers — are not stated in the text while a product is in closed beta. Screenshots show the interface as it is, including any counts it displays; they are not cropped or edited to hide them. Screenshots are taken on purpose from the current build, show only photos taken by Guillermo, and show no other user's name.
 *Revisit if* a product leaves closed beta.
 *Amended 2026-12-09 by D-046:* photos by other users may appear with their permission, every username becomes @user and the status bar is cropped. This replaces "only photos taken by Guillermo"; the rest of this entry stands.
+*Amended 2026-12-21:* two screenshots were edited, an exception to showing the interface as it is. In Fig. 4 the city above the heading was changed to Madrid at Guillermo's request, because the capture was taken in Oviedo; the map shows Madrid. In Fig. 6 another user's name became @user. *Revisit if* the map is captured again in Madrid: the new file replaces the edited one.
 
 **D-042 · Identity copy names the employer, never the client; the public email is used only for the platform**
 Identity copy names the employer and never a client. The public email is an address used only for the platform, so the personal inbox is not exposed.
@@ -320,6 +321,7 @@ The canonical narrative required every full-depth project to say what would be d
 The site reads as an editorial report: warm paper `#F3F0E8`, ink `#121212`, muted `#6E6A62`, rule `#D9D4C7`, and one accent, signal red `#C4321E`, kept for links, the reading-progress line, focus and crossed-out alternatives. Instrument Serif for display, Geist for text, Geist Mono for labels and data (uppercase, +0.04em); all three under OFL 1.1, self-hosted as Latin woff2. A 12-column grid, 1px rules, no shadows, no gradients, radii 0-4px. Light only. It replaces the dark Fraunces / IBM Plex identity in 04 and 06, which Guillermo rejected on the published page.
 *Revisit if* a dark theme is wanted: it would invert the same tokens.
 *Amended 2026-12-11 by D-053:* the accent also marks the emphasised word of a project title and the line drawn under it, the annotation on a cover figure (ellipse, leader line and label), the arrow in the figures band, and the line drawn through the emphasised words of the decisions heading. Each points at the page's claim or at its evidence. The accent still never fills a surface and never sets text on ink. The figures band inverts paper and ink inside one section of the project page, as this entry's revisit clause anticipated; the site stays light.
+*Amended 2026-12-21:* light only, except the Home, which uses the night palette of D-054. There, the points of light have a soft halo, the one exception to no shadows and no gradients.
 
 **D-045 · A project page is short, scannable and fixed in anatomy**
 Order: a title that states the result, with the product as Fig. 1; a facts row (Role, Period, Status, Built with); figures with margin notes; decisions, each beside the alternative it ruled out, crossed out; dated figures with what is built, one learning and what comes next; a close leading to all work and to a contact line. No section numbers and no labels above headings. The narrative of 05 survives as this anatomy, not as section-by-section prose.
@@ -327,15 +329,18 @@ Order: a title that states the result, with the product as Fig. 1; a facts row (
 *Amended 2026-12-14:* the facts sit in the title block, as a 2 × 2 grid under the lead beside Fig. 1 (Role, Period / Status, Built with), between a 2px ink rule and a 1px rule, and no longer form a row of their own. Below 900px they come before Fig. 1. The figures become the rules it keeps: a section on paper with a heading and a lead, then each rule the product holds, stated with its reason beside the screen that shows it, with a margin note outside the phone joined to a chalk ring on the screen. Figures are numbered from Fig. 2 as before. Each rule's text opens with a label naming its rule and its figure (Rule 1 · Fig. 2 — Hundred): the one label above a heading on the page, because it ties the rule to its evidence. From 1200px the rules alternate sides and each phone starts half way down the one before it, with each text centred against the half of its phone it sits beside; below, each rule is its text and then its phone, with the note under the caption.
 *Amended 2026-12-14 (R11):* from 900px Fig. 1 sits flush with the content's right edge, where the header navigation ends, so the right margin beside it mirrors the left; its label still fits beside it. Below 900px each phone, its caption and its note are centred in the single column; running text stays left-aligned. Guillermo reported both on the 67b8a77 preview: a wide empty strip right of Fig. 1 on a 1920px laptop, and phones sitting left on an iPhone.
 *Amended 2026-12-15 (R12):* from 1200px each rule may have a small chalk drawing in the gap between its phone and the content edge, with a label under it: for Pidio, an empty podium with a question mark (No podium with one dish) and a camera (The photo comes first). It is centred in the gap, at most 300px wide and 24px clear on each side: below the margin note on the right, above it on the left. Below 1200px there is no gap and no drawing. Drawing and label are decorative and hidden from screen readers, because the rule's text already says it. Guillermo reviewed 67b8a77 at 1920px and found the gaps beside the staggered phones empty; he signed the drawings and both labels.
+*Amended 2026-12-21:* a full-depth project may have one more section, between the decisions and where it stands: a heading and three screens, each with its figure number, a title and one sentence. For Pidio it is "Before, during and after the meal", Fig. 4 to 6. From 900px the three phones run from margin to margin; below, they stack.
 
 **D-046 · Product screenshots: dark appearance, ink outline, no other user's name**
 Screens show the product's dark appearance inside a generic phone outline drawn as a 2px ink line, never a simulated device of a real brand. The status bar is cropped. Photos by other users may appear with their permission; every username becomes @user. This replaces D-041's "only photos taken by Guillermo"; the rest of D-041 stands.
 *Revisit if* a user withdraws permission: their photo leaves the page.
 *Amended 2026-12-11 by D-053:* the outline is drawn in the text colour of its surface: ink on paper, paper on the figures band.
+*Amended 2026-12-21:* the Home shows Pidio's light appearance; project pages keep the dark one. Fig. 4 to 6 of Pidio keep the full-screen ratio, 1170 × 2532, with the status bar covered instead of cropped. The two edited screenshots are recorded in D-041.
 
 **D-047 · Footer: colophon everywhere, case close on project pages, live Madrid time**
 Every page ends with a colophon: wordmark and full name, the four destinations, the public email, LinkedIn, GitHub and the current time in Madrid. The time is the footer's only script: a few inline lines using Intl with Europe/Madrid, no dependency, no aria-live; without JavaScript it reads "Madrid". Project pages add a close before it: a link to all work and one line inviting questions by email. Connect stays the page and the name of the action (02).
 *Revisit if* the script costs more than it gives.
+*Amended 2026-12-21:* the look of the colophon is replaced by D-055; its content and its clock stay.
 
 **D-048 · Motion without a library**
 CSS transitions, scroll-driven animations and the View Transitions API only. GSAP, proposed by the design research, is not added; D-005 stays at three production dependencies. Everything honours prefers-reduced-motion.
@@ -345,10 +350,12 @@ CSS transitions, scroll-driven animations and the View Transitions API only. GSA
 **D-049 · Structure kept; Now closes Journey; the CV downloads from Connect**
 The four destinations in 02 stay. About is Journey's opening, Now is a short dated block at the end of Journey, and the CV is a PDF downloadable from /connect. This closes the open question on the CV. The published PDF is an output; its source stays in resources/ (D-030).
 *Revisit if* Now outgrows a block.
+*Amended 2026-12-21:* the CV is published at `/cv/guillermo-guzman-gonzalez-ortiz-cv.pdf`. Until the file exists, no entry and no link to it is built.
 
 **D-050 · v1 content: positioning line, no availability status, two projects**
 The Home leads with "I know how systems work inside, and use it to decide what is worth building." No availability line while Guillermo is employed. Work holds Pidio at full depth (D-040) and UniTogether, his bachelor's thesis, as a brief entry. The DORA work belongs to the Deloitte journey entry, told by method and scope without naming the entity (D-042). English only stands (D-026). This closes the open question on the v1 projects.
 *Revisit if* the employment situation changes.
+*Amended 2026-12-21:* UniTogether has no page and no screenshot in this version. It appears on the Home and on /work as a heading, a label and a text. It does not count as a published project for 09.
 
 **D-051 · The wordmark links carry the full name and meet the 44px minimum; D-035's exception is withdrawn**
 The header and footer no longer carry a Home link: the wordmark is the only route home inside each component, the condition D-035 named for revisiting it. Each wordmark link now wraps the wordmark and the full name beneath it, so the target is the whole identity block and meets 44×44px without an exception. Its accessible name is its visible text (WCAG 2.5.3). Home remains one of the four destinations of 02; the wordmark is its link.
@@ -357,6 +364,7 @@ The header and footer no longer carry a Home link: the wordmark is the only rout
 **D-052 · Design system v2 scale**
 The v2 identity gets a recorded scale so 06 can enforce it. Breakpoints stay 640, 900 and 1200; layouts on the 12-column grid collapse to one column below 900. Type becomes a role scale (display, section, item, figure, lead, body, small, label) that replaces D-016's levels: headline figures use the display face, and labels and tabular data use Geist Mono. Section spacing uses tokens, not raw values. Font files rise to four (Instrument Serif regular and italic, Geist, Geist Mono), and only the display regular is preloaded. Radii of 0–4px apply to the interface; the phone outline is a drawn device illustration and is exempt. Links inside a sentence use WCAG 2.5.5's inline exception to the 44px minimum.
 *Revisit if* a page needs a level the scale does not have.
+*Amended 2026-12-21:* four roles are added. The hero, 52 to 120px, is used only by the Home h1. Destination, nav and contact serve D-055, and destination also sets the tree's names. The drawn cards join the phone outline as exempt from the interface radii.
 
 ---
 
@@ -371,6 +379,22 @@ Only `transform`, `opacity`, `clip-path`, `stroke-dashoffset`, colour, for the a
 *Amended 2026-12-14 (R11):* each mark has its own chalk filter, whose region is the mark's path box plus 24 source pixels on every side, instead of one filter of 2400 × 2800 source pixels shared by every mark. The region stays in the screenshot's user space, so the noise and the look are unchanged: within 1 channel level on at most 48 pixels per figure (measured 2026-12-14, WebKit). On an iPhone-sized WebKit, the shared region stalled frames for about 800 ms while the rules entered; per-mark regions remove every frame over 50 ms. Lighthouse and Chromium with 4× CPU slowdown showed neither. A static filtered layer revealed by a mask was measured and rejected: it gained nothing on top of the tight region and changed how the loop's tail draws in. *Revisit if* a mark's stroke or displacement grows beyond what 24 source pixels hold.
 *Amended 2026-12-15 (R12):* the counter resets to `calc(var(--count))`, because WebKit interpolates the registered integer as a fraction, which makes `counter-reset` invalid, so the figures read 0 until the count ended: an iPhone-sized WebKit showed 0 of 25 frames between zero and the final values before and 12 of 25 after, on the build (13 in the injected test), against 13 in Chromium (measured 2026-12-15).
 *Amended 2026-12-15 (R12, drawings):* a rule's chalk drawing (D-045, amended) draws once over `--duration-draw`, after its rule's marks and note, and its label then fades in; with reduced motion both appear by a 200 ms opacity fade. Each drawing has its own chalk filter, fitted as a mark's is. The chalk itself never animates: the same strokes, in the paper's colour and three strokes wide, lie over it and withdraw along their paths, uncovering it. Animating the filtered strokes dropped frames in WebKit at 2× pixel density: 7 over 50 ms while they drew at 1920 × 1080, the worst about 110 ms. With the cover the median run has none and a worst frame of about 50 ms, and the finished drawing is the same (measured 2026-12-15, Playwright WebKit on Windows). A mask over static chalk was measured and rejected: in WebKit it was no faster. *Revisit if* a drawing ever sits on anything but flat paper.
+*Amended 2026-12-21:* on the Home, the tree, the phone and the cards loop instead of playing once. Guillermo signed continuous motion there. WCAG 2.2.2 requires a way to pause movement that starts by itself and lasts more than five seconds, so there is one control at each place the motion needs it, with one shared state: any of them pauses or resumes every loop, all show the same label and icon, and the choice is kept for the visit. From 1200px that is one button, fixed in the right margin, always in view. Below 1200px the margin is too narrow for it, and the phone and the cards are far from the top of the page, so there are two: one beside Journey and one beside the Selected work heading. A loop also stops while its block is off screen. With reduced motion or without JavaScript there are no loops and no button, and every block shows its final state. Elsewhere, entrances still run once.
+
+---
+
+## 2026-12-21 — The Home, and the Site Around It
+
+**D-054 · The Home: one sentence, a tree, selected work, on a night ground**
+Signed by Guillermo on 16 and 21 December 2026. The Home opens with the sentence of D-050 as its h1, with "worth" in the accent and underlined in chalk. That underline is the trunk of a tree with three branches: Journey, Connect and Work. A bio and one line on AI follow the sentence. Selected work shows Pidio, with a phone that alternates two light screenshots, and UniTogether, with three drawn cards. It has no evidence of growth beyond the Journey branch, which is plain text until /journey exists.
+The Home, with its header and footer, uses a night palette: ground `#121110`, text `#EDEAE3`, muted `#A9A49A`, tree line `#5A544A`, hairline `#34302A`, accent `#E5452E`, light `#FF6A4D`, with an outline `#8C877D` and a card surface `#1A1816`. Every other page stays on paper. The tree line gives 2.52:1 and is decorative: headings and lists carry the same structure. The cards are drawings, exposed as one image with one label, and are exempt from the interface radii and from the rule against boxes, as the phone outline is.
+The tree, the phone and the cards move in continuous loops of 6.5, 10 and 15 seconds, with a control at each place the motion needs it, sharing one state, that pauses them all (D-053, amended). This order replaces the narrative order of 05 for this page only.
+*Revisit if* /journey ships, the loops cost frames in WebKit, or LCP passes 2.0 s.
+
+**D-055 · Header and footer A; navigation lists only pages that exist**
+Signed by Guillermo on 16 and 21 December 2026, for the whole site. The header keeps the identity block on the left and sets the navigation on the right in Instrument Serif, 24 to 26px, vertically centred with it. The footer sets the identity and the navigation at 30 to 40px, a thin rule, the public email at 18 to 34px with its chalk underline drawn, then LinkedIn, GitHub and the time in Madrid. Below 900px the navigation sits under the identity, and the rows spread from margin to margin. Hover, for a precise pointer, sets the accent and draws a chalk underline in 380 ms; the current page keeps its underline. Each underline has its own chalk filter (D-053). This replaces the previous header and the look of the D-047 colophon. Its content, its clock, the 44px targets and the accessible names of D-051 stay.
+The navigation lists only destinations whose page exists. `src/data/nav.ts` decides it at build time from the files in `src/pages/`, and every internal link to a destination asks it. The four destinations of 02 do not change.
+*Revisit if* a destination needs to exist without being listed.
 
 ---
 

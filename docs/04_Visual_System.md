@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the visual direction and intent of the 3G'sO platform.
-Last Updated: 2026-12-14
+Last Updated: 2026-12-22
 ---
 
 # Visual System
@@ -31,7 +31,7 @@ A report is read, not browsed. Its authority comes from what it states and how p
 
 The accent is kept for links, the reading-progress line, focus, the line through an alternative that was ruled out, and the drawn marks that point at a page's claim or its evidence (D-044, as amended by D-053). Nothing else is red, so red always means something.
 
-Light only. There are no shadows, no gradients and no glassmorphism, and radii stay between 0 and 4px. Colour tokens are role-named, so a dark theme, if one is ever wanted, inverts the same tokens. D-044 records why the earlier dark identity (D-034) was replaced.
+Light, except the Home, which sets the same roles on a night ground (D-054). There are no shadows, no gradients and no glassmorphism, and radii stay between 0 and 4px. The one exception is the soft halo of the Home's points of light. Colour tokens are role-named, so the night palette is a change of values, not of code. D-044 records why the earlier dark identity (D-034) was replaced.
 
 ---
 
@@ -71,11 +71,11 @@ Typography carries the platform. It should communicate confidence, clarity and s
 
 Three roles, three families (D-044):
 
-- **Display — Instrument Serif.** Titles, section headings, figures and the wordmark. Its italic marks a single word of emphasis inside a heading.
+- **Display — Instrument Serif.** Titles, section headings, figures and the wordmark. Its italic marks one word, or one short fragment, of emphasis inside a heading.
 - **Text — Geist.** Body copy, interface text and facts.
 - **Labels and data — Geist Mono.** Uppercase with +0.04em tracking, in muted grey: labels, captions, figure references.
 
-Body text prioritizes comfortable line length and never feels dense or compressed. Hierarchy comes from size, face, spacing and position — not from an accumulation of weights and styles. The scale has eight roles (D-052); its values are owned by `06_Design_System.md`.
+Body text prioritizes comfortable line length and never feels dense or compressed. Hierarchy comes from size, face, spacing and position — not from an accumulation of weights and styles. The scale has twelve roles (D-052, amended); its values are owned by `06_Design_System.md`.
 
 ---
 
@@ -111,7 +111,7 @@ Imagery reinforces the narrative rather than decorating it.
 
 **Photography** — authentic, high-quality, intentional. Generic stock photography is avoided.
 
-**Project imagery** — real interfaces, meaningful product states, diagrams, architecture, artifacts and results. Screenshots are evidence, not decoration. Product screens show the product's dark appearance inside a generic phone outline drawn as a 2px ink line, never a simulated device of a real brand (D-046).
+**Project imagery** — real interfaces, meaningful product states, diagrams, architecture, artifacts and results. Screenshots are evidence, not decoration. Product screens show the product's dark appearance, or its light one on the Home, inside a generic phone outline drawn as a 2px ink line, never a simulated device of a real brand (D-046).
 
 **Treatment** — restrained. Effects and overlays are used only when they support the narrative or improve readability.
 
@@ -172,8 +172,8 @@ Visual sophistication never reduces usability. Measurable targets are defined in
 - Never add decoration without purpose.
 - Never sacrifice readability for visual impact.
 - Avoid generic portfolio aesthetics.
-- Avoid gradients, shadows, glassmorphism and visual effects.
-- Group with whitespace; divide with rules; never box content in containers.
+- Avoid gradients, shadows, glassmorphism and visual effects. The halo of the Home's points of light is the one exception (D-044, amended).
+- Group with whitespace; divide with rules; never box content in containers. The drawn cards on the Home are drawings, not containers (D-054).
 - Maintain strong typographic hierarchy.
 - Keep the accent to links, reading progress, focus, crossed-out alternatives and the drawn marks of D-053 (D-044, as amended by D-053).
 - Prefer real project evidence over decorative mockups.

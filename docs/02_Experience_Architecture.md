@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the definitive information architecture, navigation and content hierarchy of the 3G'sO platform.
-Last Updated: 2026-12-10
+Last Updated: 2026-12-22
 ---
 
 # Experience Architecture
@@ -46,10 +46,10 @@ This is the definitive model. No other section, taxonomy or destination exists i
 | `/` | **Home** | Identity, positioning, selected work, entry points into every area |
 | `/work` | **Work** | Curated index of projects |
 | `/work/[slug]` | *(project)* | A single project's narrative, at brief or full depth |
-| `/journey` | **Journey** | Who Guillermo is, education, experience, milestones and direction |
+| `/journey` | **Journey** | Who Guillermo is, education, experience, milestones and direction, closing with a short dated Now block (D-049) |
 | `/thinking` | **Thinking** | Index of written ideas and perspectives |
 | `/thinking/[slug]` | *(piece)* | A single long-form piece |
-| `/connect` | **Connect** | Direct, low-friction paths to a professional conversation |
+| `/connect` | **Connect** | Direct, low-friction paths to a professional conversation, and the CV as a download (D-049) |
 | `404` | — | A designed recovery page that offers real next steps |
 
 ### Resolved Structural Decisions
@@ -82,7 +82,7 @@ Navigation is minimal, persistent and secondary to the content.
 
 Primary navigation contains exactly four destinations — **Home, Work, Thinking, Journey** — plus a persistent **Connect** action.
 
-In the header and in the footer, Home's link is the wordmark, which carries the full name beneath it (D-051). The navigation beside it lists Work, Thinking, Journey and Connect.
+In the header and in the footer, Home's link is the wordmark, which carries the full name beneath it (D-051). The navigation beside it lists Work, Thinking, Journey and Connect, each only once its page exists (D-055). `src/data/nav.ts` decides it, and no link on the site may lead to a page that does not exist.
 
 Navigation must:
 
@@ -92,7 +92,7 @@ Navigation must:
 - Allow direct movement to any destination.
 - Preserve the feeling of a single connected platform.
 
-If Thinking has no published pieces at launch, its destination is omitted from the navigation and the route is not generated. The architecture does not change when it appears; see `09_Feature_Specification.md`.
+If Thinking has no published pieces at launch, its route is not generated, so its destination is not listed. The architecture does not change when it appears; see `09_Feature_Specification.md`.
 
 ### Contextual Navigation
 

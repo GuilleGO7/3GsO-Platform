@@ -2,7 +2,7 @@
 Document Version: 1.0
 Status: Approved
 Purpose: Define the identity, personality and guiding principles of the 3G'sO brand.
-Last Updated: 2026-08-06
+Last Updated: 2026-12-22
 ---
 
 # Brand Identity
@@ -107,7 +107,7 @@ Every element should have a purpose.
 
 Whitespace is used generously to create clarity and focus.
 
-Motion should be subtle and meaningful.
+Motion should be meaningful. How visible it is, and where it loops, is decided in D-053.
 
 Elegance comes from simplicity, not decoration.
 

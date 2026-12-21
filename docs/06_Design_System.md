@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the concrete design tokens, component rules and responsive behaviour of the 3G'sO platform.
-Last Updated: 2026-12-16
+Last Updated: 2026-12-22
 ---
 
 # Design System
@@ -15,25 +15,29 @@ Tokens are implemented as CSS custom properties in `src/styles/tokens.css`. Comp
 
 ## Theme
 
-**One light theme: the report** (D-044). Warm paper, ink, one accent. No dark theme in v1.
+**The report** (D-044): warm paper, ink, one accent, on every page but the Home. **Night** (D-054): the same roles on a dark ground, on the Home only, its header and footer included. A page asks for it with the `theme` prop of `BaseLayout`, which sets `data-theme="night"` on `<html>`. There is no switch.
 
-Tokens are named by role, not by appearance, so a second theme is a change of values rather than a change of code. A dark theme, if one is ever wanted, inverts the same tokens (D-044).
+Tokens are named by role, not by appearance, so night is a change of values rather than a change of code.
 
 ---
 
 ## Colour Tokens
 
-Seven tokens. Every value below is final (D-044, D-053).
+Eleven tokens. Every value below is final (D-044, D-053, D-054). A dash means the role has no use on paper.
 
-| Token | Value | Use |
-|---|---|---|
-| `--color-bg` | `#F3F0E8` | Paper: the page |
-| `--color-text` | `#121212` | Ink: text, 2px rules, the phone outline |
-| `--color-text-muted` | `#6E6A62` | Secondary text, labels, captions, crossed-out alternatives |
-| `--color-rule` | `#D9D4C7` | 1px rules and the reading-progress track — decorative only |
-| `--color-accent` | `#C4321E` | Signal red: links, the reading-progress line, focus, the line through a crossed-out alternative |
-| `--color-accent-contrast` | `#F3F0E8` | Text on accent: `::selection`, the skip link |
-| `--color-chalk` | `#DD4A32` | Red chalk: marks drawn on screenshots — graphics only, never text (D-053) |
+| Token | Paper | Night | Use |
+|---|---|---|---|
+| `--color-bg` | `#F3F0E8` | `#121110` | Paper: the page |
+| `--color-text` | `#121212` | `#EDEAE3` | Ink: text, 2px rules |
+| `--color-text-muted` | `#6E6A62` | `#A9A49A` | Secondary text, labels, captions, crossed-out alternatives |
+| `--color-rule` | `#D9D4C7` | `#34302A` | 1px rules and the reading-progress track — decorative only |
+| `--color-accent` | `#C4321E` | `#E5452E` | Signal red: links, the reading-progress line, focus, the line through a crossed-out alternative |
+| `--color-accent-contrast` | `#F3F0E8` | `#121110` | Text on accent: `::selection`, the skip link |
+| `--color-chalk` | `#DD4A32` | `#E5452E` | Red chalk: marks drawn on screenshots — graphics only, never text (D-053) |
+| `--color-outline` | `#121212` | `#8C877D` | The phone outline; the outline of the drawn cards |
+| `--color-surface` | — | `#1A1816` | Inside a drawn card; the pause button |
+| `--color-tree` | — | `#5A544A` | The tree's lines, and the thin lines inside the cards — decorative only |
+| `--color-light` | — | `#FF6A4D` | Points of light: the tree's nodes, its pulse, the lit points of the cards — graphics only |
 
 ### Verified Contrast
 
@@ -51,14 +55,30 @@ Measured 2026-12-09 with the WCAG relative-luminance formula, to the thresholds 
 
 The chalk rows were measured on 2026-12-14. The accent on the same screens gives 2.81:1 and 2.83:1, which is why the chalk is lighter.
 
-`--color-text-muted` must stay at or above 4.5:1 on paper: it carries labels at 12px. It is for secondary content only, never for primary reading text.
+On the night ground, measured 2026-12-21:
+
+| Pair | Ratio | Result |
+|---|---|---|
+| `--color-text` on `--color-bg` | 15.70:1 | AAA |
+| `--color-text-muted` on `--color-bg` | 7.60:1 | AAA |
+| `--color-accent`, `--color-chalk` on `--color-bg` | 4.69:1 | AA |
+| `--color-accent-contrast` on `--color-accent` | 4.69:1 | AA |
+| `--color-light` on `--color-bg` | 6.67:1 | AA |
+| `--color-outline` on `--color-bg` | 5.28:1 | AA |
+| `--color-tree` on `--color-bg` | 2.52:1 | Decorative only: headings and lists carry the same structure |
+| `--color-rule` on `--color-bg` | 1.44:1 | Decorative only |
+| `--color-text`, `--color-text-muted` on `--color-surface` | 14.74:1, 7.14:1 | AAA |
+| `--color-accent` on `--color-surface` | 4.40:1 | Graphics only, never text |
+| `--color-chalk` on the light screens (`#FEF9F2`, `#F2EEE6`) | 3.84:1, 3.48:1 | Graphics only, never text |
+
+`--color-text-muted` must stay at or above 4.5:1 on its ground: it carries labels at 12px. It is for secondary content only, never for primary reading text.
 
 **`--color-rule` is not an accessible foreground colour.** It draws 1px rules and the progress track, which WCAG treats as decorative. It never carries text, an icon that conveys meaning, a focus indicator or the boundary of a control.
 
 ### Colour Rules
 
-- The accent is kept for links, the reading-progress line, focus, crossed-out alternatives, and the drawn marks of D-053 (title emphasis and its underline, annotation labels and margin notes, the drawn strike). Marks drawn on screenshots, and the drawings beside a rule's phone, are red chalk, in `--color-chalk`. Nothing else is red.
-- No gradients. No shadows. The drawn strike is painted with a single-colour gradient, a flat fill (D-053).
+- The accent is kept for links, the reading-progress line, focus, crossed-out alternatives, and the drawn marks of D-053 (title emphasis and its underline, annotation labels and margin notes, the drawn strike) and the navigation and email underlines of D-055. Marks drawn on screenshots, and the drawings beside a rule's phone, are red chalk, in `--color-chalk`. Nothing else is red.
+- No gradients. No shadows. The halo of the Home's points of light is the one exception (D-044, amended): it is drawn once and only its opacity changes. The drawn strike is painted with a single-colour gradient, a flat fill (D-053).
 - Semantic colours (success, warning, error) are not defined in v1; no feature consumes them.
 - New colours require a recorded reason in `12_Decision_Record.md`.
 
@@ -74,21 +94,25 @@ Three families, four files (D-044, D-052). Self-hosted `woff2`, latin subset, in
 | Text: body, interface | **Geist** (variable) | one | `--font-body` |
 | Labels and tabular data | **Geist Mono** (variable) | one | `--font-mono` |
 
-Instrument Serif ships one weight. Its italic marks one word of emphasis in a heading, never a whole line.
+Instrument Serif ships one weight. Its italic marks one word, or one short fragment, of emphasis in a heading, never a whole line.
 
 ### Type Scale
 
-Eight roles (D-052). The display-face roles are fluid via `clamp()`: the minimum holds below about 375px and the signed desktop value from about 1270px. The text roles are fixed.
+Twelve roles (D-052, amended). The display-face roles are fluid via `clamp()`: the minimum holds below about 375px and the signed desktop value from about 1270px. The four roles added on 2026-12-21 run from 390px to 1440px instead. The text roles are fixed.
 
 | Token | Min → Max | Family | Line height | Tracking | Used for |
 |---|---|---|---|---|---|
+| `--text-hero` | 52 → 120px | display | 0.96 | −0.025em | The Home's `h1` only |
 | `--text-display` | 48 → 88px | display | 1.00 | −0.02em | The page title (`h1`) |
 | `--text-figure` | 40 → 56px | display | 1.00 | 0 | Headline figures, the case close link |
 | `--text-section` | 36 → 52px | display | 1.05 | −0.02em | Section headings (`h2`), the wordmark |
+| `--text-destination` | 30 → 40px | display | 1.10 | −0.01em | The footer navigation, the names in the tree |
 | `--text-item` | 26 → 34px | display | 1.15 | −0.01em | Item headings (`h3`), the learning, a date figure |
+| `--text-contact` | 18 → 34px | display | 1.15 | 0 | The public email in the footer |
+| `--text-nav` | 24 → 26px | display | 1.10 | 0 | The header navigation |
 | `--text-lead` | 20 → 24px | body or display | 1.40 | 0 | The lead; a crossed-out alternative (display) |
-| `--text-body` | 17px | body | 1.55 | 0 | Running text, facts, navigation |
-| `--text-small` | 13px | body or mono | 1.60 | 0 | The full name, the footer email |
+| `--text-body` | 17px | body | 1.55 | 0 | Running text, facts |
+| `--text-small` | 13px | body or mono | 1.60 | 0 | The full name, the footer's profiles and clock |
 | `--text-label` | 12px | mono, uppercase | 1.40 | +0.04em | Labels, captions, `dt` |
 
 The wordmark sets at `--leading-mark` (0.9) so it sits tight to the name beneath it.
@@ -175,17 +199,19 @@ Marks drawn on screenshots (the loop, its leader and connecting lines, underline
 
 `--radius-sm: 4px` — the only interface radius (D-044: 0–4px). Most surfaces are square.
 
-**The phone outline is exempt** (D-052): it is a drawn device illustration, not interface. Its geometry is tokenised: `--phone-width` 282px, `--phone-ratio` 1170 / 2402, `--phone-padding` 7px, `--phone-radius` 46px, `--phone-screen-radius` 37px. In the rules section, `--phone-width-rule` 320px applies from 1200px, where each phone starts half way down the one before it (D-045, amended 2026-12-14). It is a generic outline, never a simulated device of a real brand (D-046).
+**The drawn cards of the Home are exempt** (D-054): `--radius-drawing` 18px, a 2px outline in `--color-outline`, on `--color-surface`.
+
+**The phone outline is exempt** (D-052): it is a drawn device illustration, not interface, in `--color-outline`. Its geometry is tokenised: `--phone-width` 282px, `--phone-ratio` 1170 / 2402, `--phone-ratio-full` 1170 / 2532 for a screenshot whose status bar is covered rather than cropped (`PhoneFigure` picks it from the image's own size, and any other size fails the build), `--phone-padding` 7px, `--phone-radius` 46px, `--phone-screen-radius` 37px. In the rules section, `--phone-width-rule` 320px applies from 1200px, where each phone starts half way down the one before it (D-045, amended 2026-12-14). It is a generic outline, never a simulated device of a real brand (D-046).
 
 ## Elevation
 
-None. No shadows (D-044).
+None. No shadows (D-044). The halo of the Home's points of light is a glow, not elevation.
 
 ---
 
 ## Motion
 
-No library (D-048): CSS transitions, scroll-driven animations and the View Transitions API only. An inline observer decides when an entrance starts; every entrance runs once per page load (D-053).
+No library (D-048): CSS transitions, scroll-driven animations and the View Transitions API only. An inline observer decides when an entrance starts; every entrance runs once per page load (D-053). On the Home three blocks loop, and a control pauses them (D-053, amended).
 
 | Token | Value | Use |
 |---|---|---|
@@ -195,6 +221,10 @@ No library (D-048): CSS transitions, scroll-driven animations and the View Trans
 | `--ease-standard` | `cubic-bezier(0.2, 0, 0, 1)` | Default |
 | `--ease-out-strong` | `cubic-bezier(0.23, 1, 0.32, 1)` | The close arrow |
 | `--nudge` | `8px` | How far the close arrow moves; a phone figure's hover lift |
+| `--duration-underline` | `380ms` | The chalk underline of a navigation link, on hover |
+| `--loop-tree` | `6.5s` | The light that runs through the Home's tree |
+| `--loop-phone` | `10s` | The Home's phone, from Fig. 1 to Fig. 2 |
+| `--loop-cards` | `15s` | The three drawn cards, 5s each |
 | `--duration-entrance` | `900ms` | Title words, the phone of Fig. 1 |
 | `--duration-reveal` | `700ms` | Rows, the lead, a rule's text |
 | `--duration-draw` | `600ms` | Underlines, strikes, annotations, chalk drawings |
@@ -215,7 +245,7 @@ No library (D-048): CSS transitions, scroll-driven animations and the View Trans
 
 The reading-progress line on project pages is a scroll-driven animation of `transform: scaleX`, with no JavaScript; where `animation-timeline` is unsupported it is hidden.
 
-`prefers-reduced-motion: reduce` is honoured globally: entrances and drawn marks become 200ms opacity fades; no transform, clip or drawing; hovers change colour only; counters show their final values. Without JavaScript every element is in its final state (D-053). No information depends on motion.
+`prefers-reduced-motion: reduce` is honoured globally: entrances and drawn marks become 200ms opacity fades; no transform, clip or drawing; hovers change colour only; counters show their final values. Without JavaScript every element is in its final state (D-053). Loops do not run in either case, and their pause control is not shown. No information depends on motion.
 
 ---
 
@@ -227,9 +257,9 @@ Required for every interactive element: **default, hover, focus, active** — pl
 
 **Hover** — only under `(hover: hover) and (pointer: fine)`. Colour, a small translation, a growing underline or a 1.04 image zoom inside its frame; never a shadow or a layout shift.
 
-**Current destination** — underlined in the accent, 1.5px, offset 5px.
+**Current destination** — keeps its chalk underline drawn (D-055).
 
-**Touch targets** — minimum 44×44px. The wordmark links wrap the wordmark and the full name, and meet the minimum on their own (D-051). Links inside a sentence use WCAG 2.5.5's inline exception (D-052).
+**Touch targets** — minimum 44×44px, `--target-min`. The wordmark links wrap the wordmark and the full name, and meet the minimum on their own (D-051). Links inside a sentence use WCAG 2.5.5's inline exception (D-052).
 
 ---
 
@@ -237,11 +267,17 @@ Required for every interactive element: **default, hover, focus, active** — pl
 
 Components are built from tokens and stay minimal.
 
-**Header** — the wordmark and full name, linking home (D-051); Work, Thinking, Journey and Connect; on project pages only, the reading-progress line.
+**Header** — the wordmark and full name, linking home (D-051); the destinations that exist, in Instrument Serif, vertically centred with them (D-055); on project pages only, the reading-progress line. Below 900px the destinations take their own row, spread from margin to margin.
 
-**Footer** — the colophon (D-047): wordmark and full name, the same four links, the public email, LinkedIn, GitHub and the time in Madrid.
+**Footer** — the colophon (D-047, D-055): wordmark and full name, the same links, a thin rule, the public email with its chalk underline drawn, LinkedIn, GitHub and the time in Madrid. Below 900px its two rows of links spread from margin to margin.
 
-**Project page** — the anatomy of D-045: title block with Fig. 1 and the facts, the rules it keeps, each beside the screen that shows it (D-045, amended 2026-12-14), decisions with crossed-out alternatives, where it stands, case close.
+**Chalk underline** (`ChalkUnderline.astro`) — a stroke under a link or a word, through its own chalk filter. A label has no fixed width, so the drawing stretches along its length only; its height, and so its stroke, is fixed.
+
+**Home** (D-054) — the sentence and the tree, Pidio with its phone, UniTogether with its cards. From 1200px the tree stands to the right of the sentence; below, it runs down the left margin.
+
+**Pause control** — a 44px round button on `--color-surface`: from 1200px one, fixed in the right margin; below, one beside Journey and one beside Selected work, sharing one state (D-053, amended).
+
+**Project page** — the anatomy of D-045: title block with Fig. 1 and the facts, the rules it keeps, each beside the screen that shows it (D-045, amended 2026-12-14), decisions with crossed-out alternatives, optionally three screens of it in use (D-045, amended 2026-12-21), where it stands, case close.
 
 **Phone outline** — a figure: the screenshot inside a 2px ink outline (D-046), with its caption in the label style; a rule's figure adds its margin note in the accent. From 900px Fig. 1 sits flush with the content's right edge, where the navigation ends. Below 900px every phone, its caption and its note are centred in the column; running text stays left-aligned (D-045, amended).
 

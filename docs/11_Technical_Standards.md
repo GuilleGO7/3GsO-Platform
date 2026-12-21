@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the engineering standards, measurable quality targets and Git workflow of the 3G'sO codebase.
-Last Updated: 2026-12-12
+Last Updated: 2026-12-22
 ---
 
 # Technical Standards
@@ -22,14 +22,14 @@ These are the numbers. They are verified on a production build, not in developme
 | Requirement | Target |
 |---|---|
 | Text contrast | ≥ 4.5:1 (verified in `06_Design_System.md`) |
-| UI and graphical contrast | ≥ 3:1 |
+| UI and graphical contrast | ≥ 3:1; decorative lines are exempt (`06_Design_System.md`) |
 | Keyboard operability | Every interactive element, no traps |
 | Focus indicator | Visible via `:focus-visible`, 2px accent, 2px offset, never removed |
 | Touch targets | ≥ 44×44px; links inside a sentence use WCAG 2.5.5's inline exception (D-052) |
 | Headings | One `<h1>` per page, no skipped levels |
 | Images | Alt text on every image; required by content schema |
 | Landmarks | `header`, `nav`, `main`, `footer` on every page, plus a skip link |
-| Motion | `prefers-reduced-motion` honoured: entrances reduce to opacity fades; no information conveyed by motion alone; every element visible in its final state without JavaScript (D-053) |
+| Motion | `prefers-reduced-motion` honoured: entrances reduce to opacity fades; no information conveyed by motion alone; every element visible in its final state without JavaScript (D-053). Motion that loops can be paused, and with reduced motion or without JavaScript it does not run (WCAG 2.2.2) |
 | Language | `lang` attribute set on `<html>` |
 
 ### Performance

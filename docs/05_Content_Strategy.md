@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define what 3G'sO communicates, how work and ideas are structured, and the principles used to create and evolve content.
-Last Updated: 2026-12-14
+Last Updated: 2026-12-22
 ---
 
 # Content Strategy
@@ -20,6 +20,8 @@ Content is the platform. It should reveal how Guillermo thinks, what he values, 
 Every piece contributes to one narrative:
 
 **Who Guillermo is → What he does → How he thinks → What he is building → Where he is going**
+
+This is the narrative of the whole platform, not the order of any one page; D-054 sets the order of the Home.
 
 Content stays authentic to current experience while communicating ambition and direction.
 
@@ -77,8 +79,9 @@ Every project is told in one fixed anatomy (D-045). It is short and scannable: a
 2. **Facts** — Role, Period, Status, Built with, in the title block beside Fig. 1.
 3. **The rules it keeps** — the rules the product holds, each stated with its reason beside the screen that shows it, with a margin note on the screen.
 4. **Decisions** — each decision with its reason, beside the alternative it ruled out, crossed out. *This carries the most weight.*
-5. **Where it stands** — dated figures of what was built (D-041), what is built, one learning and what comes next. What would be done differently appears only when Guillermo chooses it, project by project (D-043).
-6. **Close** — a link to all work and one line inviting questions by email.
+5. **In use** (optional) — a heading and three screens, each with its figure number, a title and one sentence (D-045, amended 2026-12-21).
+6. **Where it stands** — dated figures of what was built (D-041), what is built, one learning and what comes next. What would be done differently appears only when Guillermo chooses it, project by project (D-043).
+7. **Close** — a link to all work and one line inviting questions by email.
 
 There are no section numbers on the page and no labels above headings, with one exception: each rule's label (Rule 1 · Fig. 2 — Hundred), which ties the rule to its evidence (D-045, amended 2026-12-14). The narrative this anatomy replaces — context, problem, role, approach, key decisions, outcome, learnings — survives in it: context and problem in the title and lead, role in the facts, approach and key decisions in the rules and decisions, outcome and learnings in where it stands.
 
@@ -131,6 +134,8 @@ rather than:
 **Date → Position → Description**
 
 Journey entries reference the projects they produced, so the two areas connect through content rather than through hardcoded links.
+
+Journey ends with Now, a short dated block. The CV is not Journey content: it is a PDF that downloads from Connect (D-049).
 
 ---
 

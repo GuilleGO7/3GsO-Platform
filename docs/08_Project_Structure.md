@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the Astro repository structure, content model and naming conventions of the 3G'sO platform.
-Last Updated: 2026-12-15
+Last Updated: 2026-12-22
 ---
 
 # Project Structure
@@ -31,6 +31,7 @@ This is the target structure for v1. What does not exist yet is created when it 
 ├── public/                     Served verbatim, referenced by absolute URL
 │   ├── fonts/                  Self-hosted woff2
 │   ├── og/                     Static social preview images
+│   ├── cv/                     The published CV, one PDF, once it exists (D-049)
 │   ├── favicon.svg
 │   └── robots.txt
 ├── src/
@@ -64,7 +65,7 @@ This is the target structure for v1. What does not exist yet is created when it 
 
 This distinction is binding, because getting it wrong silently forfeits image optimization.
 
-- **`public/`** — files served exactly as they are, referenced by absolute path: fonts, favicon, `robots.txt`, static social images.
+- **`public/`** — files served exactly as they are, referenced by absolute path: fonts, favicon, `robots.txt`, static social images, the published CV.
 - **`src/assets/`** — anything Astro should process: all project imagery and photography, imported into components and rendered through `astro:assets`.
 
 Project images always live in `src/assets/images/`. They are never placed in `public/`.
@@ -150,6 +151,9 @@ decisions        { title, reason, figures?: number[],
 standing         { measured: date,
                    figures: { label, value }[],
                    built, learning: { text, em? }, next }
+inUse            { heading: { text, em? },
+                   screens: { label, title, text, image: image(), alt }[3] }?
+                                  — numbered after the rules' figures
 ```
 
 The page follows the anatomy in `05_Content_Strategy.md` (D-045). A full-depth project is composed entirely from frontmatter and **must have an empty body**: `src/pages/work/[slug].astro` fails the build otherwise. A brief project's body is short prose, rendered between the title block and the close. Headings that every project page shares live in `src/data/ui.ts`.
@@ -188,9 +192,11 @@ relatedProjects  string[]         — project slugs
 
 Typed singletons — not collections, because there is exactly one of each:
 
-- **`profile.ts`** — name, headline, short bio (Home), long bio (Journey), location, email. The single source for identity copy across both surfaces.
+- **`profile.ts`** — name, the sentence, bio and AI line of the Home, long bio (Journey), location, email. The single source for identity copy across both surfaces.
 - **`links.ts`** — external profiles.
-- **`nav.ts`** — navigation structure.
+- **`nav.ts`** — navigation structure, and which destinations exist: it reads the files in `src/pages/` at build time (D-055).
+- **`cv.ts`** — the path of the published CV, or nothing while the PDF is not in `public/cv/` (D-049).
+- **`unitogether.ts`** — UniTogether's heading, label and text, until it has a page (D-050).
 - **`ui.ts`** — user-facing interface strings, kept out of components so the platform stays i18n-ready at no cost.
 
 ### Absent Content Types
@@ -283,7 +289,7 @@ docs/
 └── 13_Working_Method.md
 ```
 
-Working material that is not documentation — source PDFs, the CV, raw screenshots, visual references — stays outside the repository or is gitignored. It is not part of the platform.
+Working material that is not documentation — source PDFs, the CV, raw screenshots, visual references — stays outside the repository or is gitignored. It is not part of the platform. The one exception is the published CV, the PDF in `public/cv/` (D-049); its source stays outside.
 
 ---
 

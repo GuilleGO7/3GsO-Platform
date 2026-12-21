@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the functional scope of the 3G'sO platform and the exact boundaries of v1.
-Last Updated: 2026-12-12
+Last Updated: 2026-12-22
 ---
 
 # Feature Specification
@@ -47,7 +47,7 @@ All seven routes in `02_Experience_Architecture.md`: `/`, `/work`, `/work/[slug]
 
 Establishes identity, positioning, personality and current direction; presents selected work; gives a reason to continue. It does not attempt to contain the platform.
 
-Priorities in order: strong introduction → clear identity → meaningful selected work → evidence of growth and thinking → clear next steps.
+It opens with one sentence, whose underline is the trunk of a tree with the destinations as branches; a bio follows, then Pidio and UniTogether as selected work (D-054). The tree, the phone and the drawn cards move in loops the visitor can pause (D-053, amended).
 
 ### Work
 
@@ -57,7 +57,7 @@ Each project follows the canonical narrative in `05_Content_Strategy.md` at eith
 
 ### Journey
 
-The personal narrative, then education, experience and milestones presented as an evolution rather than a résumé, closing with direction.
+The personal narrative, then education, experience and milestones presented as an evolution rather than a résumé, closing with direction and a short dated Now block (D-049).
 
 ### Thinking — Conditional
 
@@ -69,7 +69,7 @@ This is a content standard, not a technical limitation. An empty or thin Thinkin
 
 ### Connect
 
-Email and external professional profiles, with enough context on what is worth reaching out about.
+Email, external professional profiles and the CV, a PDF to download once it is published (D-049).
 
 **No contact form.** A form would require a backend, spam handling and an email service to do less than a direct email link already does. This is settled, not deferred pending review.
 
@@ -84,7 +84,7 @@ Metadata is foundational, not an optimization step: the project-driven journey d
 
 ### Motion
 
-Visible, purposeful motion built in CSS (D-053): one entrance per element per page load, drawn marks that point at evidence, and hover, focus and press feedback. All of it honours `prefers-reduced-motion`, and the page is complete without JavaScript. Motion never carries information.
+Visible, purposeful motion built in CSS (D-053): one entrance per element per page load, drawn marks that point at evidence, and hover, focus and press feedback. On the Home three blocks loop, with a control to pause them (D-053, amended). All of it honours `prefers-reduced-motion`, and the page is complete without JavaScript. Motion never carries information.
 
 ---
 
@@ -99,12 +99,12 @@ Removed or deferred, each with the condition that would bring it back.
 | Contact form | A direct email link demonstrably loses contacts |
 | Analytics | A specific question needs measuring; must remain free and cookieless |
 | Custom domain | Worth the recurring cost; no code impact |
-| A second theme, and any theme switching | The single light theme proves limiting (D-044, which replaced the dark theme of D-034) |
+| Theme switching | The report, with its night ground on the Home (D-044, D-054), proves limiting |
 | Spanish / i18n | The audience proves ES-primary; strings already externalized |
 | RSS | Ships alongside Thinking if Thinking ships |
 | MDX | A project page genuinely needs components inline |
 | UI framework islands | A genuinely interactive feature appears |
-| View transitions | Phase 5, only if it fits the JavaScript budget |
+| View transitions | A signed effect needs them; D-048 allows them, and they are unused |
 | Automated tests, CI | Real logic or a critical journey earns it |
 | Dynamic OG image generation | More than ~10 pages make static images tedious |
 | CMS | Content becomes hard to manage manually, publishing frequency rises, non-technical editing matters, or contributors join |
@@ -158,7 +158,7 @@ High value and low complexity is built. Low value and high complexity is rejecte
 v1 is complete when **all** of the following are true:
 
 1. All seven routes render with real content — no placeholder text anywhere.
-2. At least two projects are published, at least one at full depth.
+2. At least two projects are published, at least one at full depth. A project without its own page, as UniTogether is now, does not count (D-050, amended).
 3. Journey is populated with real entries and closes with direction.
 4. Thinking either has two strong pieces published, or is cleanly absent.
 5. Every performance and accessibility target in `11_Technical_Standards.md` passes on a production build.

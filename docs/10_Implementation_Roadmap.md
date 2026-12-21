@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the implementation phases, their order and the exit criteria that move the 3G'sO platform from an empty repository to a public v1.
-Last Updated: 2026-12-12
+Last Updated: 2026-12-22
 ---
 
 # Implementation Roadmap
@@ -117,7 +117,7 @@ Content is written progressively. A small amount of strong, authentic content be
 *Brought forward for the project page by D-053, before Phase 3 closes.*
 
 - Hover, focus and active feedback.
-- Entrance and scroll-triggered motion, once per page load (D-053).
+- Entrance and scroll-triggered motion, once per page load; loops on the Home only, with a control to pause them (D-053, amended).
 - Navigation transitions.
 - `prefers-reduced-motion` verified across every animated element.
 
