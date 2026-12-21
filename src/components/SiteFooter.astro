@@ -1,6 +1,6 @@
 ---
 /**
- * The colophon, on every page (D-047).
+ * The colophon, on every page (D-047, in the look of D-055).
  *
  * First row: the identity block, which is Home's link (D-051), and the
  * same links as the header. Second row: the public email, the
@@ -11,6 +11,8 @@
  * line reads "Madrid"; with it, the script appends ", HH:MM" as a <time>
  * element and refreshes it every 30 seconds.
  */
+import ChalkUnderline from './ChalkUnderline.astro';
+import NavLink from './NavLink.astro';
 import { isCurrent, menu } from '../data/nav';
 import { links } from '../data/links';
 import { profile } from '../data/profile';
@@ -31,12 +33,7 @@ const path = Astro.url.pathname;
 				{
 					menu.map((item) => (
 						<li>
-							<a
-								href={item.href}
-								aria-current={isCurrent(path, item.href) ? 'page' : undefined}
-							>
-								<span class="nav-label">{item.label}</span>
-							</a>
+							<NavLink item={item} place="footer" />
 						</li>
 					))
 				}
@@ -45,19 +42,21 @@ const path = Astro.url.pathname;
 	</div>
 
 	<div class="row secondary">
-		<a class="email" href={`mailto:${profile.email}`} data-motion>{profile.email}</a>
+		<a class="email" href={`mailto:${profile.email}`} data-motion>
+			<span class="address">
+				{profile.email}<ChalkUnderline scope="footer-email" width={504} />
+			</span>
+		</a>
 
 		<ul class="meta">
 			{
 				links.map((link) => (
 					<li>
-						<a class="label" href={link.href}>
-							{link.label}
-						</a>
+						<a href={link.href}>{link.label}</a>
 					</li>
 				))
 			}
-			<li class="label clock" data-madrid-clock>{ui.madrid}</li>
+			<li class="clock" data-madrid-clock>{ui.madrid}</li>
 		</ul>
 	</div>
 </footer>
@@ -84,8 +83,9 @@ const path = Astro.url.pathname;
 </script>
 
 <style>
+	/* The top rule runs from margin to margin, as the rows do. */
 	.site-footer {
-		padding-inline: var(--page-margin);
+		margin-inline: var(--page-margin);
 		border-block-start: var(--rule-thick) solid var(--color-text);
 	}
 
@@ -99,12 +99,12 @@ const path = Astro.url.pathname;
 	.primary {
 		align-items: flex-end;
 		padding-block: var(--space-footer-start) var(--space-footer-end);
+		border-block-end: var(--rule-thin) solid var(--color-rule);
 	}
 
 	.secondary {
 		align-items: center;
-		padding-block: var(--space-3);
-		border-block-start: var(--rule-thin) solid var(--color-rule);
+		padding-block: var(--space-footer-end) var(--space-footer-start);
 	}
 
 	.identity {
@@ -123,7 +123,7 @@ const path = Astro.url.pathname;
 
 	.wordmark {
 		font-family: var(--font-display);
-		font-size: var(--text-section);
+		font-size: var(--text-item);
 		line-height: var(--leading-mark);
 		letter-spacing: var(--tracking-display);
 		transition: color var(--duration-fast) var(--ease-standard);
@@ -145,106 +145,32 @@ const path = Astro.url.pathname;
 	}
 
 	nav ul {
-		gap: 0 var(--space-6);
+		gap: 0 var(--space-7);
 	}
 
-	.meta {
-		gap: 0 var(--space-5);
-	}
-
-	/* The 44px touch-target minimum in docs/11_Technical_Standards.md. */
-	nav a,
 	.email,
 	.meta a {
 		display: inline-flex;
 		align-items: center;
-		min-block-size: 44px;
-		min-inline-size: 44px;
-		color: var(--color-text);
+		min-block-size: var(--target-min);
+		min-inline-size: var(--target-min);
+		text-decoration: none;
 		transition: color var(--duration-fast) var(--ease-standard);
 	}
 
-	nav a {
-		font-size: var(--text-body);
-		line-height: var(--leading-body);
-		text-decoration: none;
-	}
-
-	/*
-	 * The underline is drawn, not decorated, so it can grow from the left
-	 * on hover (D-053). It hangs --underline-offset below the baseline, as
-	 * the text decoration did. The current destination keeps it drawn.
-	 */
-	.nav-label {
-		position: relative;
-	}
-
-	.nav-label::after {
-		content: '';
-		position: absolute;
-		inset-inline: 0;
-		inset-block-start: calc(50% + var(--baseline-drop) + var(--underline-offset));
-		block-size: var(--underline-current);
-		background-color: var(--color-accent);
-		transform: scaleX(0);
-		transform-origin: 0 50%;
-		transition: transform var(--duration-base) var(--ease-out-strong);
-	}
-
-	nav a[aria-current='page'] .nav-label::after {
-		transform: none;
-	}
-
-	@media (hover: hover) and (pointer: fine) {
-		nav a:hover .nav-label::after {
-			transform: none;
-		}
-	}
-
-	/* Reduced motion: the underline fades in at full length. */
-	@media (prefers-reduced-motion: reduce) {
-		.nav-label::after {
-			transform: none;
-			opacity: 0;
-			transition: opacity var(--duration-base) var(--ease-standard);
-		}
-
-		nav a[aria-current='page'] .nav-label::after {
-			opacity: 1;
-		}
-	}
-
-	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
-		nav a:hover .nav-label::after {
-			opacity: 1;
-		}
-	}
-
+	/* The address is one unbreakable word: --text-contact fits it at 320px. */
 	.email {
-		position: relative;
-		font-family: var(--font-mono);
-		font-size: var(--text-small);
-		line-height: var(--leading-small);
-		overflow-wrap: anywhere;
+		color: var(--color-text);
+		font-family: var(--font-display);
+		font-size: var(--text-contact);
+		line-height: var(--leading-contact);
 		transition:
 			color var(--duration-fast) var(--ease-standard),
 			transform var(--duration-fast) var(--ease-standard);
 	}
 
-	/*
-	 * An accent underline that grows from the left on hover (D-053), over
-	 * the resting one, which base.css sets 0.2em below the baseline.
-	 */
-	.email::after {
-		content: '';
-		position: absolute;
-		inset-inline: 0;
-		inset-block-start: calc(50% + var(--baseline-drop) + 0.2em);
-		block-size: var(--underline-current);
-		background-color: var(--color-accent);
-		transform: scaleX(0);
-		transform-origin: 0 50%;
-		transition: transform var(--duration-base) var(--ease-out-strong);
+	.address {
+		position: relative;
 	}
 
 	/* A press, for touch as well as pointers. */
@@ -254,33 +180,15 @@ const path = Astro.url.pathname;
 		}
 	}
 
-	@media (hover: hover) and (pointer: fine) {
-		.email:hover::after {
-			transform: none;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.email::after {
-			transform: none;
-			opacity: 0;
-			transition: opacity var(--duration-base) var(--ease-standard);
-		}
-	}
-
-	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
-		.email:hover::after {
-			opacity: 1;
-		}
-	}
-
-	.meta a,
-	.clock {
-		color: var(--color-text);
+	.meta {
+		gap: 0 var(--space-5);
+		color: var(--color-text-muted);
+		font-size: var(--text-small);
+		line-height: var(--leading-small);
 	}
 
 	.meta a {
-		text-decoration: none;
+		color: inherit;
 	}
 
 	.clock {
@@ -289,7 +197,6 @@ const path = Astro.url.pathname;
 	}
 
 	@media (hover: hover) and (pointer: fine) {
-		nav a:hover,
 		.email:hover,
 		.meta a:hover,
 		.identity:hover .wordmark {
@@ -297,15 +204,35 @@ const path = Astro.url.pathname;
 		}
 	}
 
-	/* Below 900px each row stacks (D-052). */
+	/*
+	 * Below 900px each row stacks (D-052), and its links spread from margin
+	 * to margin (D-055).
+	 */
 	@media (max-width: 899px) {
 		.row {
 			flex-direction: column;
-			align-items: flex-start;
+			align-items: stretch;
 		}
 
-		nav ul {
-			gap: 0 var(--space-5);
+		.identity,
+		.email {
+			align-self: flex-start;
+		}
+
+		.primary {
+			gap: var(--space-3);
+			padding-block-end: var(--space-3);
+		}
+
+		.secondary {
+			gap: var(--space-2);
+			padding-block: var(--space-4);
+		}
+
+		nav ul,
+		.meta {
+			justify-content: space-between;
+			gap: 0 var(--space-3);
 		}
 	}
 </style>

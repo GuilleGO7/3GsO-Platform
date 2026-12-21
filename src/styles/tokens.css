@@ -67,6 +67,15 @@
 	--text-figure: clamp(2.5rem, 2.08rem + 1.78vw, 3.5rem); /* 40 → 56 */
 	--text-section: clamp(2.25rem, 1.83rem + 1.78vw, 3.25rem); /* 36 → 52 */
 	--text-item: clamp(1.625rem, 1.42rem + 0.89vw, 2.125rem); /* 26 → 34 */
+	/*
+	 * Four more (D-052, amended): the header's links, the footer's links
+	 * with the names in the Home's tree, the email in the footer, and the
+	 * Home's sentence. Fluid from 390px to 1440px. The email starts at 18px
+	 * at 320px, where it has 280px to fit in.
+	 */
+	--text-destination: clamp(1.875rem, 1.6429rem + 0.9524vw, 2.5rem); /* 30 → 40 */
+	--text-nav: clamp(1.5rem, 1.4536rem + 0.1905vw, 1.625rem); /* 24 → 26 */
+	--text-contact: clamp(1.125rem, 0.839rem + 1.4286vw, 2.125rem); /* 18 → 34 */
 	--text-lead: clamp(1.25rem, 1.15rem + 0.445vw, 1.5rem); /* 20 → 24 */
 	--text-body: 1.0625rem; /* 17 */
 	--text-small: 0.8125rem; /* 13 */
@@ -76,6 +85,9 @@
 	--leading-figure: 1;
 	--leading-section: 1.05;
 	--leading-item: 1.15;
+	--leading-destination: 1.1;
+	--leading-nav: 1.1;
+	--leading-contact: 1.15;
 	--leading-lead: 1.4;
 	--leading-body: 1.55;
 	--leading-small: 1.6;
@@ -163,8 +175,6 @@
 
 	--rule-thin: 1px;
 	--rule-thick: 2px;
-	--underline-current: 1.5px;
-	--underline-offset: 5px;
 	/* Drawn marks: the title underline, drawn strikes, annotations (D-053). */
 	--rule-drawn: 3px;
 	--radius-sm: 4px;
@@ -194,6 +204,8 @@
 	--duration-fast: 120ms;
 	--duration-base: 200ms;
 	--duration-slow: 320ms;
+	/* A navigation link's chalk underline, on hover (D-055). */
+	--duration-underline: 380ms;
 	/* Title words; the phone of Fig. 1. */
 	--duration-entrance: 900ms;
 	/* Rows, the lead, a rule's text. */

@@ -1,0 +1,67 @@
+---
+/**
+ * A destination in the header or the footer (D-055): Instrument Serif, with
+ * a chalk underline that draws on hover, for a precise pointer, and stays
+ * drawn on the current page.
+ */
+import type { NavItem } from '../data/nav';
+import { isCurrent } from '../data/nav';
+import ChalkUnderline from './ChalkUnderline.astro';
+
+interface Props {
+	item: NavItem;
+	place: 'header' | 'footer';
+}
+
+const { item, place } = Astro.props;
+const current = isCurrent(Astro.url.pathname, item.href);
+
+/* The label at its largest: --text-nav or --text-destination, 0.4em a letter in Instrument Serif. */
+const width = item.label.length * 0.4 * (place === 'header' ? 26 : 40);
+---
+
+<a class:list={['nav-link', place]} href={item.href} aria-current={current ? 'page' : undefined}>
+	<span class="text">
+		{item.label}<ChalkUnderline scope={`${place}-${item.label.toLowerCase()}`} width={width} />
+	</span>
+</a>
+
+<style>
+	.nav-link {
+		--drawn: 0;
+		display: inline-flex;
+		align-items: center;
+		min-block-size: var(--target-min);
+		min-inline-size: var(--target-min);
+		color: var(--color-text);
+		font-family: var(--font-display);
+		text-decoration: none;
+		transition: color var(--duration-fast) var(--ease-standard);
+	}
+
+	.header {
+		font-size: var(--text-nav);
+		line-height: var(--leading-nav);
+	}
+
+	.footer {
+		font-size: var(--text-destination);
+		line-height: var(--leading-destination);
+	}
+
+	.text {
+		position: relative;
+	}
+
+	/* The current destination is marked by its underline, not by colour. */
+	.nav-link[aria-current='page'] {
+		--drawn: 1;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.nav-link:hover {
+			--drawn: 1;
+			color: var(--color-accent);
+		}
+	}
+</style>
