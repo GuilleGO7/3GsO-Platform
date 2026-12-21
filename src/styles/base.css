@@ -281,6 +281,33 @@ hr {
 }
 
 /* ---------------------------------------------------------------
+ * Loops (D-053, amended)
+ *
+ * A block marked data-loop runs while it is on screen (is-on) and nobody
+ * has paused the motion; otherwise it holds its frame. Its animations take
+ * --loop-state. They first wait for the entrances, unless the visit started
+ * paused and there were none.
+ * --------------------------------------------------------------- */
+
+:root {
+	--loop-tree-start: 0ms;
+	--loop-phone-start: 0ms;
+}
+
+html.motion {
+	--loop-tree-start: var(--delay-loop-tree);
+	--loop-phone-start: var(--delay-loop-phone);
+}
+
+[data-loop] {
+	--loop-state: paused;
+}
+
+html:not(.paused) [data-loop].is-on {
+	--loop-state: running;
+}
+
+/* ---------------------------------------------------------------
  * Reduced motion (D-048, D-053)
  *
  * Honoured globally. No information is ever conveyed by motion alone, so

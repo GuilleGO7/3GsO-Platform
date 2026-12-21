@@ -203,7 +203,7 @@ Marks drawn on screenshots (the loop, its leader and connecting lines, underline
 
 **The phone outline is exempt** (D-052): it is a drawn device illustration, not interface, in `--color-outline`. Its geometry is tokenised: `--phone-width` 282px, `--phone-ratio` 1170 / 2402, `--phone-ratio-full` 1170 / 2532 for a screenshot whose status bar is covered rather than cropped (`PhoneFigure` picks it from the image's own size, and any other size fails the build), `--phone-padding` 7px, `--phone-radius` 46px, `--phone-screen-radius` 37px. In the rules section, `--phone-width-rule` 320px applies from 1200px, where each phone starts half way down the one before it (D-045, amended 2026-12-14). It is a generic outline, never a simulated device of a real brand (D-046).
 
-**The drawings of the Home** (D-054), in `tokens.css` under their own heading: `--tree-unit`, a 120th of `--text-hero`, scales the forks with the sentence; `--tree-width` 336 units, from the tree's line to the content's right edge; `--tree-line` 1.25px; nodes 14px, leaves 4px, halos 44px at `--halo-rest` 0.45; ticks 18px; `--tree-indent` 32px; `--tree-gap` 48px between branches. In the cards, `--card-height` 256px at least, `--seat` 18px, `--radius-drawing-inner` 10px. The forks' curves are SVG paths in `HomeTree.astro`, as the chalk drawings' are in theirs. The underline of "worth" is the chalk underline at 4.5 to 7px.
+**The drawings of the Home** (D-054), in `tokens.css` under their own heading: `--tree-unit`, a 120th of `--text-hero`, scales the forks with the sentence; `--tree-width` 336 units, from the tree's line to the content's right edge; `--tree-line` 1.25px, and `--tree-light` 3.5px for the light that runs along it; `--tree-dim` 0.22 for the other branches' lines while one is hovered; nodes 14px, leaves 4px, halos 44px at `--halo-rest` 0.45; ticks 18px; `--tree-indent` 32px; `--tree-gap` 48px between branches. In the cards, `--card-height` 256px at least, `--seat` 18px, `--radius-drawing-inner` 10px. The forks' curves are SVG paths in `HomeTree.astro`, as the chalk drawings' are in theirs. The underline of "worth" is the chalk underline at 4.5 to 7px.
 
 ## Elevation
 
@@ -227,6 +227,10 @@ No library (D-048): CSS transitions, scroll-driven animations and the View Trans
 | `--loop-tree` | `6.5s` | The light that runs through the Home's tree |
 | `--loop-phone` | `10s` | The Home's phone, from Fig. 1 to Fig. 2 |
 | `--loop-cards` | `15s` | The three drawn cards, 5s each |
+| `--tree-step` | a 24th of `--loop-tree` | The time the light takes to cross one stretch of the tree |
+| `--delay-tree` | `1150ms` | When the tree starts to grow out of "worth" |
+| `--delay-loop-tree` / `--delay-loop-phone` | `2350ms` / `1200ms` | When those loops start, after the entrances |
+| `--stagger-line` / `--stagger-branch` | `90ms` / `140ms` | Between the lines of the Home's sentence; between the tree's branches |
 | `--duration-entrance` | `900ms` | Title words, the phone of Fig. 1 |
 | `--duration-reveal` | `700ms` | Rows, the lead, a rule's text |
 | `--duration-draw` | `600ms` | Underlines, strikes, annotations, chalk drawings |
@@ -247,7 +251,7 @@ No library (D-048): CSS transitions, scroll-driven animations and the View Trans
 
 The reading-progress line on project pages is a scroll-driven animation of `transform: scaleX`, with no JavaScript; where `animation-timeline` is unsupported it is hidden.
 
-`prefers-reduced-motion: reduce` is honoured globally: entrances and drawn marks become 200ms opacity fades; no transform, clip or drawing; hovers change colour only; counters show their final values. Without JavaScript every element is in its final state (D-053). Loops do not run in either case, and their pause control is not shown. No information depends on motion.
+`prefers-reduced-motion: reduce` is honoured globally: entrances and drawn marks become 200ms opacity fades; no transform, clip or drawing; hovers change colour only; counters show their final values. Without JavaScript every element is in its final state (D-053). On the Home, reduced motion shows the final states at once. Loops do not run in either case, and their pause control is not shown. A block marked `data-loop` runs only while it is on screen and the visit is not paused (`base.css`, `PauseMotion.astro`). No information depends on motion.
 
 ---
 

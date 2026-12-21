@@ -4,10 +4,14 @@
  * parent from --line-start to --line-end, both measured inwards from the
  * parent's own edges, so each stretch reaches the next without a script.
  * Decorative: headings and lists carry the same structure.
+ *
+ * With motion it grows once from its top, at --line-delay, and the tree's
+ * light runs down it on every loop. --at is its turn: how many stretches the
+ * light crosses first.
  */
 ---
 
-<span class="tree-line" aria-hidden="true"></span>
+<span class="tree-line" aria-hidden="true"><span class="track"><span class="run"></span></span></span>
 
 <style>
 	.tree-line {
@@ -15,7 +19,72 @@
 		inset-block: var(--line-start, 0px) var(--line-end, 0px);
 		inset-inline-start: calc(var(--tree-x) - var(--tree-line) / 2);
 		inline-size: var(--tree-line);
-		background-color: var(--color-tree);
+		background-color: var(--line-color, var(--color-tree));
+		opacity: var(--line-opacity, 1);
+		transform-origin: top;
 		pointer-events: none;
+		transition:
+			background-color var(--duration-draw) var(--ease-standard),
+			opacity var(--duration-base) var(--ease-standard);
+	}
+
+	/* The light is wider than the line, and never shows past its ends. */
+	.track {
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: 50%;
+		inline-size: var(--tree-light);
+		overflow: hidden;
+		translate: -50% 0;
+	}
+
+	.run {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+	}
+
+	/* A fifth of the stretch, as on the forks. */
+	.run::before {
+		content: '';
+		position: absolute;
+		inset: 0 0 auto;
+		block-size: 20%;
+		border-radius: var(--tree-light);
+		background-color: var(--color-light);
+	}
+
+	@media screen and (prefers-reduced-motion: no-preference) {
+		:global(html.motion) .tree-line {
+			animation: tree-grow var(--duration-draw) var(--ease-in-out-strong)
+				var(--line-delay, var(--delay-tree)) backwards;
+		}
+
+		:global(html.loops) .run {
+			animation: tree-fall var(--loop-tree) linear
+				calc(var(--loop-tree-start) + var(--at, 0) * var(--tree-step)) infinite var(--loop-state);
+		}
+	}
+
+	@keyframes tree-grow {
+		from {
+			transform: scaleY(0);
+		}
+	}
+
+	@keyframes tree-fall {
+		0% {
+			opacity: 1;
+			transform: translateY(-20%);
+		}
+		5% {
+			opacity: 1;
+			transform: translateY(100%);
+		}
+		5.01%,
+		100% {
+			opacity: 0;
+			transform: translateY(100%);
+		}
 	}
 </style>

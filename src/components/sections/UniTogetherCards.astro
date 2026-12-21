@@ -5,6 +5,9 @@
  * announced or can take focus. They are exempt from the interface radii and
  * from the rule against boxes, as the phone outline is.
  *
+ * With motion each takes a third of one loop, and rests in its final state
+ * for the other two:
+ *
  *   notes     six joined points
  *   activity  24 places, taken
  *   report    a message sent without a name, the name struck out in chalk
@@ -35,7 +38,7 @@ const route = [
 const others = ['M338 58L352 138', 'M216 168L54 146', 'M38 62L196 18'];
 ---
 
-<div class="cards" role="img" aria-label={alt}>
+<div class="cards" data-loop="cards" role="img" aria-label={alt}>
 	<div class="card">
 		<p class="label">{notes.label}</p>
 		<svg class="notes" viewBox="0 0 390 186" focusable="false">
@@ -46,6 +49,7 @@ const others = ['M338 58L352 138', 'M216 168L54 146', 'M38 62L196 18'];
 				</radialGradient>
 			</defs>
 			{[...route, ...others].map((d) => <path class="edge" d={d} />)}
+			{route.map((d, i) => <path class="note" style={`--i: ${i}`} d={d} pathLength="1" />)}
 			{
 				points.map(([cx, cy]) => (
 					<>
@@ -127,6 +131,14 @@ const others = ['M338 58L352 138', 'M216 168L54 146', 'M38 62L196 18'];
 		stroke-width: var(--tree-line);
 	}
 
+	.note {
+		opacity: 0;
+		stroke: var(--color-light);
+		stroke-width: var(--tree-light);
+		stroke-linecap: round;
+		stroke-dasharray: 0.22 2;
+	}
+
 	.point {
 		fill: var(--color-light);
 	}
@@ -169,12 +181,18 @@ const others = ['M338 58L352 138', 'M216 168L54 146', 'M38 62L196 18'];
 		border-radius: 50%;
 	}
 
-	.places span::before {
+	.places span::before,
+	.places span::after {
 		content: '';
 		position: absolute;
 		inset: calc(-1 * var(--tree-line));
 		border-radius: 50%;
 		background-color: var(--color-light);
+	}
+
+	/* Only the loop uses the second fill. */
+	.places span::after {
+		opacity: 0;
 	}
 
 	.button {
@@ -258,5 +276,207 @@ const others = ['M338 58L352 138', 'M216 168L54 146', 'M38 62L196 18'];
 
 	.nobody {
 		color: var(--color-text-muted);
+	}
+
+	/* ---------------------------------------------------------------
+	 * The loop: 0 to 33% notes, to 67% activity, to 100% report
+	 * --------------------------------------------------------------- */
+
+	@media screen and (prefers-reduced-motion: no-preference) {
+		:global(html.loops) .note,
+		:global(html.loops) .open,
+		:global(html.loops) .full,
+		:global(html.loops) .switch,
+		:global(html.loops) .knob,
+		:global(html.loops) .name,
+		:global(html.loops) .nobody,
+		:global(html.loops) .places span::before,
+		:global(html.loops) .places span::after,
+		:global(html.loops) .name :global(.chalk-underline path) {
+			animation: card-note var(--loop-cards) linear infinite var(--loop-state);
+		}
+
+		/* One edge after another. */
+		:global(html.loops) .note {
+			animation-delay: calc(var(--i) * var(--loop-cards) / 20);
+		}
+
+		/*
+		 * All the places empty together and fill one by one. The first fill
+		 * empties them; the second, a place later each time, fills them; and
+		 * once every place is taken the first is back under it.
+		 */
+		:global(html.loops) .places span::before {
+			animation-name: card-empty;
+		}
+
+		:global(html.loops) .places span::after {
+			animation-name: card-fill;
+			animation-delay: calc(var(--i) * var(--loop-cards) / 115);
+		}
+
+		:global(html.loops) .open {
+			animation-name: card-open;
+		}
+
+		:global(html.loops) .full {
+			animation-name: card-full;
+		}
+
+		:global(html.loops) .switch {
+			animation-name: card-switch;
+		}
+
+		:global(html.loops) .knob {
+			animation-name: card-knob;
+		}
+
+		:global(html.loops) .name {
+			animation-name: card-name;
+		}
+
+		:global(html.loops) .nobody {
+			animation-name: card-nobody;
+		}
+
+		:global(html.loops) .name :global(.chalk-underline path) {
+			animation-name: card-strike;
+		}
+	}
+
+	@keyframes card-note {
+		0%,
+		2% {
+			opacity: 0;
+			stroke-dashoffset: 0.22;
+		}
+		2.13% {
+			opacity: 1;
+			stroke-dashoffset: 0.22;
+		}
+		6.8% {
+			opacity: 1;
+			stroke-dashoffset: -1;
+		}
+		6.93%,
+		100% {
+			opacity: 0;
+			stroke-dashoffset: -1;
+		}
+	}
+
+	@keyframes card-empty {
+		0%,
+		33.33%,
+		61%,
+		100% {
+			opacity: 1;
+		}
+		35.33%,
+		60% {
+			opacity: 0;
+		}
+	}
+
+	@keyframes card-fill {
+		0%,
+		37.33%,
+		64%,
+		100% {
+			opacity: 0;
+		}
+		38.33%,
+		63% {
+			opacity: 1;
+		}
+	}
+
+	@keyframes card-open {
+		0%,
+		33.33%,
+		59.67%,
+		100% {
+			opacity: 0;
+		}
+		35.33%,
+		58% {
+			opacity: 1;
+		}
+	}
+
+	@keyframes card-full {
+		0%,
+		33.33%,
+		59.67%,
+		100% {
+			opacity: 1;
+		}
+		35.33%,
+		58% {
+			opacity: 0;
+		}
+	}
+
+	@keyframes card-switch {
+		0%,
+		66.67%,
+		76.67%,
+		100% {
+			background-color: var(--color-accent);
+		}
+		68.67%,
+		74.67% {
+			background-color: var(--color-tree);
+		}
+	}
+
+	@keyframes card-knob {
+		0%,
+		66.67%,
+		76.67%,
+		100% {
+			transform: none;
+		}
+		68.67%,
+		74.67% {
+			transform: translateX(calc(2 * var(--space-1) + var(--space-4) - var(--target-min)));
+		}
+	}
+
+	@keyframes card-name {
+		0%,
+		66.67%,
+		90%,
+		100% {
+			opacity: 0;
+		}
+		68.67%,
+		87.33% {
+			opacity: 1;
+		}
+	}
+
+	@keyframes card-nobody {
+		0%,
+		66.67%,
+		92.67%,
+		100% {
+			opacity: 1;
+		}
+		68.67%,
+		90% {
+			opacity: 0;
+		}
+	}
+
+	@keyframes card-strike {
+		0%,
+		78% {
+			stroke-dashoffset: 1.1;
+		}
+		82%,
+		100% {
+			stroke-dashoffset: 0;
+		}
 	}
 </style>

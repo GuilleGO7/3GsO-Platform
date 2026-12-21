@@ -33,6 +33,11 @@ export const ui = {
 		/** The close's contact line, followed by the public email. */
 		questions: (title: string) => `Questions about ${title}? Write to `,
 	},
+	/** The control that pauses the Home's loops (D-053, amended). */
+	motion: {
+		pause: 'Pause motion',
+		play: 'Play motion',
+	},
 	work: {
 		description: 'Projects by Guillermo Guzmán González Ortiz: Pidio and UniTogether.',
 		readCase: 'Read the case',

@@ -11,6 +11,9 @@
  * script: every branch starts at a known height, and its node is half a link
  * below its top.
  *
+ * With motion the tree is drawn once, then a light runs out along it on
+ * every loop, splits at each fork and brightens each node as it arrives.
+ *
  * A branch or a leaf is a link only when what it points to exists (D-055).
  */
 import type { CollectionEntry } from 'astro:content';
@@ -25,6 +28,14 @@ interface Props {
 }
 
 const { projects } = Astro.props;
+
+/* Up to the second fork, then to each branch; "work" leaves the first fork. */
+const forks = [
+	{ name: 'to-fork', d: 'M0 453C60.4 453 60.5 207.9 120.9 207.9' },
+	{ name: 'to-journey', d: 'M120.9 207.9C211.6 207.9 211.6 14 302.3 14' },
+	{ name: 'to-connect', d: 'M120.9 207.9C211.6 207.9 211.6 401.8 302.3 401.8' },
+	{ name: 'to-work', d: 'M0 453C241.8 453 241.8 663.8 302.3 663.8' },
+];
 
 const linkTo = (href: string) => (isPublished(href) ? href : undefined);
 const links = [
@@ -51,10 +62,9 @@ const links = [
 		 */
 	}
 	<svg class="forks" viewBox="0 0 302.3 670" aria-hidden="true" focusable="false">
-		<path d="M0 453C60.4 453 60.5 207.9 120.9 207.9"></path>
-		<path d="M120.9 207.9C211.6 207.9 211.6 14 302.3 14"></path>
-		<path d="M120.9 207.9C211.6 207.9 211.6 401.8 302.3 401.8"></path>
-		<path d="M0 453C241.8 453 241.8 663.8 302.3 663.8"></path>
+		{['line', 'lit', 'light'].map((layer) =>
+			forks.map(({ name, d }) => <path class:list={[layer, name]} d={d} pathLength="1" />),
+		)}
 		<circle cx="0" cy="453" r="3.5"></circle>
 		<circle cx="120.9" cy="207.9" r="3"></circle>
 	</svg>
@@ -279,7 +289,27 @@ const links = [
 	 * which runs on to the phone.
 	 * --------------------------------------------------------------- */
 
+	.branch {
+		--at: 1;
+		--enter: calc(var(--delay-tree) + var(--stagger-row));
+		--line-delay: calc(var(--enter) + var(--stagger-row));
+	}
+
+	.connect {
+		--at: 2;
+		--enter: calc(var(--delay-tree) + var(--stagger-row) + var(--stagger-branch));
+	}
+
+	.work {
+		--at: 3;
+		--enter: calc(var(--delay-tree) + var(--stagger-row) + 2 * var(--stagger-branch));
+	}
+
 	@media (min-width: 1200px) {
+		.branch {
+			--at: 3;
+		}
+
 		.tree {
 			--node-top: calc(14 * var(--tree-unit) - var(--target-min) / 2);
 			position: relative;
@@ -301,6 +331,32 @@ const links = [
 			stroke-width: var(--tree-line);
 			stroke-linecap: round;
 			pointer-events: none;
+		}
+
+		.lit,
+		.light {
+			stroke: var(--color-light);
+			opacity: 0;
+		}
+
+		/* Hover or focus on a branch lights its way from the trunk; the other lines dim. */
+		.lit {
+			opacity: var(--lit, 0);
+			transition: opacity var(--duration-base) var(--ease-standard);
+		}
+
+		.line {
+			transition: opacity var(--duration-base) var(--ease-standard);
+		}
+
+		.tree:has(.journey:focus-within) .lit:is(.to-fork, .to-journey),
+		.tree:has(.connect:focus-within) .lit:is(.to-fork, .to-connect),
+		.tree:has(.work:focus-within) .lit.to-work {
+			--lit: 1;
+		}
+
+		.branch:focus-within {
+			--line-color: var(--color-light);
 		}
 
 		.forks circle {
@@ -330,6 +386,163 @@ const links = [
 
 		.work {
 			--line-end: 0px;
+		}
+	}
+
+	@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+		.tree:has(.journey:hover) .lit:is(.to-fork, .to-journey),
+		.tree:has(.connect:hover) .lit:is(.to-fork, .to-connect),
+		.tree:has(.work:hover) .lit.to-work {
+			--lit: 1;
+		}
+
+		.tree:has(.journey:hover) .line:is(.to-connect, .to-work),
+		.tree:has(.connect:hover) .line:is(.to-journey, .to-work),
+		.tree:has(.work:hover) .line:not(.to-work) {
+			opacity: var(--tree-dim);
+		}
+
+		.tree:has(.branch:hover) .branch:not(:hover) {
+			--line-opacity: var(--tree-dim);
+		}
+
+		.branch:hover {
+			--line-color: var(--color-light);
+		}
+	}
+
+	/* ---------------------------------------------------------------
+	 * Motion: drawn once, then the light (D-053, amended)
+	 * --------------------------------------------------------------- */
+
+	@media screen and (prefers-reduced-motion: no-preference) {
+		:global(html.motion) .name-row,
+		:global(html.motion) .branch > .name,
+		:global(html.motion) .leaves {
+			animation: tree-rise var(--duration-reveal) var(--ease-out-strong) var(--enter) backwards;
+		}
+
+		:global(html.motion) .branch::after {
+			animation: tree-pop var(--duration-draw) var(--ease-spring) var(--enter) backwards;
+		}
+
+		:global(html.motion) .branch::before {
+			animation: motion-fade var(--duration-slow) var(--ease-standard) var(--enter) backwards;
+		}
+
+		:global(html.loops) .branch::before {
+			animation:
+				motion-fade var(--duration-slow) var(--ease-standard) var(--enter) backwards,
+				tree-flash var(--loop-tree) var(--ease-standard)
+					calc(var(--loop-tree-start) + var(--at) * var(--tree-step)) infinite var(--loop-state);
+		}
+
+		.line,
+		.lit {
+			stroke-dasharray: 1 2;
+		}
+
+		.lit {
+			opacity: 1;
+			stroke-dashoffset: calc((1 - var(--lit, 0)) * 1.1);
+			transition: stroke-dashoffset var(--duration-draw) var(--ease-out-strong);
+		}
+
+		:global(html.motion) .line {
+			animation: tree-draw var(--duration-draw) var(--ease-in-out-strong)
+				calc(var(--delay-tree) + var(--stagger-figure)) backwards;
+		}
+
+		:global(html.motion) .line:is(.to-journey, .to-connect) {
+			animation-delay: calc(var(--delay-tree) + var(--stagger-figure) + var(--stagger-row));
+		}
+
+		:global(html.motion) .forks circle {
+			animation: motion-fade var(--duration-slow) var(--ease-standard)
+				calc(var(--delay-tree) + var(--stagger-row)) backwards;
+		}
+
+		.light {
+			stroke-width: var(--tree-light);
+			stroke-dasharray: 0.2 2;
+		}
+
+		:global(html.loops) .light {
+			animation: tree-light var(--loop-tree) linear
+				calc(var(--loop-tree-start) + var(--tree-step)) infinite var(--loop-state);
+		}
+
+		:global(html.loops) .light:is(.to-journey, .to-connect) {
+			animation-delay: calc(var(--loop-tree-start) + 2 * var(--tree-step));
+		}
+
+		/* Twice as long as the others, so it takes two turns. */
+		:global(html.loops) .light.to-work {
+			stroke-dasharray: 0.1 2;
+			animation-name: tree-light-long;
+		}
+	}
+
+	@keyframes tree-rise {
+		from {
+			opacity: 0;
+			transform: translateY(var(--rise-text));
+		}
+	}
+
+	@keyframes tree-pop {
+		from {
+			opacity: 0;
+			scale: var(--pop-from);
+		}
+	}
+
+	@keyframes tree-draw {
+		from {
+			stroke-dashoffset: 1.1;
+		}
+	}
+
+	@keyframes tree-flash {
+		0%,
+		16%,
+		100% {
+			opacity: var(--halo-rest);
+		}
+		2% {
+			opacity: 1;
+		}
+	}
+
+	@keyframes tree-light {
+		0% {
+			opacity: 1;
+			stroke-dashoffset: 0.2;
+		}
+		5% {
+			opacity: 1;
+			stroke-dashoffset: -1;
+		}
+		5.01%,
+		100% {
+			opacity: 0;
+			stroke-dashoffset: -1;
+		}
+	}
+
+	@keyframes tree-light-long {
+		0% {
+			opacity: 1;
+			stroke-dashoffset: 0.1;
+		}
+		9.17% {
+			opacity: 1;
+			stroke-dashoffset: -1;
+		}
+		9.18%,
+		100% {
+			opacity: 0;
+			stroke-dashoffset: -1;
 		}
 	}
 </style>

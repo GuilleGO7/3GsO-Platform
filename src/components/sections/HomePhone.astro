@@ -6,6 +6,9 @@
  *
  * The outline is the phone outline of D-046, in --color-outline; its
  * geometry and its marks are those of a project's figures.
+ *
+ * With motion it loops: the first screen, the second sliding over it, the
+ * chalk drawn, its label, and back.
  */
 import { Image } from 'astro:assets';
 import Annotation from '../Annotation.astro';
@@ -19,7 +22,7 @@ const { mark } = home.dish;
 const dims = { width: dishImage.width, height: dishImage.height, phoneWidth: 282 };
 ---
 
-<figure class="phone">
+<figure class="phone" data-loop="phone">
 	<div class="outline">
 		<div class="screen-frame">
 			<Image class="screen" src={searchImage} alt={home.search.alt} widths={widths} sizes="282px" />
@@ -82,5 +85,108 @@ const dims = { width: dishImage.width, height: dishImage.height, phoneWidth: 282
 
 	.first {
 		opacity: 0;
+	}
+
+	@media screen and (prefers-reduced-motion: no-preference) {
+		:global(html.loops) .over,
+		:global(html.loops) .caption,
+		:global(html.loops) .outline .screen-frame :global(.mark .stroke),
+		:global(html.loops) .phone .outline > :global(.mark .stroke),
+		:global(html.loops) .phone .outline > :global(.leader-label) {
+			animation: phone-slide var(--loop-phone) var(--ease-standard) var(--loop-phone-start) infinite
+				backwards var(--loop-state);
+		}
+
+		:global(html.loops) .first {
+			animation-name: phone-first;
+		}
+
+		:global(html.loops) .second {
+			animation-name: phone-second;
+		}
+
+		:global(html.loops) .outline .screen-frame :global(.mark .stroke),
+		:global(html.loops) .phone .outline > :global(.mark .stroke) {
+			animation-name: phone-chalk;
+		}
+
+		:global(html.loops) .phone .outline > :global(.leader-label) {
+			animation-name: phone-label;
+		}
+	}
+
+	@keyframes phone-slide {
+		0%,
+		36% {
+			opacity: 1;
+			transform: translateX(104%);
+		}
+		46%,
+		90% {
+			opacity: 1;
+			transform: none;
+		}
+		96%,
+		100% {
+			opacity: 0;
+			transform: none;
+		}
+	}
+
+	@keyframes phone-first {
+		0%,
+		38%,
+		98%,
+		100% {
+			opacity: 1;
+		}
+		42%,
+		94% {
+			opacity: 0;
+		}
+	}
+
+	@keyframes phone-second {
+		0%,
+		38%,
+		98%,
+		100% {
+			opacity: 0;
+		}
+		42%,
+		94% {
+			opacity: 1;
+		}
+	}
+
+	@keyframes phone-chalk {
+		0%,
+		48% {
+			opacity: 1;
+			stroke-dashoffset: 1.1;
+		}
+		56%,
+		90% {
+			opacity: 1;
+			stroke-dashoffset: 0;
+		}
+		95%,
+		100% {
+			opacity: 0;
+			stroke-dashoffset: 0;
+		}
+	}
+
+	@keyframes phone-label {
+		0%,
+		52%,
+		95%,
+		100% {
+			opacity: 0;
+		}
+		58%,
+		90% {
+			opacity: 1;
+		}
 	}
 </style>

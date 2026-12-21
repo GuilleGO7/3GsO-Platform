@@ -30,8 +30,12 @@ interface Props {
 	progress?: boolean;
 	/** `night` sets the dark ground of the Home (D-054). Every other page is on paper. */
 	theme?: 'night';
-	/** Runs the entrance motion of D-053: the gate in <head> and the reveal observer. */
-	motion?: boolean;
+	/**
+	 * Runs the entrance motion of D-053: the gate in <head> and the reveal
+	 * observer. `loops` also lets the Home's loops run, unless they were
+	 * paused earlier in the visit (PauseMotion.astro).
+	 */
+	motion?: boolean | 'loops';
 }
 
 const {
@@ -108,9 +112,24 @@ const imageUrl = new URL(image ?? DEFAULT_OG_IMAGE, Astro.site);
 			Without it, every element is in its final state.
 		-->
 		{
-			motion && (
+			motion === true && (
 				<script is:inline>
 					if ('IntersectionObserver' in window) document.documentElement.classList.add('motion');
+				</script>
+			)
+		}
+		{
+			motion === 'loops' && (
+				<script is:inline>
+					(() => {
+						if (!('IntersectionObserver' in window)) return;
+						let paused = false;
+						try {
+							paused = sessionStorage.getItem('motion') === 'paused';
+						} catch {}
+						const states = paused ? ['paused'] : ['motion', 'loops'];
+						document.documentElement.classList.add('can-loop', ...states);
+					})();
 				</script>
 			)
 		}

@@ -7,6 +7,9 @@
  * branch runs down to the phone. Below, one line leaves the word "worth",
  * runs down the left past every branch and the text of the selected work,
  * and ends at the phone.
+ *
+ * Three blocks loop, each marked data-loop: the tree, the phone and the
+ * cards. PauseMotion pauses them all, and stops each while it is off screen.
  */
 import { getCollection, getEntry } from 'astro:content';
 import { Image } from 'astro:assets';
@@ -16,6 +19,7 @@ import Emphasis from '../components/Emphasis.astro';
 import TreeLine from '../components/TreeLine.astro';
 import HomePhone from '../components/sections/HomePhone.astro';
 import HomeTree from '../components/sections/HomeTree.astro';
+import PauseMotion from '../components/sections/PauseMotion.astro';
 import UniTogetherCards from '../components/sections/UniTogetherCards.astro';
 import { home } from '../data/home';
 import { work } from '../data/nav';
@@ -35,9 +39,11 @@ const lines = profile.sentence.map((line) => line.split(' '));
 const isTrunk = (word: string) => word === profile.sentenceEmphasis;
 ---
 
-<BaseLayout title={ui.siteName} description={profile.siteDescription} theme="night">
+<BaseLayout title={ui.siteName} description={profile.siteDescription} theme="night" motion="loops">
 	<div class="home">
-		<div class="hero">
+		<PauseMotion place="margin" />
+
+		<div class="hero" data-loop="tree">
 			<div class="statement">
 				<h1>
 					{
@@ -68,7 +74,13 @@ const isTrunk = (word: string) => word === profile.sentenceEmphasis;
 											</Fragment>
 										))}
 									</span>
-									{words.some(isTrunk) && <span class="trunk" aria-hidden="true" />}
+									{words.some(isTrunk) && (
+										<span class="trunk" aria-hidden="true">
+											<span class="track">
+												<span class="run" />
+											</span>
+										</span>
+									)}
 								</span>{' '}
 							</Fragment>
 						))
@@ -82,14 +94,17 @@ const isTrunk = (word: string) => word === profile.sentenceEmphasis;
 				</div>
 			</div>
 
-			<HomeTree projects={projects} />
+			<HomeTree projects={projects}>
+				<PauseMotion slot="journey" place="row" />
+			</HomeTree>
 		</div>
 
 		<section class="selected" aria-labelledby="selected-heading">
-			<div class="pidio">
+			<div class="pidio" data-loop="tree">
 				<TreeLine />
 				<div class="heading-row">
 					<h2 id="selected-heading">{home.selected}</h2>
+					<PauseMotion place="row" />
 				</div>
 				<div class="wordmark">
 					<Image src={wordmark} alt={pidio.data.title} widths={[260, 520, 685]} sizes="260px" />
@@ -103,7 +118,7 @@ const isTrunk = (word: string) => word === profile.sentenceEmphasis;
 				</p>
 			</div>
 
-			<div class="pidio-phone">
+			<div class="pidio-phone" data-loop="tree">
 				{/* The end of the Work branch: it bends from the line to the phone's top. */}
 				<svg
 					class="bend"
@@ -113,7 +128,9 @@ const isTrunk = (word: string) => word === profile.sentenceEmphasis;
 					focusable="false"
 				>
 					<path d="M0 0C0 58 100 33 100 100"></path>
+					<path class="light" d="M0 0C0 58 100 33 100 100"></path>
 				</svg>
+				<span class="arrival" aria-hidden="true"></span>
 				<HomePhone />
 			</div>
 
@@ -294,6 +311,26 @@ const isTrunk = (word: string) => word === profile.sentenceEmphasis;
 		vector-effect: non-scaling-stroke;
 	}
 
+	.light {
+		stroke: var(--color-light);
+		stroke-width: var(--tree-light);
+		opacity: 0;
+	}
+
+	/* Where the light reaches the phone; it shows only then. */
+	.arrival {
+		position: absolute;
+		inset-block-start: var(--space-8);
+		inset-inline-start: 50%;
+		inline-size: var(--tree-halo);
+		block-size: var(--tree-halo);
+		border-radius: 50%;
+		background-image: radial-gradient(closest-side, var(--color-light), transparent);
+		opacity: 0;
+		translate: -50% -50%;
+		pointer-events: none;
+	}
+
 	/* ---------------------------------------------------------------
 	 * UniTogether
 	 * --------------------------------------------------------------- */
@@ -346,6 +383,7 @@ const isTrunk = (word: string) => word === profile.sentenceEmphasis;
 		/* From the chalk's end to the first fork, whatever the width. */
 		.trunk {
 			display: block;
+			position: relative;
 			flex: 1;
 			block-size: var(--rule-thick);
 			margin-block-start: calc(0.895em - var(--rule-thick) / 2);
@@ -390,6 +428,10 @@ const isTrunk = (word: string) => word === profile.sentenceEmphasis;
 			block-size: var(--space-section);
 		}
 
+		.arrival {
+			inset-block-start: 0;
+		}
+
 		.unitogether {
 			grid-column: 1 / -1;
 			margin-block-start: var(--space-8);
@@ -404,6 +446,201 @@ const isTrunk = (word: string) => word === profile.sentenceEmphasis;
 		.intro .text {
 			grid-column: 2;
 			grid-row: 1 / span 2;
+		}
+	}
+
+	/* ---------------------------------------------------------------
+	 * Motion (D-053, amended). The sentence rises line by line, the chalk
+	 * under "worth" is drawn, and the tree grows out of it. The bio moves
+	 * but is never hidden: it is the largest text at first paint.
+	 * --------------------------------------------------------------- */
+
+	/* The light's turns below --bp-lg, down the one line. */
+	.pidio {
+		--at: 4;
+		--line-delay: calc(var(--delay-tree) + 2 * var(--stagger-row) + 3 * var(--stagger-branch));
+	}
+
+	.pidio-phone {
+		--at: 5;
+	}
+
+	@media (min-width: 1200px) {
+		.pidio-phone {
+			--at: 4;
+		}
+	}
+
+	.track {
+		position: absolute;
+		inset-inline: 0;
+		inset-block-start: 50%;
+		block-size: var(--tree-light);
+		overflow: hidden;
+		translate: 0 -50%;
+	}
+
+	.run {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+	}
+
+	.run::before {
+		content: '';
+		position: absolute;
+		inset: 0 auto 0 0;
+		inline-size: 20%;
+		border-radius: var(--tree-light);
+		background-color: var(--color-light);
+	}
+
+	@media screen and (prefers-reduced-motion: no-preference) {
+		/* Room for ascenders and descenders; it does not move the baseline, as overflow would. */
+		:global(html.motion) .mask {
+			clip-path: inset(-0.1em -0.1em -0.24em);
+		}
+
+		:global(html.motion) .ink {
+			animation: home-line var(--duration-entrance) var(--ease-out-strong)
+				calc(var(--line) * var(--stagger-line)) backwards;
+		}
+
+		:global(html.motion) .worth :global(.chalk-underline path) {
+			animation: home-underline var(--duration-draw) var(--ease-in-out-strong)
+				calc(var(--delay-tree) - var(--duration-draw)) backwards;
+		}
+
+		:global(html.motion) .bio p {
+			animation: home-rise var(--duration-reveal) var(--ease-out-strong) backwards;
+		}
+
+		:global(html.motion) .trunk {
+			transform-origin: left;
+			animation: home-trunk var(--duration-draw) var(--ease-in-out-strong) var(--delay-tree)
+				backwards;
+		}
+
+		:global(html.motion) .bend {
+			animation: home-bend var(--duration-draw) var(--ease-in-out-strong)
+				calc(var(--delay-tree) + 3 * var(--stagger-row)) backwards;
+		}
+
+		:global(html.loops) .run {
+			animation: home-run var(--loop-tree) linear var(--loop-tree-start) infinite var(--loop-state);
+		}
+
+		:global(html.loops) .light {
+			animation: home-light var(--loop-tree) linear
+				calc(var(--loop-tree-start) + var(--at) * var(--tree-step)) infinite var(--loop-state);
+		}
+
+		:global(html.loops) .arrival {
+			animation: home-arrival var(--loop-tree) var(--ease-standard)
+				calc(var(--loop-tree-start) + (var(--at) + 1) * var(--tree-step)) infinite
+				var(--loop-state);
+		}
+
+		/* The O brightens as the light nears the phone. */
+		:global(html.loops) .wordmark::after {
+			animation: home-breathe var(--loop-tree) ease-in-out
+				calc(var(--loop-tree-start) + 4 * var(--tree-step)) infinite var(--loop-state);
+		}
+	}
+
+	@keyframes home-line {
+		from {
+			transform: translateY(130%);
+		}
+	}
+
+	@keyframes home-rise {
+		from {
+			transform: translateY(var(--rise-text));
+		}
+	}
+
+	@keyframes home-underline {
+		from {
+			stroke-dashoffset: 1.1;
+		}
+	}
+
+	@keyframes home-trunk {
+		from {
+			transform: scaleX(0);
+		}
+	}
+
+	@keyframes home-bend {
+		from {
+			clip-path: inset(0 -5% 100%);
+		}
+		to {
+			clip-path: inset(0 -5%);
+		}
+	}
+
+	@keyframes home-run {
+		0% {
+			opacity: 1;
+			transform: translateX(-20%);
+		}
+		5% {
+			opacity: 1;
+			transform: translateX(100%);
+		}
+		5.01%,
+		100% {
+			opacity: 0;
+			transform: translateX(100%);
+		}
+	}
+
+	/* The curve is stretched, so the light is a window that moves down it. */
+	@keyframes home-light {
+		0% {
+			opacity: 1;
+			clip-path: inset(0 -5% 100%);
+		}
+		1.5% {
+			clip-path: inset(0 -5% 60%);
+		}
+		4% {
+			clip-path: inset(60% -5% 0);
+		}
+		5% {
+			opacity: 1;
+			clip-path: inset(100% -5% 0);
+		}
+		5.01%,
+		100% {
+			opacity: 0;
+			clip-path: inset(100% -5% 0);
+		}
+	}
+
+	@keyframes home-arrival {
+		0%,
+		16%,
+		100% {
+			opacity: 0;
+		}
+		2% {
+			opacity: 1;
+		}
+	}
+
+	@keyframes home-breathe {
+		0%,
+		100% {
+			opacity: var(--halo-rest);
+		}
+		12% {
+			opacity: 1;
+		}
+		30% {
+			opacity: 0.55;
 		}
 	}
 </style>

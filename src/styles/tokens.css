@@ -219,6 +219,8 @@
 	/* From the tree's line to the content's right edge, from --bp-lg. */
 	--tree-width: calc(336 * var(--tree-unit));
 	--tree-line: 1.25px;
+	/* The light that runs along it. */
+	--tree-light: 3.5px;
 	--tree-node: 14px;
 	--tree-leaf: 4px;
 	--tree-halo: 44px;
@@ -227,6 +229,8 @@
 	--tree-x: calc(var(--tree-node) / 2);
 	--tree-indent: var(--space-6);
 	--tree-gap: var(--space-7);
+	/* The other branches' lines while one is hovered. */
+	--tree-dim: 0.22;
 	/* The halo of a point of light, at rest. */
 	--halo-rest: 0.45;
 	--wordmark-width: 260px;
@@ -256,7 +260,22 @@
 	/* The standing figures counting up. */
 	--duration-count: 1600ms;
 
+	/*
+	 * The Home's loops (D-053, amended): the tree, the phone, the cards. The
+	 * tree is drawn first, once, from --delay-tree; its light then crosses
+	 * one stretch every --tree-step, and starts the next as it reaches it.
+	 */
+	--loop-tree: 6.5s;
+	--loop-phone: 10s;
+	--loop-cards: 15s;
+	--delay-tree: 1150ms;
+	--delay-loop-tree: 2350ms;
+	--delay-loop-phone: 1200ms;
+	--tree-step: calc(var(--loop-tree) / 24);
+
 	--stagger-word: 60ms;
+	--stagger-line: 90ms;
+	--stagger-branch: 140ms;
 	--stagger-figure: 200ms;
 	--stagger-row: 350ms;
 
