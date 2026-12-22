@@ -257,6 +257,7 @@
 	--letter-table: 19px;
 	--letter-text: 22px;
 	--letter-min: 24px;
+	--letter-min-card: 26px; /* in the three cards of the fork, narrower at 900px */
 	--letter-serif: 30px;
 	--letter-mark: 36px;
 	--letter-score: 44px;

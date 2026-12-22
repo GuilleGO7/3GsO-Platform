@@ -42,6 +42,7 @@ const { href, text, em } = Astro.props;
 
 <style>
 	.row-link {
+		position: relative;
 		display: flex;
 		align-items: center;
 		gap: var(--space-4);
@@ -52,6 +53,16 @@ const { href, text, em } = Astro.props;
 		color: var(--color-text);
 		text-decoration: none;
 		transition: color var(--duration-base) var(--ease-standard);
+	}
+
+	/* Its smaller sizes are lower than a target: the area grows, not the row. */
+	.row-link::after {
+		content: '';
+		position: absolute;
+		inset-inline: 0;
+		inset-block-start: 50%;
+		block-size: max(100%, var(--target-min));
+		translate: 0 -50%;
 	}
 
 	.text {
