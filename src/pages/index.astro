@@ -332,12 +332,11 @@ const isTrunk = (word: string) => word === profile.sentenceEmphasis;
 	}
 
 	/* ---------------------------------------------------------------
-	 * UniTogether
+	 * UniTogether. No indent: the tree's line ends at the phone above.
 	 * --------------------------------------------------------------- */
 
 	.unitogether {
 		margin-block-start: var(--space-section);
-		margin-inline-start: var(--tree-indent);
 		padding-block-start: var(--space-7);
 		border-block-start: var(--rule-thin) solid var(--color-rule);
 	}
@@ -346,6 +345,14 @@ const isTrunk = (word: string) => word === profile.sentenceEmphasis;
 		display: grid;
 		gap: var(--space-4) var(--grid-gutter);
 		margin-block-end: var(--space-7);
+	}
+
+	/* Centred over the cards while they stack. */
+	@media (max-width: 899px) {
+		.intro {
+			justify-items: center;
+			text-align: center;
+		}
 	}
 
 	/* ---------------------------------------------------------------
@@ -435,7 +442,6 @@ const isTrunk = (word: string) => word === profile.sentenceEmphasis;
 		.unitogether {
 			grid-column: 1 / -1;
 			margin-block-start: var(--space-8);
-			margin-inline-start: 0;
 		}
 
 		.intro {
