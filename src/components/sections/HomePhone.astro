@@ -87,6 +87,11 @@ const dims = { width: dishImage.width, height: dishImage.height, phoneWidth: 282
 		opacity: 0;
 	}
 
+	/* One line, where a project's margin label wraps: the gap beside the text holds it. */
+	.outline > :global(.leader-label) {
+		inline-size: max-content;
+	}
+
 	@media screen and (prefers-reduced-motion: no-preference) {
 		:global(html.loops) .over,
 		:global(html.loops) .caption,
