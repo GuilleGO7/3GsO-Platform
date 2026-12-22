@@ -1,0 +1,24 @@
+---
+/**
+ * The last row of /journey and /work (D-056, D-057): one link between two
+ * thin rules, its line running to the content's right edge at every width.
+ */
+import type { ComponentProps } from 'astro/types';
+import RowLink from './RowLink.astro';
+
+type Props = ComponentProps<typeof RowLink>;
+---
+
+<div class="closing" data-reveal data-motion>
+	<RowLink {...Astro.props} />
+</div>
+
+<style>
+	.closing {
+		/* The arrow ends at the margin, so on hover it has nowhere to go. */
+		--pointer-nudge: 0px;
+		margin-block-start: var(--space-section);
+		padding-block: var(--space-6);
+		border-block: var(--rule-thin) solid var(--color-rule);
+	}
+</style>

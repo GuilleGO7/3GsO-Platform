@@ -3,11 +3,11 @@
  * its content entry, UniTogether's in unitogether.ts.
  */
 export const home = {
-	/** The leaves of the Journey branch: plain text, no dates, until /journey exists. */
+	/** The leaves of the Journey branch: plain text, no dates. The stages themselves are on /journey. */
 	journey: [
 		{ place: 'Deloitte', role: 'Cyber Strategy & Governance' },
 		{ place: 'Accenture', role: 'Technology Consulting' },
-		{ place: 'Complutense, Madrid', role: 'Computer Engineering' },
+		{ place: 'Complutense, Madrid', role: 'Computer Science Engineering' },
 		{ place: 'Unimi, Milano', role: 'Exchange year' },
 	],
 	selected: 'Selected work',

@@ -1,0 +1,57 @@
+---
+/**
+ * Pidio: three real dishes of La Catapa (Fig. 1 of its page) put in order.
+ * The best rated starts last and rises to number one; then it is ringed.
+ */
+import Drawing from './Drawing.astro';
+
+const dishes = [
+	{ name: 'Milhojas de foie', rating: 10 },
+	{ name: 'Croquetas de jamón', rating: 9 },
+	{ name: 'Boquerones', rating: 9 },
+];
+const ROW = 92;
+/* The first comes up two rows; the others go down one to let it. */
+const from = (index: number) => (index === 0 ? 2 * ROW : -ROW);
+const ring = 'M468 47C452 32 413 40 415 71C417 103 471 106 477 72C479 47 458 35 449 37';
+---
+
+<Drawing
+	label="Three dishes at La Catapa put in order by their ratings: Milhojas de foie, rated 10, rises to number one."
+	chalk={[{ d: ring, at: 5, beats: 2.4 }]}
+>
+	<path d="M1 22H479"></path>
+	{
+		dishes.map(({ name, rating }, index) => (
+			<g transform={`translate(0 ${ROW * index})`}>
+				<text class:list={['rank', 'start', index === 0 ? 'accent' : 'muted']} x="4" y="86">
+					{index + 1}
+				</text>
+				<path class="hair" d="M1 114H479" />
+				<g class="dish" style={`--from: ${from(index)}px`}>
+					<text class="serif start" x="56" y="79">
+						{name}
+					</text>
+					<text class="score" x="446" y="84">
+						{rating}
+					</text>
+				</g>
+			</g>
+		))
+	}
+</Drawing>
+
+<style>
+	@media (prefers-reduced-motion: no-preference) {
+		:global(html.motion) .dish {
+			animation: dish-move calc(3.2 * var(--beat)) var(--ease-in-out-strong)
+				calc(1.5 * var(--beat)) backwards;
+		}
+	}
+
+	@keyframes dish-move {
+		from {
+			transform: translateY(var(--from));
+		}
+	}
+</style>

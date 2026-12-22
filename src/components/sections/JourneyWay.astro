@@ -1,0 +1,457 @@
+---
+/**
+ * The stages of /journey (D-056), in one DOM for its two layouts.
+ *
+ * Below --bp-md, a list, newest first: each stage is a <details> that opens
+ * in place, one at a time, the first open on load. Then Pidio and AI, always
+ * open. From --bp-md, the way: one line down the centre with the drawing on
+ * one side and the text on the other, alternating; it forks into the three
+ * projects, comes back together, and ends in Pidio and AI.
+ *
+ * The source is newest first. From --bp-md the grid places each stage by
+ * date, which reverses the order on screen: a recorded exception to "visual
+ * order matches source order" (docs/06). `reading-flow` makes the reading
+ * order follow the grid where it is supported, and no stage in the list has
+ * anything to focus there.
+ *
+ * From --bp-md every stage is shown open by CSS, through ::details-content.
+ * A browser without it keeps the stages closed but openable, and the script
+ * opens them all.
+ */
+import type { CollectionEntry } from 'astro:content';
+import StageFigure from '../drawings/StageFigure.astro';
+import StageText from './StageText.astro';
+import WayFork from './WayFork.astro';
+import { story } from '../../data/journey';
+import { shownDates } from '../../lib/journey';
+
+interface Props {
+	/** In order of start date. */
+	stages: CollectionEntry<'journey'>[];
+}
+
+const { stages } = Astro.props;
+const data = (stage: CollectionEntry<'journey'>) => stage.data;
+const text = (stage: CollectionEntry<'journey'>) => ({
+	title: stage.data.title,
+	role: stage.data.role,
+	dates: shownDates(stage.data, story.present),
+	summary: stage.data.summary,
+	lesson: stage.data.lesson,
+	related: stage.data.relatedProjects,
+});
+
+/*
+ * The rows of the way: a stage of its own takes one, the stages of the fork
+ * share one, side by side. The drawing changes side at each stage on the line.
+ */
+const forks = stages.filter((stage) => data(stage).place === 'fork');
+const SIDES = ['before', 'on', 'after'] as const;
+if (forks.length !== SIDES.length) {
+	throw new Error(`The fork of the way holds ${SIDES.length} stages, not ${forks.length} (D-056).`);
+}
+let row = 0;
+let onLine = 0;
+const placed = stages
+	.filter((stage) => data(stage).place !== 'close')
+	.map((stage) => {
+		const column = forks.indexOf(stage);
+		if (column < 1) row += 1;
+		const flipped = column < 0 && onLine++ % 2 === 1;
+		return { stage, row, column, flipped };
+	})
+	.reverse();
+
+const { ai } = story;
+const ends = [
+	...stages
+		.filter((stage) => data(stage).place === 'close')
+		.map((stage) => ({ id: stage.id, drawing: data(stage).drawing, ...text(stage) })),
+	{ id: 'ai', ...ai },
+];
+if (ends.length !== 2) {
+	throw new Error('The way ends in two halves: one stage placed at `close`, and AI (D-056).');
+}
+---
+
+<div class="way">
+	<ol class="stages">
+		{
+			placed.map(({ stage, row, column, flipped }, index) => (
+				<li
+					id={stage.id}
+					class:list={[
+						'stage',
+						column < 0 ? 'on-line' : 'card',
+						{ flipped, branch: data(stage).lane < 0 },
+					]}
+					style={`--row: ${row}; --column: ${column + 1}`}
+					data-reveal
+				>
+					{column < 0 ? (
+						<span class="axis" aria-hidden="true">
+							<span class="node" />
+						</span>
+					) : (
+						<>
+							<WayFork side={SIDES[column]} />
+							<WayFork side={SIDES[column]} merge />
+						</>
+					)}
+					<details name="stage" open={index === 0}>
+						<summary>
+							<h2 class="fold-name">{data(stage).title}</h2>
+							<span class="fold-dates">{shownDates(data(stage), story.present)}</span>
+						</summary>
+						<div class="body">
+							<div class="figure">
+								<StageFigure name={data(stage).drawing} />
+							</div>
+							<StageText {...text(stage)} folded />
+						</div>
+					</details>
+				</li>
+			))
+		}
+	</ol>
+	<div class="ends">
+		{
+			ends.map(({ id, drawing, ...rest }, index) => (
+				<article id={id} class="end">
+					<WayFork side={index === 0 ? 'before' : 'after'} />
+					<StageFigure name={drawing} />
+					<StageText {...rest} />
+				</article>
+			))
+		}
+	</div>
+</div>
+
+<script>
+	/* Browsers without ::details-content, from --bp-md: every stage open. */
+	if (!CSS.supports('selector(::details-content)')) {
+		const list = document.querySelector('.stages');
+		const wide = matchMedia('(min-width: 900px)');
+		const stages = [...(list?.querySelectorAll('details') ?? [])];
+		const unfold = () => {
+			list?.classList.toggle('unfolded', wide.matches);
+			stages.forEach((stage, index) => {
+				if (wide.matches) stage.removeAttribute('name');
+				stage.open = wide.matches || index === 0;
+				if (!wide.matches) stage.setAttribute('name', 'stage');
+			});
+		};
+		unfold();
+		wide.addEventListener('change', unfold);
+	}
+</script>
+
+<style>
+	.stages {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-block-start: var(--rule-thick) solid var(--color-text);
+	}
+
+	.stage {
+		position: relative;
+		border-block-end: var(--rule-thin) solid var(--color-rule);
+	}
+
+	/* ---------------------------------------------------------------
+	 * The list, below --bp-md
+	 * --------------------------------------------------------------- */
+
+	summary {
+		display: var(--summary, flex);
+		position: relative;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3);
+		min-block-size: calc(var(--space-8) + var(--space-1));
+		padding-inline-start: var(--space-7);
+		list-style: none;
+		cursor: pointer;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.fold-name {
+		font-size: var(--text-nav);
+		line-height: var(--leading-nav);
+		letter-spacing: var(--tracking-normal);
+		transition: color var(--duration-base) var(--ease-standard);
+	}
+
+	.fold-dates {
+		flex: none;
+		/* Two lines: the start and the end. */
+		max-inline-size: 11ch;
+		font-family: var(--font-mono);
+		font-size: var(--text-small);
+		line-height: var(--leading-label);
+		text-align: end;
+		color: var(--color-text-muted);
+	}
+
+	/* The line down the left, and the stage's point on it. */
+	summary::before {
+		content: '';
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: calc(var(--tree-x) - var(--rule-thick) / 2);
+		border-inline-start: var(--rule-thick) solid var(--color-text);
+	}
+
+	.stage:first-child summary::before {
+		inset-block-start: 50%;
+	}
+
+	.stage:last-child summary::before {
+		inset-block-end: 50%;
+	}
+
+	summary::after {
+		content: '';
+		position: absolute;
+		inset-block-start: 50%;
+		inset-inline-start: 0;
+		inline-size: var(--tree-node);
+		block-size: var(--tree-node);
+		border: var(--rule-thick) solid var(--color-text);
+		border-radius: 50%;
+		background-color: var(--color-bg);
+		translate: 0 -50%;
+		transition:
+			background-color var(--duration-base) var(--ease-standard),
+			border-color var(--duration-base) var(--ease-standard);
+	}
+
+	/* A stage that branched from the degree: its point stands off the line, on a curve. */
+	.branch summary::after {
+		inset-inline-start: var(--space-stack);
+	}
+
+	.branch .fold-name::before {
+		content: '';
+		position: absolute;
+		inset-block-end: calc(50% - var(--rule-thick) / 2);
+		inset-inline-start: calc(var(--tree-x) - var(--rule-thick) / 2);
+		inline-size: calc(var(--space-stack) - var(--tree-x) + var(--rule-thick) / 2);
+		block-size: var(--space-4);
+		border: solid var(--color-text);
+		border-width: 0 0 var(--rule-thick) var(--rule-thick);
+		border-end-start-radius: var(--tree-node);
+	}
+
+	details[open] .fold-name {
+		color: var(--color-accent);
+	}
+
+	details[open] summary::after {
+		border-color: var(--color-accent);
+		background-color: var(--color-accent);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		summary:hover .fold-name {
+			color: var(--color-accent);
+		}
+	}
+
+	/* Text centred under a frame keeps clear of its edges. */
+	.stages,
+	.ends {
+		--text-inset: var(--space-3);
+	}
+
+	.body {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-5);
+		padding-block: var(--space-2) var(--space-7);
+	}
+
+	.axis {
+		display: none;
+	}
+
+	.ends {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-section) var(--grid-gutter);
+		margin-block-start: var(--space-section);
+	}
+
+	.end {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-5);
+	}
+
+	/* ---------------------------------------------------------------
+	 * The way, from --bp-md
+	 * --------------------------------------------------------------- */
+
+	@media (min-width: 900px) {
+		.stages {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			column-gap: var(--grid-gutter);
+			/* The line starts at the map. */
+			padding-block-start: var(--space-7);
+			border-block-start: 0;
+			reading-flow: grid-rows;
+		}
+
+		@supports selector(::details-content) {
+			.stages {
+				--summary: none;
+				--title: flex;
+			}
+
+			details::details-content {
+				content-visibility: visible;
+			}
+		}
+
+		.stages:global(.unfolded) {
+			--summary: none;
+			--title: flex;
+		}
+
+		.stage {
+			grid-row: var(--row);
+			border-block-end: 0;
+		}
+
+		.on-line {
+			--frame-padding: clamp(var(--space-stack), 3.2vw, var(--space-figures));
+			--text-align: start;
+			--text-items: flex-start;
+			--text-inset: 0px;
+			grid-column: 1 / -1;
+			padding-block: var(--space-7);
+		}
+
+		.on-line .body {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) var(--way-axis) minmax(0, 1fr);
+			align-items: center;
+			gap: 0;
+			padding-block: 0;
+		}
+
+		.on-line .body > :global(*) {
+			grid-row: 1;
+			grid-column: 3;
+		}
+
+		.on-line .figure,
+		.flipped .body > :global(*) {
+			grid-column: 1;
+		}
+
+		.flipped .figure {
+			grid-column: 3;
+		}
+
+		/* The line, its point beside the stage, and the light that runs down it once. */
+		.axis {
+			display: block;
+			position: absolute;
+			inset-block: 0;
+			inset-inline-start: 50%;
+			inline-size: var(--way-node);
+			overflow: hidden;
+			translate: -50% 0;
+		}
+
+		.axis::before,
+		.axis::after {
+			content: '';
+			position: absolute;
+			inset-block: 0;
+			inset-inline-start: 50%;
+			translate: -50% 0;
+		}
+
+		.axis::before {
+			inline-size: var(--rule-thick);
+			background-color: var(--color-text);
+		}
+
+		.axis::after {
+			inline-size: var(--way-light);
+			background: linear-gradient(var(--color-chalk), var(--color-chalk)) top / 100%
+				var(--way-light-length) no-repeat;
+			opacity: 0;
+		}
+
+		.node {
+			position: absolute;
+			inset-block-start: 50%;
+			inset-inline-start: 0;
+			z-index: 1;
+			inline-size: var(--way-node);
+			block-size: var(--way-node);
+			border: var(--rule-thick) solid var(--color-text);
+			border-radius: 50%;
+			background-color: var(--color-bg);
+			translate: 0 -50%;
+		}
+
+		.stage:last-child {
+			margin-block-start: calc(-1 * var(--space-7));
+			padding-block-start: var(--space-9);
+		}
+
+		/* The three projects, between a fork and a merge. */
+		.card {
+			--fork-span: calc(100% + var(--grid-gutter));
+			--frame-padding: clamp(var(--space-3), 1.6vw, var(--space-footer-start));
+			--name-size: var(--text-item);
+			--lesson-size: var(--text-nav);
+			grid-column: var(--column);
+			padding-block: var(--way-fork) calc(var(--way-fork) + var(--space-footer-start));
+		}
+
+		.card .body {
+			padding-block: 0;
+		}
+
+		/* The way ends in two halves. */
+		.ends {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			margin-block-start: 0;
+		}
+
+		.end {
+			--fork-span: calc((100% + var(--grid-gutter)) / 2);
+			--frame-padding: clamp(var(--space-stack), 3.2vw, var(--space-figures));
+			padding-block-start: var(--way-fork);
+		}
+	}
+
+	@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+		:global(html.motion) .stage.is-in .axis::after {
+			animation: light-fall var(--duration-light) linear;
+		}
+	}
+
+	@keyframes light-fall {
+		from {
+			opacity: 1;
+			transform: translateY(calc(-1 * var(--way-light-length)));
+		}
+
+		to {
+			opacity: 1;
+			transform: translateY(100%);
+		}
+	}
+</style>

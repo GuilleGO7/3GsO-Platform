@@ -1,0 +1,123 @@
+---
+/**
+ * A destination in the display face, with a line that runs out of its text
+ * to an arrow: the close of a project page (D-047), of /journey and of
+ * /work (D-056, D-057).
+ *
+ * The line fills the link; --pointer-flex, set by a parent, gives it a fixed
+ * length. It is drawn once, from the left, when the nearest [data-reveal]
+ * around it enters (D-053); that element must be marked data-motion, since
+ * the reduced variant is here. --row-link-size and --row-link-leading set
+ * another type role.
+ */
+import Emphasis from './Emphasis.astro';
+
+interface Props {
+	href: string;
+	text: string;
+	em?: string;
+}
+
+const { href, text, em } = Astro.props;
+---
+
+<a class="row-link" href={href}>
+	<span class="text"><Emphasis text={text} em={em} /></span>
+	<span class="pointer" aria-hidden="true">
+		<span class="pointer-line"></span>
+		<svg
+			class="pointer-head"
+			width="24"
+			height="32"
+			viewBox="0 0 24 32"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="2"
+			focusable="false"
+		>
+			<path d="M0 16h22M8 2l14 14-14 14"></path>
+		</svg>
+	</span>
+</a>
+
+<style>
+	.row-link {
+		display: flex;
+		align-items: center;
+		gap: var(--space-4);
+		font-family: var(--font-display);
+		font-size: var(--row-link-size, var(--text-figure));
+		line-height: var(--row-link-leading, var(--leading-figure));
+		letter-spacing: var(--tracking-display);
+		color: var(--color-text);
+		text-decoration: none;
+		transition: color var(--duration-base) var(--ease-standard);
+	}
+
+	.text {
+		flex: none;
+	}
+
+	.pointer {
+		display: flex;
+		flex: var(--pointer-flex, 1 1 auto);
+		align-items: center;
+		transition: transform var(--duration-base) var(--ease-out-strong);
+	}
+
+	.pointer-line {
+		flex: 1 1 auto;
+		block-size: var(--rule-thick);
+		background-color: currentColor;
+	}
+
+	.pointer-head {
+		flex: none;
+		inline-size: var(--space-5);
+		block-size: var(--space-6);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.row-link:hover {
+			color: var(--color-accent);
+		}
+	}
+
+	/* The pointer moves on hover only where motion is welcome (D-053). */
+	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+		.row-link:hover .pointer {
+			transform: translateX(var(--pointer-nudge, var(--nudge)));
+		}
+	}
+
+	/* Drawn once, from the left, when the close enters (D-053). */
+	@media (prefers-reduced-motion: no-preference) {
+		:global(html.motion [data-reveal]:not(.is-in)) .pointer {
+			clip-path: inset(0 100% 0 0);
+		}
+
+		:global(html.motion [data-reveal].is-in) .pointer {
+			animation: pointer-draw var(--duration-draw) var(--ease-in-out-strong) backwards;
+		}
+	}
+
+	@keyframes pointer-draw {
+		from {
+			clip-path: inset(0 100% 0 0);
+		}
+
+		to {
+			clip-path: inset(0);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:global(html.motion [data-reveal]:not(.is-in)) .pointer {
+			opacity: 0;
+		}
+
+		:global(html.motion [data-reveal].is-in) .pointer {
+			animation: motion-fade var(--duration-base) var(--ease-standard) backwards;
+		}
+	}
+</style>

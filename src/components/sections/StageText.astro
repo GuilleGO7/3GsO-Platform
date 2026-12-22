@@ -1,0 +1,111 @@
+---
+/**
+ * The text of a stage (D-056): its name, its role and dates, what it was and
+ * what it taught, and a link to its project where there is one.
+ *
+ * `folded` is a stage of the list, whose name and dates are in the summary
+ * that opens it: here they show only while --title is not `none`, so they
+ * are on the page, and read, once.
+ */
+import type { CollectionEntry } from 'astro:content';
+import { getEntries } from 'astro:content';
+import AppIcon from '../AppIcon.astro';
+import { isPublished, work } from '../../data/nav';
+import { ui } from '../../data/ui';
+
+interface Props {
+	title: string;
+	role: string;
+	dates: string;
+	summary: string;
+	lesson: string;
+	/** Slugs of the projects it produced. */
+	related?: string[];
+	folded?: boolean;
+}
+
+const { title, role, dates, summary, lesson, related = [], folded = false } = Astro.props;
+const projects: CollectionEntry<'projects'>[] = (
+	await getEntries(related.map((id) => ({ collection: 'projects' as const, id })))
+).filter((project) => project && !project.data.draft);
+const icon = projects[0]?.data.icon;
+---
+
+<div class:list={['text', { folded }]}>
+	<h2 class="name">{icon && <AppIcon image={icon} />}{title}</h2>
+	<div class="facts">
+		<p class="role">{role}</p>
+		<p class="dates">{dates}</p>
+	</div>
+	<p class="summary">{summary}</p>
+	<p class="lesson"><em>{lesson}</em></p>
+	{
+		isPublished(work.href) &&
+			projects.map((project) => (
+				<a class="read" href={`${work.href}${project.id}/`}>
+					{ui.work.readCase}
+				</a>
+			))
+	}
+</div>
+
+<style>
+	/* Centred in one column, and in the cards of a fork at any width; a parent sets --text-align to start. */
+	.text {
+		display: flex;
+		flex-direction: column;
+		align-items: var(--text-items, center);
+		gap: var(--space-stack);
+		padding-inline: var(--text-inset, 0px);
+		text-align: var(--text-align, center);
+	}
+
+	.name {
+		display: flex;
+		align-items: center;
+		gap: var(--space-caption);
+		font-size: var(--name-size, var(--text-section));
+	}
+
+	.folded .name,
+	.folded .dates {
+		display: var(--title, none);
+	}
+
+	.role {
+		color: var(--color-text-muted);
+	}
+
+	.dates {
+		font-family: var(--font-mono);
+		font-size: var(--text-small);
+		line-height: var(--leading-small);
+		color: var(--color-text-muted);
+	}
+
+	.summary {
+		max-inline-size: var(--measure-bio);
+	}
+
+	.lesson {
+		font-family: var(--font-display);
+		font-size: var(--lesson-size, var(--text-item));
+		line-height: var(--leading-item);
+		letter-spacing: var(--tracking-heading);
+		text-wrap: balance;
+	}
+
+	.read {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: var(--target-min);
+		color: var(--color-text);
+		text-decoration-color: var(--color-accent);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.read:hover {
+			color: var(--color-accent);
+		}
+	}
+</style>

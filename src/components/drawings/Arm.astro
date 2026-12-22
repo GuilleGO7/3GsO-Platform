@@ -1,0 +1,91 @@
+---
+/**
+ * Robotic arm: it picks the block up on the left and sets it down on the
+ * right. Three joints turn together, and the block is drawn three times: where
+ * it starts, in the hand, and where it ends. Final angles mirror the first.
+ */
+import Drawing from './Drawing.astro';
+
+const turn = (degrees: number) => `--from: ${-degrees}deg; --to: ${degrees}deg`;
+---
+
+<Drawing label="A robotic arm picks up a red block on the left and sets it down on the right.">
+	<path d="M20 302H460"></path>
+	<path d="M196 302l12-62h64l12 62"></path>
+	<path d="M218 240v-36h44v36"></path>
+	<rect class="block first" x="72" y="272" width="36" height="30"></rect>
+	<rect class="block last" x="372" y="272" width="36" height="30"></rect>
+	<g transform="translate(240 196)">
+		<g class="joint" style={turn(70.9)}>
+			<path d="M-9 0V-118M9 0V-118"></path>
+			<circle class="paper" r="15"></circle>
+			<g transform="translate(0 -118)">
+				<g class="joint" style={turn(87.38)}>
+					<path d="M-6 0V-104M6 0V-104"></path>
+					<circle class="paper" r="12"></circle>
+					<g transform="translate(0 -104)">
+						<g class="joint" style={turn(-158.27)}>
+							<path d="M0 0v8M-20 8h40M-20 8v22M20 8v22"></path>
+							<rect class="block held" x="-18" y="16" width="36" height="30"></rect>
+							<circle class="paper" r="8"></circle>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</Drawing>
+
+<style>
+	.joint {
+		transform: rotate(var(--to));
+	}
+
+	.block {
+		fill: var(--color-chalk);
+	}
+
+	.first,
+	.held {
+		opacity: 0;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:global(html.motion) .joint {
+			animation: joint-turn calc(6 * var(--beat)) var(--ease-in-out-strong) calc(2 * var(--beat))
+				backwards;
+		}
+
+		:global(html.motion) .first {
+			animation: block-shown calc(2 * var(--beat));
+		}
+
+		:global(html.motion) .held {
+			animation: block-shown calc(6.5 * var(--beat)) calc(2 * var(--beat));
+		}
+
+		:global(html.motion) .last {
+			animation: block-hidden calc(8.5 * var(--beat));
+		}
+	}
+
+	@keyframes joint-turn {
+		from {
+			transform: rotate(var(--from));
+		}
+	}
+
+	@keyframes block-shown {
+		from,
+		to {
+			opacity: 1;
+		}
+	}
+
+	@keyframes block-hidden {
+		from,
+		to {
+			opacity: 0;
+		}
+	}
+</style>

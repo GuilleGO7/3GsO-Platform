@@ -1,0 +1,40 @@
+---
+/** Football Scouting App: a pitch whose centre circle holds the three sizes of a market. */
+import Drawing from './Drawing.astro';
+
+const ring = 'M283 120C252 93 177 107 180 163C183 222 288 227 300 166C303 121 264 98 246 103';
+---
+
+<Drawing
+	label="A football pitch whose centre circle holds the three sizes of a market, with the reachable one ringed."
+	chalk={[{ d: ring, at: 3, beats: 2.4 }]}
+>
+	<rect x="2" y="2" width="476" height="316"></rect>
+	<path class="hair" d="M240 3V14M240 306V317"></path>
+	<path d="M2 84H70V236H2M478 84H410V236H478"></path>
+	<circle class="ring" cx="240" cy="160" r="146"></circle>
+	<circle class="ring" cx="240" cy="160" r="98"></circle>
+	<circle class="ring" cx="240" cy="160" r="50"></circle>
+	<text class="mono muted" x="240" y="48">TAM</text>
+	<text class="mono muted" x="240" y="90">SAM</text>
+	<text class="mono" x="240" y="168">SOM</text>
+</Drawing>
+
+<style>
+	.ring {
+		transform-box: fill-box;
+		transform-origin: center;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:global(html.motion) .ring {
+			animation: ring-grow calc(2.4 * var(--beat)) var(--ease-out-strong) backwards;
+		}
+	}
+
+	@keyframes ring-grow {
+		from {
+			transform: scale(var(--pop-from));
+		}
+	}
+</style>

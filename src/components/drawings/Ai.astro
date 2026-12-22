@@ -1,0 +1,39 @@
+---
+/** AI: one question goes to three models; one answer is crossed out, and a person decides. */
+import Drawing from './Drawing.astro';
+
+const models = [
+	{ name: 'A', x: 76, kept: false },
+	{ name: 'B', x: 240, kept: true },
+	{ name: 'C', x: 404, kept: true },
+];
+const asked = (x: number) => `M240 52C240 92 ${x} 78 ${x} 118`;
+const answered = (x: number) => `M${x} 194C${x} 238 240 222 240 266`;
+---
+
+<Drawing
+	label="One question goes to several models; one answer is crossed out and the decision stays with a person."
+	chalk={[
+		{ d: 'M46 126L106 186', at: 5.5, beats: 1.6 },
+		{ d: 'M106 126L46 186', at: 7, beats: 1.6 },
+	]}
+>
+	{
+		models.map(({ name, x, kept }) => (
+			<>
+				<path d={asked(x)} />
+				<path class:list={{ hair: !kept }} d={answered(x)} />
+				<path class="run" d={asked(x)} pathLength="1" />
+				{kept && <path class="run" d={answered(x)} pathLength="1" style="--at: 2.8" />}
+				<circle cx={x} cy="156" r="38" />
+				<text class="mark" x={x} y="168">
+					{name}
+				</text>
+			</>
+		))
+	}
+	<rect class="paper" x="160" y="4" width="160" height="48"></rect>
+	<text x="240" y="36">One question</text>
+	<rect class="solid" x="160" y="266" width="160" height="48"></rect>
+	<text class="on-ink" x="240" y="298">My decision</text>
+</Drawing>

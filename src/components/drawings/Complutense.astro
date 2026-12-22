@@ -1,0 +1,41 @@
+---
+/** Complutense: a computer opened into its layers. They start stacked and separate. */
+import Drawing from './Drawing.astro';
+
+const layers = ['Hardware', 'Operating system', 'Networks', 'Software'];
+/* Each layer is 70 units above the one before. Closed, 14 units apart. */
+const top = (index: number) => 218 - 70 * index;
+const closed = (index: number) => -84 + 56 * index;
+---
+
+<Drawing label="A computer opened into its layers: hardware, operating system, networks and software.">
+	{
+		layers.map((layer, index) => (
+			<g class:list={['layer', { base: index === 0 }]} style={`--from: ${closed(index)}px`}>
+				<g transform={`translate(0 ${top(index)})`}>
+					<path class="paper" d="M240 0L420 46L240 92L60 46Z" />
+					<path d="M60 46v9L240 101L420 55v-9" />
+					<text x="240" y="54">{layer}</text>
+				</g>
+			</g>
+		))
+	}
+</Drawing>
+
+<style>
+	.base path {
+		stroke: var(--color-accent);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:global(html.motion) .layer {
+			animation: layer-open calc(4.4 * var(--beat)) var(--ease-in-out-strong) var(--beat) backwards;
+		}
+	}
+
+	@keyframes layer-open {
+		from {
+			transform: translateY(var(--from));
+		}
+	}
+</style>

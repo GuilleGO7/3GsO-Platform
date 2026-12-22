@@ -240,6 +240,47 @@
 	--radius-drawing-inner: 10px;
 
 	/* ---------------------------------------------------------------
+	 * The drawings of a stage (D-056)
+	 *
+	 * Each is 480 units wide. Lettering and strokes are in those units, so
+	 * they scale with the drawing; --letter-min is what keeps lettering at
+	 * 12px or more where the drawing is under 304px wide.
+	 * --------------------------------------------------------------- */
+
+	--letter-table: 19px;
+	--letter-text: 22px;
+	--letter-min: 24px;
+	--letter-serif: 30px;
+	--letter-mark: 36px;
+	--letter-score: 44px;
+	--letter-rank: 54px;
+	--letter-figure: 110px;
+	--stroke-drawing: 2px;
+	--stroke-drawing-rule: 1.5px;
+	--stroke-drawing-chalk: 4px;
+	/* A light that runs along a line, and the grey bars that stand for text. */
+	--stroke-drawing-wide: 6px;
+	--drawing-max: 520px;
+
+	/* ---------------------------------------------------------------
+	 * The map and the way of Journey (D-056)
+	 * --------------------------------------------------------------- */
+
+	/* The height the lanes of src/lib/journey.ts are laid out in. */
+	--map-height: 690px;
+	--map-lit: 6px;
+	--map-dash: 2px 6px;
+	/* The column the line runs down, and the height of a fork. */
+	--way-axis: 7rem;
+	--way-fork: 7.5rem;
+	--way-node: 18px;
+	--way-light: 5px;
+	--way-light-length: 4rem;
+	/* The icon of an app, in the size of the name beside it. */
+	--icon-size: 0.95em;
+	--icon-radius: 0.2em;
+
+	/* ---------------------------------------------------------------
 	 * Motion (D-048, D-053)
 	 *
 	 * Every entrance runs once per page load. Distances sit on the 4px
@@ -272,6 +313,13 @@
 	--delay-loop-tree: 2350ms;
 	--delay-loop-phone: 1200ms;
 	--tree-step: calc(var(--loop-tree) / 24);
+
+	/*
+	 * Journey's drawings (D-056): each plays once, in beats, and none lasts
+	 * ten of them. The light runs down one stretch of the way, once.
+	 */
+	--beat: 400ms;
+	--duration-light: 3500ms;
 
 	--stagger-word: 60ms;
 	--stagger-line: 90ms;

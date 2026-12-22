@@ -17,6 +17,7 @@ depth: full
 featured: true
 order: 1
 links: {}
+icon: ../../assets/images/pidio/pidio-icon.png
 cover: ../../assets/images/pidio/pidio-catapa-oscuro.jpg
 coverAlt: "Pidio's restaurant page for La Catapa in dark mode: under What do I order here, dish number one, Milhojas de foie rated 10, then Croquetas de jamon and boquerones en vinagre, both rated 9."
 coverCaption: Ranked by real ratings

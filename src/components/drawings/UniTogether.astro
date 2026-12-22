@@ -1,0 +1,43 @@
+---
+/** UniTogether: a usability test. The trace wanders, reaches the button from below, and presses it. */
+import Drawing from './Drawing.astro';
+
+const trace = 'M80 84C150 210 400 60 396 170C392 250 120 130 100 210C92 262 160 292 250 262';
+---
+
+<Drawing
+	label="A usability test: the red trace wanders over the screen before it finds the Sign up button."
+	chalk={[{ d: trace, at: 1, beats: 5 }]}
+>
+	<rect x="40" y="10" width="400" height="300"></rect>
+	<path d="M40 48H440"></path>
+	<circle cx="60" cy="29" r="4"></circle>
+	<circle cx="76" cy="29" r="4"></circle>
+	<circle cx="92" cy="29" r="4"></circle>
+	<text class="serif" x="240" y="96">Python workshop</text>
+	<path class="bar" d="M110 126H370M140 146H340"></path>
+	<g class="button">
+		<rect class="solid" x="170" y="222" width="140" height="48"></rect>
+		<text class="on-ink" x="240" y="253">Sign up</text>
+	</g>
+	<path class="paper" d="M246 258l0 30l8-7l6 13l7-3l-6-13l11-1z"></path>
+</Drawing>
+
+<style>
+	.button {
+		transform-box: fill-box;
+		transform-origin: center;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:global(html.motion) .button {
+			animation: button-press var(--beat) var(--ease-standard) calc(6 * var(--beat));
+		}
+	}
+
+	@keyframes button-press {
+		50% {
+			transform: scale(var(--press));
+		}
+	}
+</style>

@@ -1,0 +1,71 @@
+---
+/**
+ * The branch of the way that reaches one card (D-056), drawn by the card
+ * itself: from the centre line to the middle of its own top edge, or, for a
+ * merge, from the middle of its bottom edge back to the line. Its width is
+ * worked out from the card's, so both ends land at any page width.
+ */
+interface Props {
+	/** Where the card is from the centre line. */
+	side: 'before' | 'on' | 'after';
+	merge?: boolean;
+}
+
+const { side, merge = false } = Astro.props;
+const down = 'M0 0C0 60 100 40 100 100';
+const up = 'M100 0C100 60 0 40 0 100';
+const paths = { before: merge ? down : up, on: 'M50 0V100', after: merge ? up : down };
+---
+
+<svg
+	class:list={[side, { merge }]}
+	viewBox="0 0 100 100"
+	preserveAspectRatio="none"
+	aria-hidden="true"
+	focusable="false"
+>
+	<path d={paths[side]}></path>
+</svg>
+
+<style>
+	svg {
+		display: none;
+		position: absolute;
+		inset-block-start: 0;
+		inline-size: var(--fork-span);
+		max-inline-size: none;
+		block-size: var(--way-fork);
+		overflow: visible;
+		fill: none;
+		stroke: var(--color-text);
+		stroke-width: var(--rule-thick);
+		pointer-events: none;
+	}
+
+	path {
+		vector-effect: non-scaling-stroke;
+	}
+
+	.merge {
+		inset-block: auto 0;
+	}
+
+	.before {
+		inset-inline-start: 50%;
+	}
+
+	.on {
+		inset-inline-start: 0;
+		inline-size: 100%;
+	}
+
+	.after {
+		inset-inline-end: 50%;
+	}
+
+	@media (min-width: 900px) {
+		svg {
+			display: block;
+		}
+	}
+</style>

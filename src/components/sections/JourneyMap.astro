@@ -1,0 +1,228 @@
+---
+/**
+ * The map that opens /journey from --bp-md (D-056): each stage's line, drawn
+ * to scale from its dates (src/lib/journey.ts), and its name, which links to
+ * the stage below. Lines without an end reach the right edge, which is the
+ * month of the build, in the accent, with a point that means today.
+ *
+ * Every stage holds its own line, so hovering or focusing its name lights
+ * that line and dims the others with no script and no list of names.
+ *
+ * It takes the size of its parent, which leaves room for it.
+ */
+import type { CollectionEntry } from 'astro:content';
+import { story } from '../../data/journey';
+import { MAP, drawMap } from '../../lib/journey';
+
+interface Props {
+	/** In order of start date, which is also the order of the keyboard. */
+	stages: CollectionEntry<'journey'>[];
+}
+
+const { stages } = Astro.props;
+const { lines, years, trunk } = drawMap(
+	stages.map((stage) => stage.data),
+	new Date(),
+);
+const viewBox = `0 0 ${MAP.width} ${MAP.height}`;
+---
+
+<nav class="map" aria-label={story.map}>
+	<div class="years" aria-hidden="true">
+		<svg viewBox={viewBox} preserveAspectRatio="none" focusable="false">
+			{years.map(({ at, first }) => !first && <path d={`M${at} ${trunk}V${MAP.height}`} />)}
+		</svg>
+		{
+			years.map(({ year, x, first }) => (
+				<span class:list={['year', { first }]} style={`--x: ${x}`}>
+					{year}
+				</span>
+			))
+		}
+	</div>
+	<ol>
+		{
+			stages.map((stage, index) => {
+				const { line, gap, x, y, open } = lines[index];
+				return (
+					<li class:list={{ open }} style={`--x: ${x}; --y: ${y}`}>
+						<a href={`#${stage.id}`}>{stage.data.title}</a>
+						<svg viewBox={viewBox} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+							{gap && <path class="gap" d={gap} />}
+							<path class="line" d={line} />
+						</svg>
+						{open && <span class="today" aria-hidden="true" />}
+					</li>
+				);
+			})
+		}
+	</ol>
+</nav>
+
+<style>
+	.map {
+		display: none;
+	}
+
+	@media (min-width: 900px) {
+		.map {
+			display: block;
+			position: relative;
+			block-size: var(--map-height);
+			border-block-end: var(--rule-thin) solid var(--color-rule);
+			/* It lies over the heading; only its names take the pointer. */
+			pointer-events: none;
+		}
+	}
+
+	ol {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	svg {
+		position: absolute;
+		inset: 0;
+		inline-size: 100%;
+		block-size: 100%;
+		overflow: visible;
+		fill: none;
+		stroke: var(--color-text);
+		stroke-width: var(--rule-thick);
+	}
+
+	/* The drawing is stretched to the width; its lines are not. */
+	path {
+		vector-effect: non-scaling-stroke;
+		transition:
+			opacity var(--duration-base) var(--ease-standard),
+			stroke var(--duration-base) var(--ease-standard),
+			stroke-width var(--duration-base) var(--ease-standard);
+	}
+
+	.years svg {
+		stroke: var(--color-rule);
+		stroke-width: var(--rule-thin);
+	}
+
+	.year {
+		position: absolute;
+		inset-block-end: var(--space-2);
+		inset-inline-start: var(--x);
+		padding-inline-start: var(--space-2);
+		font-family: var(--font-mono);
+		font-size: var(--text-small);
+		line-height: var(--leading-small);
+		color: var(--color-text-muted);
+	}
+
+	.first {
+		padding-inline-start: 0;
+	}
+
+	.gap {
+		stroke-dasharray: var(--map-dash);
+	}
+
+	.open .line {
+		stroke: var(--color-accent);
+	}
+
+	/* A name stands on its line, at the month the stage starts. */
+	a {
+		position: absolute;
+		inset-block-end: calc(100% - var(--y) + var(--space-1));
+		inset-inline-start: var(--x);
+		display: flex;
+		align-items: flex-end;
+		min-block-size: var(--target-min);
+		min-inline-size: var(--target-min);
+		font-family: var(--font-display);
+		font-size: var(--text-lead);
+		line-height: var(--leading-nav);
+		white-space: nowrap;
+		color: var(--color-text);
+		text-decoration: none;
+		pointer-events: auto;
+	}
+
+	/* One that goes on is named at today, where its line ends. */
+	.open a {
+		/* Clear of the point under it. */
+		inset-block-end: calc(100% - var(--y) + var(--space-3));
+		inset-inline: auto 0;
+		justify-content: flex-end;
+	}
+
+	.today {
+		position: absolute;
+		inset-block-start: var(--y);
+		inset-inline-end: 0;
+		inline-size: var(--tree-node);
+		block-size: var(--tree-node);
+		border-radius: 50%;
+		background-color: var(--color-accent);
+		translate: 0 -50%;
+	}
+
+	/* ---------------------------------------------------------------
+	 * One stage lit, the others dimmed
+	 * --------------------------------------------------------------- */
+
+	ol:has(a:focus-visible) li:not(:has(a:focus-visible)) path {
+		opacity: var(--tree-dim);
+	}
+
+	a:focus-visible + svg .line {
+		stroke: var(--color-accent);
+		stroke-width: var(--map-lit);
+	}
+
+	a:focus-visible {
+		color: var(--color-accent);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		ol:has(a:hover) li:not(:has(a:hover)) path {
+			opacity: var(--tree-dim);
+		}
+
+		a:hover + svg .line {
+			opacity: 1;
+			stroke: var(--color-accent);
+			stroke-width: var(--map-lit);
+		}
+
+		a:hover {
+			color: var(--color-accent);
+		}
+	}
+
+	/* Once, on load: a ring leaves the points of today. */
+	.today::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		background-color: var(--color-accent);
+		opacity: 0;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:global(html.motion) .today::before {
+			animation: today-ring var(--duration-count) var(--ease-out-strong) var(--duration-entrance);
+		}
+	}
+
+	@keyframes today-ring {
+		from {
+			opacity: 0.5;
+		}
+
+		to {
+			opacity: 0;
+			transform: scale(3);
+		}
+	}
+</style>

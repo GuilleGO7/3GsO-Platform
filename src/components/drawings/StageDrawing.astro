@@ -1,0 +1,32 @@
+---
+/** The drawing of a stage, by the name its entry gives it (src/lib/journey.ts). */
+import type { StageDrawing } from '../../lib/journey';
+import Accenture from './Accenture.astro';
+import Ai from './Ai.astro';
+import Arm from './Arm.astro';
+import Complutense from './Complutense.astro';
+import Deloitte from './Deloitte.astro';
+import Football from './Football.astro';
+import Milano from './Milano.astro';
+import Pidio from './Pidio.astro';
+import UniTogether from './UniTogether.astro';
+
+interface Props {
+	name: StageDrawing;
+}
+
+const drawings = {
+	complutense: Complutense,
+	milano: Milano,
+	football: Football,
+	arm: Arm,
+	unitogether: UniTogether,
+	accenture: Accenture,
+	deloitte: Deloitte,
+	pidio: Pidio,
+	ai: Ai,
+} satisfies Record<StageDrawing, unknown>;
+const Drawing = drawings[Astro.props.name];
+---
+
+<Drawing />

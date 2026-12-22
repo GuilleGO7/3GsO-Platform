@@ -1,0 +1,24 @@
+---
+/** A stage's drawing in its thin frame, centred (D-056). */
+import type { StageDrawing as Name } from '../../lib/journey';
+import StageDrawing from './StageDrawing.astro';
+
+interface Props {
+	name: Name;
+}
+---
+
+<div class="frame">
+	<StageDrawing name={Astro.props.name} />
+</div>
+
+<style>
+	.frame {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		inline-size: 100%;
+		padding: var(--frame-padding, var(--space-4));
+		border: var(--rule-thin) solid var(--color-rule);
+	}
+</style>

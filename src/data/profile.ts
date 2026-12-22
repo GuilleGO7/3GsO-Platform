@@ -1,10 +1,7 @@
 /**
- * Identity copy: the single source for who Guillermo is, across Home and
- * Journey (docs/08_Project_Structure.md, D-007).
- *
- * The long bio is not here yet. docs/08 lists it as part of this singleton;
- * it arrives with Journey in Phase 4, written for that page rather than in
- * advance of it.
+ * Identity copy: the single source for who Guillermo is
+ * (docs/08_Project_Structure.md, D-007). Journey opens with its own heading
+ * and lead, in journey.ts (D-056).
  */
 export interface Profile {
 	name: string;

@@ -1,0 +1,65 @@
+---
+/**
+ * Deloitte: a responsibility matrix, one owner (A) in each row. The owner of
+ * the third row is missing: the chalk rings the gap, and then it is filled.
+ */
+import Drawing from './Drawing.astro';
+
+const roles = ['Board', 'CISO', 'Risk', 'IT'];
+const rows = [
+	{ decision: 'Set the policy', owners: 'ARCI' },
+	{ decision: 'Find the gaps', owners: 'IARC' },
+	{ decision: 'Close the gaps', owners: 'ICAR' },
+	{ decision: 'Report back', owners: 'ARCI' },
+];
+const column = (index: number) => 221 + 74 * index;
+const isMissing = (row: number, owner: string) => row === 2 && owner === 'A';
+const ring = 'M391 194C375 181 336 187 338 214C340 243 394 245 400 216C402 194 381 183 372 185';
+---
+
+<Drawing
+	label="A responsibility matrix: four decisions, four roles, and one owner in each row. The missing owner is found and filled in."
+	chalk={[{ d: ring, at: 4, beats: 2.4 }]}
+>
+	{
+		roles.map((role, index) => (
+			<text class="table muted" x={column(index)} y="30">
+				{role}
+			</text>
+		))
+	}
+	<path d="M1 48H479"></path>
+	{
+		rows.map(({ decision, owners }, row) => (
+			<g transform={`translate(0 ${66 * row})`}>
+				<text class="table start" x="2" y="89">
+					{decision}
+				</text>
+				{[...owners].map((owner, index) => (
+					<text
+						class:list={['mark', 'cell', { accent: owner === 'A', missing: isMissing(row, owner) }]}
+						x={column(index)}
+						y="93"
+						style={`--i: ${row * owners.length + index}`}
+					>
+						{owner}
+					</text>
+				))}
+				<path class="hair" d="M1 114H479" />
+			</g>
+		))
+	}
+</Drawing>
+
+<style>
+	@media (prefers-reduced-motion: no-preference) {
+		:global(html.motion) .cell {
+			animation: motion-fade var(--duration-slow) var(--ease-standard)
+				calc(var(--i) * var(--stagger-word)) backwards;
+		}
+
+		:global(html.motion) .missing {
+			animation-delay: calc(6.6 * var(--beat));
+		}
+	}
+</style>

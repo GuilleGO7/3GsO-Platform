@@ -1,0 +1,38 @@
+---
+/** Accenture: a request leaves the bank app, reaches both databases, and is confirmed. */
+import Drawing from './Drawing.astro';
+
+const lines = [
+	{ d: 'M128 160H188', at: 0 },
+	{ d: 'M292 140C326 140 326 88 352 88', at: 2.4 },
+	{ d: 'M292 180C326 180 326 236 352 236', at: 3.8 },
+];
+const databases = [
+	{ name: 'Oracle', y: 48 },
+	{ name: 'MongoDB', y: 196 },
+];
+---
+
+<Drawing
+	label="A request leaves the bank app, passes through a Java service, reaches two databases and comes back confirmed."
+	chalk={[{ d: 'M50 92L62 106L86 74', at: 6.2, beats: 1.6 }]}
+>
+	{lines.map(({ d }) => <path d={d} />)}
+	{lines.map(({ d, at }) => <path class="run" d={d} pathLength="1" style={`--at: ${at}`} />)}
+	<rect class="paper" x="8" y="126" width="120" height="68"></rect>
+	<text x="68" y="168">Bank app</text>
+	<rect class="paper" x="188" y="106" width="104" height="108"></rect>
+	<text class="serif" x="240" y="154">Java</text>
+	<text class="muted" x="240" y="184">service</text>
+	{
+		databases.map(({ name, y }) => (
+			<g transform={`translate(0 ${y})`}>
+				<path class="paper" d="M352 0v66c0 9 27 16 60 16s60-7 60-16v-66" />
+				<ellipse class="paper" cx="412" cy="0" rx="60" ry="14" />
+				<text x="412" y="49">
+					{name}
+				</text>
+			</g>
+		))
+	}
+</Drawing>

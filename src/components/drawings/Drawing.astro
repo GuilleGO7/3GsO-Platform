@@ -1,0 +1,327 @@
+---
+/**
+ * The shell of a stage's drawing (D-056): ink lines, and red chalk under
+ * them. Each drawing is a component of its own that passes its ink as the
+ * slot, its chalk as paths and its accessible name as `label`; the lettering
+ * inside is part of the picture, so the whole is one image to a screen reader.
+ *
+ * Three layers. The chalk is static, because redrawing its filter drops
+ * frames in WebKit; over it, the same strokes in the paper's colour withdraw
+ * along their paths, so the chalk appears to be drawn (D-053); the ink goes
+ * on top, so the cover never hides it.
+ *
+ * With motion, a drawing plays once when half of it is on screen, and again
+ * on hover or tap. Its moments are counted in --beat. Without motion, or
+ * once it has played, every element is in its final state.
+ *
+ * Lettering is in the drawing's own units, so it shrinks with it: below
+ * 304px --letter-min takes over, which keeps it at 12px or more on screen.
+ *
+ * Classes for the slot: text, table, serif, mark, score, rank, numeral and
+ * mono set the lettering, muted and accent its colour; hair is a thin rule,
+ * run a light along a line, from --at, in beats.
+ */
+import ChalkFilter from '../ChalkFilter.astro';
+import { chalkId, chalkRegion } from '../../lib/chalk';
+
+interface Props {
+	/** The drawing's accessible name. */
+	label: string;
+	width?: number;
+	height?: number;
+	/** Chalk strokes in drawing units: M, L and C only, with commas or spaces. */
+	chalk?: {
+		d: string;
+		/** When it starts and how long it takes, in beats. */
+		at: number;
+		beats: number;
+	}[];
+}
+
+const { label, width = 480, height = 320, chalk = [] } = Astro.props;
+const viewBox = `0 0 ${width} ${height}`;
+
+/*
+ * The filter's values are in the source pixels of a screenshot, 1170 to the
+ * 320 of a phone (ChalkFilter.astro), and a drawing's unit is about one CSS
+ * pixel. So the path is enlarged to that scale and the group reduced by it.
+ */
+const SCALE = 1170 / 320;
+const enlarge = (d: string) =>
+	d.replace(/-?\d+(?:\.\d+)?/g, (n) => String(Math.round(Number(n) * SCALE * 10) / 10));
+const strokes = chalk.map(({ d, at, beats }) => {
+	const path = enlarge(d);
+	return { d, path, id: chalkId('drawing', path), region: chalkRegion(path), at, beats };
+});
+---
+
+<div class="drawing" role="img" aria-label={label} data-drawing>
+	{
+		strokes.length > 0 && (
+			<>
+				<svg class="chalk" viewBox={viewBox} aria-hidden="true" focusable="false">
+					<defs>
+						{strokes.map(({ id, region }) => (
+							<ChalkFilter id={id} {...region} />
+						))}
+					</defs>
+					{strokes.map(({ id, path }) => (
+						<g transform={`scale(${1 / SCALE})`} filter={`url(#${id})`}>
+							<path d={path} />
+						</g>
+					))}
+				</svg>
+				<svg class="cover" viewBox={viewBox} aria-hidden="true" focusable="false">
+					{strokes.map(({ d, at, beats }) => (
+						<path d={d} pathLength="1" style={`--at: ${at}; --beats: ${beats}`} />
+					))}
+				</svg>
+			</>
+		)
+	}
+	<svg class="ink" viewBox={viewBox} aria-hidden="true" focusable="false">
+		<slot />
+	</svg>
+</div>
+
+<script>
+	/*
+	 * Plays each drawing once, when half of it is on screen, and again on
+	 * hover, with a mouse, or on tap. One that is still playing is left to
+	 * finish. Without the motion gate of BaseLayout nothing is animated, so
+	 * there is nothing to do.
+	 */
+	const drawings = document.querySelectorAll('[data-drawing]');
+	if (document.documentElement.classList.contains('motion')) {
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const { isIntersecting, target } of entries) {
+					if (!isIntersecting) continue;
+					target.classList.add('is-in');
+					observer.unobserve(target);
+				}
+			},
+			{ threshold: 0.5 },
+		);
+		const replay = (drawing: Element) => {
+			if (!drawing.classList.contains('is-in')) return;
+			const playing = drawing
+				.getAnimations({ subtree: true })
+				.some((animation) => animation.playState !== 'finished');
+			if (playing) return;
+			drawing.classList.add('is-reset');
+			/* Reading a style applies the reset, so removing it starts the animations again. */
+			drawing.querySelectorAll('*').forEach((el) => getComputedStyle(el).animationName);
+			drawing.classList.remove('is-reset');
+		};
+		for (const drawing of drawings) {
+			observer.observe(drawing);
+			drawing.addEventListener('pointerenter', (event) => {
+				if ((event as PointerEvent).pointerType === 'mouse') replay(drawing);
+			});
+			drawing.addEventListener('click', () => replay(drawing));
+		}
+	}
+</script>
+
+<style>
+	.drawing {
+		position: relative;
+		inline-size: 100%;
+		max-inline-size: var(--drawing-max);
+		container-type: inline-size;
+	}
+
+	svg {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+		overflow: visible;
+		fill: none;
+		stroke: var(--color-text);
+		stroke-width: var(--stroke-drawing);
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.chalk,
+	.cover {
+		position: absolute;
+		inset: 0;
+	}
+
+	.chalk {
+		stroke: var(--color-chalk);
+		stroke-width: calc(var(--stroke-drawing-chalk) * 1170 / 320);
+	}
+
+	.cover {
+		display: none;
+		stroke: var(--color-bg);
+		stroke-width: calc(3 * var(--stroke-drawing-chalk));
+	}
+
+	/* A gap longer than the dash, so no end cap shows once it has withdrawn. */
+	.cover path {
+		stroke-dasharray: 1 2;
+		stroke-dashoffset: -1.5;
+	}
+
+	.ink {
+		position: relative;
+	}
+
+	@media (forced-colors: active) {
+		.cover {
+			stroke: Canvas;
+		}
+	}
+
+	/* ---------------------------------------------------------------
+	 * The ink's vocabulary
+	 * --------------------------------------------------------------- */
+
+	.ink :global(text) {
+		fill: var(--color-text);
+		stroke: none;
+		text-anchor: middle;
+		font-family: var(--font-body);
+		font-size: var(--letter-text);
+	}
+
+	.ink :global(.start) {
+		text-anchor: start;
+	}
+
+	.ink :global(.table) {
+		font-size: var(--letter-table);
+	}
+
+	.ink :global(.mono) {
+		font-family: var(--font-mono);
+	}
+
+	.ink :global(:is(.serif, .mark, .score, .rank, .numeral)) {
+		font-family: var(--font-display);
+	}
+
+	.ink :global(.serif) {
+		font-size: var(--letter-serif);
+	}
+
+	.ink :global(.mark) {
+		font-size: var(--letter-mark);
+	}
+
+	.ink :global(.score) {
+		font-size: var(--letter-score);
+	}
+
+	.ink :global(.rank) {
+		font-size: var(--letter-rank);
+	}
+
+	.ink :global(.numeral) {
+		font-size: var(--letter-figure);
+	}
+
+	@container (max-width: 303px) {
+		.ink :global(text:not(.serif, .mark, .score, .rank, .numeral)) {
+			font-size: var(--letter-min);
+		}
+	}
+
+	.ink :global(.muted) {
+		fill: var(--color-text-muted);
+	}
+
+	.ink :global(.accent) {
+		fill: var(--color-accent);
+	}
+
+	.ink :global(.on-ink) {
+		fill: var(--color-bg);
+	}
+
+	.ink :global(.solid) {
+		fill: var(--color-text);
+	}
+
+	.ink :global(.paper) {
+		fill: var(--color-bg);
+	}
+
+	.ink :global(.hair) {
+		stroke: var(--color-rule);
+		stroke-width: var(--stroke-drawing-rule);
+	}
+
+	/* The grey bars that stand for text. */
+	.ink :global(.bar) {
+		stroke: var(--color-rule);
+		stroke-width: var(--stroke-drawing-wide);
+	}
+
+	.ink :global(.run) {
+		opacity: 0;
+		stroke: var(--color-chalk);
+		stroke-width: var(--stroke-drawing-wide);
+		stroke-dasharray: 0.2 2;
+	}
+
+	/* ---------------------------------------------------------------
+	 * Motion (D-053, D-056)
+	 * --------------------------------------------------------------- */
+
+	@media (prefers-reduced-motion: no-preference) {
+		/* Layers of their own, so neither redraws the chalk. */
+		:global(html.motion) .cover {
+			display: block;
+			will-change: transform;
+		}
+
+		:global(html.motion) .ink {
+			will-change: transform;
+		}
+
+		:global(html.motion) .cover path {
+			animation: drawing-uncover calc(var(--beats) * var(--beat)) var(--ease-in-out-strong)
+				calc(var(--at) * var(--beat)) backwards;
+		}
+
+		:global(html.motion) .ink :global(.run) {
+			animation: drawing-run calc(2.4 * var(--beat)) linear calc(var(--at, 0) * var(--beat));
+		}
+
+		/* Held at its first frame until it is on screen; !important, since each drawing sets its own animations. */
+		:global(html.motion) .drawing:not(.is-in) :global(*) {
+			animation-play-state: paused !important;
+		}
+
+		:global(html.motion) .drawing.is-reset :global(*) {
+			animation: none !important;
+		}
+	}
+
+	@keyframes drawing-uncover {
+		from {
+			stroke-dashoffset: 0;
+		}
+
+		to {
+			stroke-dashoffset: -1;
+		}
+	}
+
+	@keyframes drawing-run {
+		from {
+			opacity: 1;
+			stroke-dashoffset: 0.2;
+		}
+
+		to {
+			opacity: 1;
+			stroke-dashoffset: -1;
+		}
+	}
+</style>

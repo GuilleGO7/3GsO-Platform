@@ -16,3 +16,16 @@ export const chalkId = (kind: string, path: string) => {
 	}
 	return `chalk-${kind}-${(h >>> 0).toString(36)}`;
 };
+
+/**
+ * A chalk filter's region: the box around every point of an absolute path of
+ * M, L and C, control points included, and PAD on each side of it.
+ */
+export const chalkRegion = (path: string) => {
+	const numbers = path.match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? [];
+	const xs = numbers.filter((_, i) => i % 2 === 0);
+	const ys = numbers.filter((_, i) => i % 2 === 1);
+	const x = Math.min(...xs) - PAD;
+	const y = Math.min(...ys) - PAD;
+	return { x, y, width: Math.max(...xs) + PAD - x, height: Math.max(...ys) + PAD - y };
+};

@@ -1,0 +1,25 @@
+---
+/**
+ * A product's icon beside its name (D-056), sized by the name. Decorative:
+ * the name says what it is.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+	image: ImageMetadata;
+}
+
+const { image } = Astro.props;
+---
+
+<Image class="icon" src={image} alt="" width={56} densities={[1, 2, 3]} />
+
+<style>
+	.icon {
+		flex: none;
+		inline-size: var(--icon-size);
+		block-size: var(--icon-size);
+		border-radius: var(--icon-radius);
+	}
+</style>

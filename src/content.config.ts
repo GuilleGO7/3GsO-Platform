@@ -7,12 +7,13 @@
  *
  * Astro 7 requires an explicit loader per collection (D-031). A collection
  * whose directory is empty or absent builds with a warning, not an error
- * (measured 2026-11-28), so `thinking/` and `journey/` are created with their
- * first entry rather than in advance (D-021).
+ * (measured 2026-11-28), so `thinking/` is created with its first entry
+ * rather than in advance (D-021).
  */
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { stageDrawings } from './lib/journey';
 
 /**
  * A string with one emphasised fragment, set in italic: a headline, a
@@ -66,6 +67,8 @@ const projects = defineCollection({
 				repo: z.url().optional(),
 				doc: z.url().optional(),
 			}),
+			/** The product's own icon, beside its name on /journey and /work. */
+			icon: image().optional(),
 			cover: image(),
 			coverAlt: z.string(),
 			coverCaption: z.string(),
@@ -227,19 +230,41 @@ const thinking = defineCollection({
 	}),
 });
 
+/*
+ * A stage of /journey (D-056). The map's lines and the dates on show are both
+ * derived from `start` and `end` (src/lib/journey.ts), so neither is typed by
+ * hand. Dates are months: the day is always the 1st, and `end` is the last
+ * month included.
+ */
 const journey = defineCollection({
 	loader: glob({ pattern: '**/*.md', base: './src/content/journey' }),
-	schema: z.object({
-		title: z.string(),
-		kind: z.enum(['education', 'experience', 'project', 'milestone', 'turning-point']),
-		organization: z.string().optional(),
-		start: z.coerce.date(),
-		end: z.coerce.date().optional(),
-		summary: z.string(),
-		order: z.number(),
-		/** Project slugs: the filenames in src/content/projects/. */
-		relatedProjects: z.array(z.string()),
-	}),
+	schema: z
+		.object({
+			title: z.string(),
+			kind: z.enum(['education', 'experience', 'project', 'milestone', 'turning-point']),
+			role: z.string(),
+			start: z.coerce.date(),
+			/** Absent while the stage goes on: its line then reaches today. */
+			end: z.coerce.date().optional(),
+			/** How the dates are shown. The map always uses the months. */
+			precision: z.enum(['month', 'year']).default('month'),
+			summary: z.string(),
+			lesson: z.string(),
+			/** The drawing beside it (src/components/drawings/). */
+			drawing: z.enum(stageDrawings),
+			/**
+			 * Its line's lane on the map: 0 is the trunk, positive lanes run
+			 * above it and negative ones branch from it, downwards.
+			 */
+			lane: z.number().int(),
+			/** On the way: a stretch of the line, a branch of the fork, or its end. */
+			place: z.enum(['way', 'fork', 'close']),
+			/** Project slugs: the filenames in src/content/projects/. */
+			relatedProjects: z.array(z.string()),
+		})
+		.refine((stage) => !stage.end || stage.end >= stage.start, {
+			message: '`end` must not come before `start`',
+		}),
 });
 
 export const collections = { projects, thinking, journey };
