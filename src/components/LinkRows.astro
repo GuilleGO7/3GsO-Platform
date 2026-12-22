@@ -1,7 +1,7 @@
 ---
 /**
  * A list of links as ruled rows, one per line, each with an arrow: the ways
- * out of the 404 page and the ways to reach Guillermo on /connect.
+ * out of the 404 page. The rows run from margin to margin (D-057).
  */
 interface Props {
 	items: readonly { label: string; href: string }[];
@@ -27,7 +27,6 @@ const { items } = Astro.props;
 
 <style>
 	.link-rows {
-		max-width: var(--width-reading);
 		margin: 0;
 		padding: 0;
 		list-style: none;
