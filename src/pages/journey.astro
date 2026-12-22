@@ -115,12 +115,19 @@ const [before, after] = text.split(em);
 
 		.intro {
 			max-inline-size: 72%;
-			padding-block: var(--space-8) 0;
+			/* Up to --bp-lg the heading takes three lines: the lead keeps clear of the map's names. */
+			padding-block: var(--space-6) 0;
 			text-align: start;
 		}
 
 		.lead {
 			margin-inline: 0;
+		}
+	}
+
+	@media (min-width: 1200px) {
+		.intro {
+			padding-block-start: var(--space-8);
 		}
 	}
 </style>
