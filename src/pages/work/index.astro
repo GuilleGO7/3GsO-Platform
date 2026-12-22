@@ -1,7 +1,8 @@
 ---
 /**
  * /work (D-057): the index of projects as equal halves under a centred
- * title, each with its drawing, and a last row towards /journey. Below --bp-md they stack.
+ * title, each with its drawing and a link to its page, and a last row
+ * towards /journey. Below --bp-md they stack.
  */
 import { getCollection } from 'astro:content';
 import AppIcon from '../../components/AppIcon.astro';
@@ -22,7 +23,7 @@ const halves = projects.map(({ id, data }) => ({
 	drawing: data.drawing,
 	headline: data.depth === 'brief' ? { text: data.headline.text } : data.headline,
 	note: data.note,
-	href: data.depth === 'brief' ? undefined : `${work.href}${id}/`,
+	href: `${work.href}${id}/`,
 }));
 ---
 
@@ -43,11 +44,9 @@ const halves = projects.map(({ id, data }) => ({
 							<Emphasis {...headline} />
 						</p>
 						<p class="note">{note}</p>
-						{href && (
-							<a class="read" href={href}>
-								{ui.work.readCase}
-							</a>
-						)}
+						<a class="read" href={href}>
+							{ui.work.readCase}
+						</a>
 					</li>
 				))
 			}

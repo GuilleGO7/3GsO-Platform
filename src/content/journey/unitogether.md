@@ -9,5 +9,5 @@ lesson: It isn’t finished until you watch someone use it.
 drawing: unitogether
 lane: -1
 place: fork
-relatedProjects: []
+relatedProjects: [unitogether]
 ---

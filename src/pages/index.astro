@@ -142,6 +142,11 @@ const isTrunk = (word: string) => word === profile.sentenceEmphasis;
 					<h3>{thesis.data.title}</h3>
 					<p class="text">{unitogether.text}</p>
 					<p class="label">{unitogether.label}</p>
+					<p class="case">
+						<a class="read" href={`${work.href}${thesis.id}/`}>
+							{ui.work.readCase} <span aria-hidden="true">&rarr;</span>
+						</a>
+					</p>
 				</div>
 				<UniTogetherCards />
 			</section>
@@ -350,6 +355,11 @@ const isTrunk = (word: string) => word === profile.sentenceEmphasis;
 		margin-block-end: var(--space-7);
 	}
 
+	/* The gap of the row already separates it. */
+	.intro .read {
+		margin-block-start: 0;
+	}
+
 	/* Centred over the cards while they stack. */
 	@media (max-width: 899px) {
 		.intro {
@@ -455,6 +465,10 @@ const isTrunk = (word: string) => word === profile.sentenceEmphasis;
 		.intro .text {
 			grid-column: 2;
 			grid-row: 1 / span 2;
+		}
+
+		.intro .case {
+			grid-column: 2;
 		}
 	}
 
