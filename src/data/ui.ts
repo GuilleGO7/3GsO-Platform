@@ -41,6 +41,8 @@ export const ui = {
 	work: {
 		description: 'Projects by Guillermo Guzmán González Ortiz: Pidio and UniTogether.',
 		readCase: 'Read the case',
+		/** The closing row, to /journey (D-057). */
+		close: { text: 'The journey behind it', em: 'journey' },
 	},
 	connect: {
 		description:

@@ -69,6 +69,9 @@ const projects = defineCollection({
 			}),
 			/** The product's own icon, beside its name on /journey and /work. */
 			icon: image().optional(),
+			/** On /work: the drawing over its name, and the line under its headline. */
+			drawing: z.enum(stageDrawings).optional(),
+			note: z.string(),
 			cover: image(),
 			coverAlt: z.string(),
 			coverCaption: z.string(),

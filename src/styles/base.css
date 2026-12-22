@@ -210,6 +210,14 @@ a {
 	padding-inline: var(--page-margin);
 }
 
+/* The one-word title of /work and /connect, centred (D-057). */
+.page-title {
+	font-size: var(--text-hero);
+	line-height: var(--leading-hero);
+	letter-spacing: var(--tracking-hero);
+	text-align: center;
+}
+
 /* ---------------------------------------------------------------
  * Media
  * --------------------------------------------------------------- */
