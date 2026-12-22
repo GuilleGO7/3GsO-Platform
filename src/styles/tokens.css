@@ -54,6 +54,8 @@
 	 * --------------------------------------------------------------- */
 
 	--font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+	/* The same, holding its width while it loads: base.css. */
+	--font-display-held: 'Instrument Serif', 'Instrument Serif Fallback', var(--font-display);
 	--font-body: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
 	--font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
@@ -126,6 +128,8 @@
 	--measure-lead: 42ch;
 	--measure-bio: 52ch;
 	--measure-project: 26ch;
+	/* A project's title where it is centred over the whole width (D-058). */
+	--measure-title: 12.5em;
 	--measure-reason: 44ch;
 	--width-reading: 68ch;
 
@@ -263,6 +267,8 @@
 	--letter-score: 44px;
 	--letter-rank: 54px;
 	--letter-figure: 110px;
+	/* The letters that grew, in what UniTogether's test showed (D-058). */
+	--letter-grown: 130px;
 	--stroke-drawing: 2px;
 	--stroke-drawing-rule: 1.5px;
 	--stroke-drawing-chalk: 4px;
@@ -271,6 +277,19 @@
 	--drawing-max: 520px;
 	/* The page of the CV on /connect (D-057). */
 	--cv-width: 220px;
+
+	/* ---------------------------------------------------------------
+	 * The playable test of UniTogether (D-058): three drawn screens with
+	 * real controls, each under its numbered point
+	 * --------------------------------------------------------------- */
+
+	--test-node: 44px;
+	/* A screen's least height, and the most it takes where they stack. */
+	--test-screen: 384px;
+	--test-width: 460px;
+	--letter-average: 92px;
+	--switch-width: 60px;
+	--switch-height: 34px;
 
 	/* ---------------------------------------------------------------
 	 * The map and the way of Journey (D-056)

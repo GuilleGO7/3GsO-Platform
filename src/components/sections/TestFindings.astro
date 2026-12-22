@@ -1,0 +1,97 @@
+---
+/**
+ * What a usability test showed (D-058): two halves from margin to margin,
+ * each a drawing over its finding. Below --bp-md they stack.
+ */
+import type { CollectionEntry } from 'astro:content';
+import Emphasis from '../Emphasis.astro';
+import BrokenPage from '../drawings/BrokenPage.astro';
+import LargeType from '../drawings/LargeType.astro';
+
+type Brief = Extract<CollectionEntry<'projects'>['data'], { depth: 'brief' }>;
+type Props = NonNullable<Brief['test']>['findings'];
+
+const { heading, lead, items } = Astro.props;
+const drawings = { 'large-type': LargeType, 'broken-page': BrokenPage };
+---
+
+<section class="findings" aria-labelledby="findings-heading">
+	<h2 id="findings-heading"><Emphasis {...heading} /></h2>
+	<p class="section-lead">{lead}</p>
+	<ul class="halves">
+		{
+			items.map(({ drawing, title, text }) => {
+				const Drawing = drawings[drawing];
+				return (
+					<li>
+						<Drawing />
+						<h3>{title}</h3>
+						<p>{text}</p>
+					</li>
+				);
+			})
+		}
+	</ul>
+</section>
+
+<style>
+	.findings {
+		margin-block-start: var(--space-section);
+		text-align: center;
+	}
+
+	.section-lead {
+		max-inline-size: var(--measure-lead);
+		margin-block-start: var(--space-5);
+		margin-inline: auto;
+		font-size: var(--text-lead);
+		line-height: var(--leading-lead);
+		text-wrap: balance;
+	}
+
+	.halves {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		margin-block-start: var(--space-7);
+		padding: 0;
+		list-style: none;
+		border-block-start: var(--rule-thick) solid var(--color-text);
+		border-block-end: var(--rule-thin) solid var(--color-rule);
+	}
+
+	li {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		padding-block: var(--space-row-end) var(--space-7);
+	}
+
+	li + li {
+		border-block-start: var(--rule-thin) solid var(--color-rule);
+	}
+
+	h3 {
+		margin-block-start: var(--space-5);
+	}
+
+	li p {
+		max-inline-size: var(--measure-lead);
+		margin-block-start: var(--space-3);
+		text-wrap: balance;
+	}
+
+	@media (min-width: 900px) {
+		.halves {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		li {
+			padding: var(--space-7);
+		}
+
+		li + li {
+			border-block-start: 0;
+			border-inline-start: var(--rule-thin) solid var(--color-rule);
+		}
+	}
+</style>

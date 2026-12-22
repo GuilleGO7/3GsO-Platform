@@ -17,12 +17,12 @@
  * Lettering is in the drawing's own units, so it shrinks with it: below
  * 304px --letter-min takes over, which keeps it at 12px or more on screen.
  *
- * Classes for the slot: text, table, serif, mark, score, rank, numeral and
- * mono set the lettering, muted and accent its colour; hair is a thin rule,
+ * Classes for the slot: text, table, serif, mark, score, rank, numeral,
+ * grown and mono set the lettering, muted and accent its colour; hair is a thin rule,
  * run a light along a line, from --at, in beats.
  */
 import ChalkFilter from '../ChalkFilter.astro';
-import { chalkId, chalkRegion } from '../../lib/chalk';
+import { CHALK_SCALE, chalkId, chalkRegion, enlarge } from '../../lib/chalk';
 
 interface Props {
 	/** The drawing's accessible name. */
@@ -42,16 +42,12 @@ const { label, width = 480, height = 320, chalk = [] } = Astro.props;
 const viewBox = `0 0 ${width} ${height}`;
 
 /*
- * The filter's values are in the source pixels of a screenshot, 1170 to the
- * 320 of a phone (ChalkFilter.astro), and a drawing's unit is about one CSS
- * pixel. So the path is enlarged to that scale and the group reduced by it.
+ * A drawing's unit is about one CSS pixel, so the chalk is enlarged to its
+ * filter's scale. Its id hashes the label too: two drawings may share a stroke.
  */
-const SCALE = 1170 / 320;
-const enlarge = (d: string) =>
-	d.replace(/-?\d+(?:\.\d+)?/g, (n) => String(Math.round(Number(n) * SCALE * 10) / 10));
 const strokes = chalk.map(({ d, at, beats }) => {
 	const path = enlarge(d);
-	return { d, path, id: chalkId('drawing', path), region: chalkRegion(path), at, beats };
+	return { d, path, id: chalkId('drawing', label + path), region: chalkRegion(path), at, beats };
 });
 ---
 
@@ -66,7 +62,7 @@ const strokes = chalk.map(({ d, at, beats }) => {
 						))}
 					</defs>
 					{strokes.map(({ id, path }) => (
-						<g transform={`scale(${1 / SCALE})`} filter={`url(#${id})`}>
+						<g transform={`scale(${1 / CHALK_SCALE})`} filter={`url(#${id})`}>
 							<path d={path} />
 						</g>
 					))}
@@ -201,7 +197,7 @@ const strokes = chalk.map(({ d, at, beats }) => {
 		font-family: var(--font-mono);
 	}
 
-	.ink :global(:is(.serif, .mark, .score, .rank, .numeral)) {
+	.ink :global(:is(.serif, .mark, .score, .rank, .numeral, .grown)) {
 		font-family: var(--font-display);
 	}
 
@@ -225,8 +221,12 @@ const strokes = chalk.map(({ d, at, beats }) => {
 		font-size: var(--letter-figure);
 	}
 
+	.ink :global(.grown) {
+		font-size: var(--letter-grown);
+	}
+
 	@container (max-width: 303px) {
-		.ink :global(text:not(.serif, .mark, .score, .rank, .numeral)) {
+		.ink :global(text:not(.serif, .mark, .score, .rank, .numeral, .grown)) {
 			font-size: var(--letter-min);
 		}
 	}

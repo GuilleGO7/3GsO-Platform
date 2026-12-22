@@ -1,7 +1,17 @@
 /**
  * Shared by everything drawn in red chalk: the marks over a screenshot
- * (Annotation.astro) and the drawings beside one (ChalkDrawing.astro).
+ * (Annotation.astro), the drawings beside one (ChalkDrawing.astro), and what
+ * is drawn in CSS pixels (drawings/Drawing.astro, ChalkTick.astro).
  */
+
+/**
+ * The filter's values are in the source pixels of a screenshot, 1170 to the
+ * 320 of a phone (ChalkFilter.astro). A path in CSS pixels is enlarged to
+ * that scale, and its group reduced by it.
+ */
+export const CHALK_SCALE = 1170 / 320;
+export const enlarge = (path: string) =>
+	path.replace(/-?\d+(?:\.\d+)?/g, (n) => String(Math.round(Number(n) * CHALK_SCALE * 10) / 10));
 
 /** How far a chalk filter's region reaches past its path, in source pixels; why 24 is enough: ChalkFilter.astro. */
 export const PAD = 24;

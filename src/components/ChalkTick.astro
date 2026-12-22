@@ -1,0 +1,78 @@
+---
+/**
+ * A tick in red chalk over a round point (D-058), in the units of a 44px
+ * square that fills its positioned parent. The chalk is static; the same
+ * stroke in the paper's colour lies over it and withdraws along its path when
+ * --drawn, set by the parent, goes from 0 to 1, and comes back when it
+ * returns to 0 (D-053). Anything in ink goes above it, so the cover hides
+ * only the chalk. Without motion the change is instant.
+ */
+import ChalkFilter from './ChalkFilter.astro';
+import { CHALK_SCALE, chalkId, chalkRegion, enlarge } from '../lib/chalk';
+
+interface Props {
+	/** Names the filter: one per tick on the page. */
+	scope: string;
+}
+
+const TICK = 'M0 20L15 36L44 -4';
+const path = enlarge(TICK);
+const id = chalkId(Astro.props.scope, path);
+---
+
+<svg class="chalk" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+	<defs><ChalkFilter id={id} {...chalkRegion(path)} /></defs>
+	<g transform={`scale(${1 / CHALK_SCALE})`} filter={`url(#${id})`}>
+		<path d={path}></path>
+	</g>
+</svg>
+<svg class="cover" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+	<path d={TICK} pathLength="1"></path>
+</svg>
+
+<style>
+	svg {
+		position: absolute;
+		inset: 0;
+		inline-size: 100%;
+		block-size: 100%;
+		overflow: visible;
+		fill: none;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		pointer-events: none;
+	}
+
+	.chalk {
+		stroke: var(--color-chalk);
+		stroke-width: calc(var(--stroke-drawing-chalk) * 1170 / 320);
+	}
+
+	.cover {
+		stroke: var(--color-bg);
+		stroke-width: calc(3 * var(--stroke-drawing-chalk));
+	}
+
+	/* A gap longer than the dash, so no end cap shows once it has withdrawn. */
+	.cover path {
+		stroke-dasharray: 1 2;
+		stroke-dashoffset: calc(var(--drawn, 0) * -1.5);
+	}
+
+	@media (forced-colors: active) {
+		.cover {
+			stroke: Canvas;
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		/* A layer of its own, so the chalk is not redrawn. */
+		.cover {
+			will-change: transform;
+		}
+
+		.cover path {
+			transition: stroke-dashoffset var(--duration-draw) var(--ease-in-out-strong);
+		}
+	}
+</style>

@@ -37,7 +37,9 @@ const box = z.tuple([z.number(), z.number(), z.number(), z.number()]);
  * block, with the facts, and the close; a full-depth project adds the rules
  * it keeps, decisions, optionally three screens in use, and where it stands,
  * all from frontmatter, and has no body (enforced in src/pages/work/[slug].astro). A brief project renders
- * its body as short prose between the title block and the close.
+ * its body, if it has one, as short prose between the title block and the
+ * close. In the place of its cover it may open with a playable test, and then
+ * say where it stands (D-058).
  *
  * The cover is Fig. 1; each rule's figure is numbered from Fig. 2, and the
  * screens in use follow the last rule's.
@@ -72,9 +74,6 @@ const projects = defineCollection({
 			/** On /work: the drawing over its name, and the line under its headline. */
 			drawing: z.enum(stageDrawings).optional(),
 			note: z.string(),
-			cover: image(),
-			coverAlt: z.string(),
-			coverCaption: z.string(),
 			/**
 			 * A drawn mark on the cover (D-053): a loop around `box` and, where
 			 * there is room, a leader along the empty row at `leaderY` to a
@@ -92,10 +91,52 @@ const projects = defineCollection({
 			updated: z.coerce.date().optional(),
 		};
 
-		const brief = z.object({ ...shared, depth: z.literal('brief') });
+		const cover = {
+			cover: image(),
+			coverAlt: z.string(),
+			coverCaption: z.string(),
+		};
+		const figures = z.array(z.object({ label: z.string(), value: z.string() })).min(1);
+		const titled = z.object({ title: z.string(), text: z.string() });
+
+		const brief = z.object({
+			...shared,
+			depth: z.literal('brief'),
+			cover: cover.cover.optional(),
+			coverAlt: cover.coverAlt.optional(),
+			coverCaption: cover.coverCaption.optional(),
+			/** A usability test the visitor takes, instead of a cover (D-058). */
+			test: z
+				.object({
+					/** Whose three screens: each set is a component of its own. */
+					screens: z.enum(['unitogether']),
+					heading: emphasised,
+					lead: z.string(),
+					/** Under each screen, in order. */
+					tasks: z.array(titled).length(3),
+					/** What the test showed, each beside its drawing. */
+					findings: z.object({
+						heading: emphasised,
+						lead: z.string(),
+						items: z
+							.array(titled.extend({ drawing: z.enum(['large-type', 'broken-page']) }))
+							.length(2),
+					}),
+				})
+				.optional(),
+			standing: z
+				.object({
+					/** When the figures were measured (D-041). */
+					measured: z.coerce.date(),
+					figures,
+					halves: z.array(titled).length(2),
+				})
+				.optional(),
+		});
 
 		const full = z.object({
 			...shared,
+			...cover,
 			depth: z.literal('full'),
 			/** The lead under "The rules it keeps" (D-045, amended 2026-12-14). */
 			rulesLead: z.string(),
@@ -174,7 +215,7 @@ const projects = defineCollection({
 			standing: z.object({
 				/** When the figures were measured (D-041). */
 				measured: z.coerce.date(),
-				figures: z.array(z.object({ label: z.string(), value: z.string() })).min(1),
+				figures,
 				built: z.string(),
 				learning: emphasised,
 				next: z.string(),
@@ -182,7 +223,18 @@ const projects = defineCollection({
 		});
 
 		return z.discriminatedUnion('depth', [brief, full]).superRefine((project, ctx) => {
-			if (project.depth !== 'full') return;
+			if (project.depth === 'brief') {
+				/* One opening, whole: a cover with its text, or a test. */
+				const parts = [project.cover, project.coverAlt, project.coverCaption].filter(Boolean).length;
+				if (parts !== (project.test ? 0 : 3)) {
+					ctx.addIssue({
+						code: 'custom',
+						path: ['cover'],
+						message: 'A brief project opens with a cover, its alt text and its caption, or with a test',
+					});
+				}
+				return;
+			}
 			/* The cover is Fig. 1, then the rules' figures, then the screens in use. */
 			const last = 1 + project.rules.length + (project.inUse?.screens.length ?? 0);
 			/*

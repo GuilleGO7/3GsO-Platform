@@ -11,13 +11,20 @@
  * The emphasised fragment is kept whole, as one inline-block, so its
  * underline is a single line. A fragment long enough to wrap would need
  * another treatment. The schema guarantees `em` occurs inside `text`.
+ *
+ * `chalk` draws that line in red chalk instead (D-058). It sits beside the
+ * fragment, not inside it, so the fragment's pop never redraws its filter;
+ * it is static, under a strip in the paper's colour that withdraws (D-053).
  */
+import ChalkUnderline from './ChalkUnderline.astro';
+
 interface Props {
 	text: string;
 	em?: string;
+	chalk?: boolean;
 }
 
-const { text, em } = Astro.props;
+const { text, em, chalk = false } = Astro.props;
 const index = em ? text.indexOf(em) : -1;
 const before = index >= 0 ? text.slice(0, index) : text;
 const after = index >= 0 && em ? text.slice(index + em.length) : '';
@@ -48,7 +55,14 @@ const emIndex = count;
 		),
 	)
 }{
-	index >= 0 && (
+	index >= 0 && chalk && (
+		<span class="chalked" style={`--i: ${emIndex}`}>
+			<em class="word emphasis">{em}</em>
+			<ChalkUnderline scope="title" width={400} />
+		</span>
+	)
+}{
+	index >= 0 && !chalk && (
 		<em class="word emphasis" style={`--i: ${emIndex}`}>
 			{em}
 			<svg
@@ -112,6 +126,31 @@ const emIndex = count;
 		stroke-dasharray: 1 2;
 	}
 
+	.chalked {
+		--underline-top: calc(0.9em - var(--rule-drawn));
+		position: relative;
+		display: inline-block;
+		isolation: isolate;
+		white-space: nowrap;
+	}
+
+	.chalked :global(.chalk-underline) {
+		z-index: -2;
+	}
+
+	/* The strip over the chalk, under the words. Withdrawn at rest. */
+	.chalked::after {
+		content: '';
+		position: absolute;
+		inset-inline: -5%;
+		inset-block-start: calc(var(--underline-top) - var(--rule-drawn));
+		z-index: -1;
+		block-size: calc(6 * var(--rule-drawn));
+		background-color: var(--color-bg);
+		transform: scaleX(0);
+		transform-origin: 100% 50%;
+	}
+
 	/* ---------------------------------------------------------------
 	 * Entrance, once on load (D-053). Fill is backwards, so the final
 	 * state is the element's own style once each animation ends.
@@ -130,6 +169,19 @@ const emIndex = count;
 	:global(html.motion) .underline path {
 		animation: title-underline var(--duration-draw) var(--ease-out-strong)
 			calc(var(--i) * var(--stagger-word) + var(--duration-entrance)) backwards;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:global(html.motion) .chalked::after {
+			animation: title-uncover var(--duration-draw) var(--ease-in-out-strong)
+				calc(var(--i) * var(--stagger-word) + var(--duration-entrance)) backwards;
+		}
+	}
+
+	@keyframes title-uncover {
+		from {
+			transform: none;
+		}
 	}
 
 	@keyframes title-word {

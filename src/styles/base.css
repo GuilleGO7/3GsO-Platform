@@ -41,6 +41,25 @@
 		U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/*
+ * Georgia at the width of Instrument Serif, measured on UniTogether's
+ * headline: while the display face loads, a centred title takes the same
+ * lines, so nothing under it moves when it arrives (D-058).
+ */
+@font-face {
+	font-family: 'Instrument Serif Fallback';
+	src: local('Georgia');
+	font-style: normal;
+	size-adjust: 76.1%;
+}
+
+@font-face {
+	font-family: 'Instrument Serif Fallback';
+	src: local('Georgia Italic'), local('Georgia-Italic');
+	font-style: italic;
+	size-adjust: 81.3%;
+}
+
 @font-face {
 	font-family: 'Geist';
 	src: url('/fonts/geist-latin-var.woff2') format('woff2');

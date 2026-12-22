@@ -32,7 +32,10 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
 	(a, b) => a.data.order - b.data.order,
 );
 const pidio = await getEntry('projects', 'pidio');
-if (!pidio) throw new Error('The Home needs src/content/projects/pidio.md (D-054).');
+const thesis = await getEntry('projects', 'unitogether');
+if (!pidio || !thesis) {
+	throw new Error('The Home needs pidio.md and unitogether.md in src/content/projects/ (D-054).');
+}
 
 /* The sentence as words on their lines; the emphasised one starts the trunk. */
 const lines = profile.sentence.map((line) => line.split(' '));
@@ -134,9 +137,9 @@ const isTrunk = (word: string) => word === profile.sentenceEmphasis;
 				<HomePhone />
 			</div>
 
-			<section class="unitogether" id={unitogether.id}>
+			<section class="unitogether" id={thesis.id}>
 				<div class="intro">
-					<h3>{unitogether.title}</h3>
+					<h3>{thesis.data.title}</h3>
 					<p class="text">{unitogether.text}</p>
 					<p class="label">{unitogether.label}</p>
 				</div>

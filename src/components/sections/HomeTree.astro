@@ -21,7 +21,6 @@ import TreeLine from '../TreeLine.astro';
 import { contact } from '../../data/contact';
 import { home } from '../../data/home';
 import { connect, isPublished, journey, work } from '../../data/nav';
-import { unitogether } from '../../data/unitogether';
 
 interface Props {
 	projects: CollectionEntry<'projects'>[];
@@ -46,9 +45,9 @@ const links = [
 		leaves: [
 			...projects.map((project) => ({
 				label: project.data.title,
-				href: `${work.href}${project.id}/`,
+				/* UniTogether's leaf goes to its row on this page (D-058). */
+				href: project.id === 'unitogether' ? '#unitogether' : `${work.href}${project.id}/`,
 			})),
-			{ label: unitogether.title, href: `#${unitogether.id}` },
 		],
 	},
 ];

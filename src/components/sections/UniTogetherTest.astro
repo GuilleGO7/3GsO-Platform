@@ -1,0 +1,750 @@
+---
+/**
+ * The usability test of UniTogether, to be taken by the visitor (D-058). The
+ * three tasks of its thesis are three drawn screens with real controls: a
+ * radio group, a checkbox shown as a button and a switch. Each task done gets
+ * a chalk tick and moves the tally.
+ *
+ * There is no script. A task is done while one of its inputs is checked, and
+ * :has() draws everything else from that, so it works without JavaScript; a
+ * browser without :has() keeps the screens at rest. Reloading starts again.
+ *
+ * Every text that changes is a stack of its alternatives in one cell, which
+ * is as large as the largest, so a change never moves the page. Only the
+ * current one is `visibility: visible`: the others are not in the
+ * accessibility tree, nor in a control's name. One live region per value
+ * announces its change: the average, the places, what gets saved, the tally.
+ */
+import type { CollectionEntry } from 'astro:content';
+import ChalkTick from '../ChalkTick.astro';
+import ChalkUnderline from '../ChalkUnderline.astro';
+import Emphasis from '../Emphasis.astro';
+import { unitogether } from '../../data/unitogether';
+
+type Brief = Extract<CollectionEntry<'projects'>['data'], { depth: 'brief' }>;
+type Props = Pick<NonNullable<Brief['test']>, 'heading' | 'lead' | 'tasks'>;
+
+const { heading, lead, tasks } = Astro.props;
+const { subject, activity, report, tally, examples } = unitogether.screens;
+
+/* The average at rest and with each rating the visitor can give, worked out here. */
+const SCALE = [1, 2, 3, 4, 5];
+const average = (ratings: readonly number[]) =>
+	(ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length).toFixed(1);
+const rated = (value: number) => subject.ratings.filter((rating) => rating === value).length;
+---
+
+<section class="test" aria-labelledby="test-heading">
+	<h2 id="test-heading"><Emphasis {...heading} /></h2>
+	<p class="section-lead">{lead}</p>
+
+	<div class="tasks">
+		{
+			tasks.map(({ title, text }, index) => (
+				<article class="task" aria-labelledby={`task-${index + 1}`}>
+					<div class="step" aria-hidden="true">
+						<span class="node">
+							<ChalkTick scope={`tick-${index + 1}`} />
+							<span class="ring">
+								<span class="number">{index + 1}</span>
+							</span>
+						</span>
+					</div>
+
+					{index === 0 && (
+						<div class="screen subject">
+							<p class="label">{subject.label}</p>
+							<p class="name">{subject.title}</p>
+							<p class="average" aria-live="polite" aria-atomic="true">
+								<span class="stack figure">
+									<span class="rest">{average(subject.ratings)}</span>
+									{SCALE.map((value) => (
+										<span class={`with-${value}`}>{average([...subject.ratings, value])}</span>
+									))}
+								</span>
+								<span class="caption">{subject.caption}</span>
+							</p>
+							<div class="bars push" aria-hidden="true">
+								{SCALE.map((value) => (
+									<span class="bar">
+										{Array.from({ length: rated(value) }, () => (
+											<span />
+										))}
+										<span class={`yours yours-${value}`} />
+									</span>
+								))}
+							</div>
+							<fieldset class="ratings">
+								<legend class="visually-hidden">{subject.question}</legend>
+								{SCALE.map((value) => (
+									<label class="rating">
+										<input type="radio" name="rating" value={value} autocomplete="off" />
+										<span class="face">{value}</span>
+									</label>
+								))}
+							</fieldset>
+						</div>
+					)}
+
+					{index === 1 && (
+						<div class="screen activity">
+							<p class="label">{activity.label}</p>
+							<p class="name">{activity.title}</p>
+							<div class="places" aria-hidden="true">
+								{Array.from({ length: activity.places }, () => (
+									<span />
+								))}
+							</div>
+							<p class="caption stack push" aria-live="polite">
+								<span class="off">{activity.left}</span>
+								<span class="on">{activity.full}</span>
+							</p>
+							<label class="button">
+								<input type="checkbox" autocomplete="off" />
+								<span class="face stack">
+									<span class="off">{activity.open}</span>
+									<span class="on">{activity.cancel}</span>
+								</span>
+							</label>
+						</div>
+					)}
+
+					{index === 2 && (
+						<div class="screen report">
+							<p class="label">{report.label}</p>
+							<p class="name">{report.title}</p>
+							<dl class="rows">
+								<div>
+									<dt>{report.status.label}</dt>
+									<dd>{report.status.value}</dd>
+								</div>
+								<div>
+									<dt>{report.sender}</dt>
+									<dd class="sender">
+										<span class="signed">
+											{report.name}
+											<ChalkUnderline scope="test-name" width={80} />
+										</span>
+										<span class="nobody">{report.nobody}</span>
+									</dd>
+								</div>
+							</dl>
+							<p class="caption stack push" aria-live="polite">
+								<span class="off">{report.saved}</span>
+								<span class="on">{report.savedNoAuthor}</span>
+							</p>
+							<label class="switch">
+								<span>{report.anonymous}</span>
+								<input type="checkbox" role="switch" autocomplete="off" />
+								<span class="track" />
+							</label>
+						</div>
+					)}
+
+					<h3 id={`task-${index + 1}`}>{title}</h3>
+					<p class="why">{text}</p>
+				</article>
+			))
+		}
+
+		<p class="tally stack" aria-live="polite">
+			{
+				tally.map((count, done) => (
+					<span class={`done-${done}`}>
+						<Emphasis {...count} />
+					</span>
+				))
+			}
+		</p>
+		<p class="examples">{examples}</p>
+	</div>
+</section>
+
+<style>
+	.test {
+		margin-block-start: var(--space-section);
+		text-align: center;
+	}
+
+	.section-lead {
+		max-inline-size: var(--measure-lead);
+		margin-block-start: var(--space-5);
+		margin-inline: auto;
+		font-size: var(--text-lead);
+		line-height: var(--leading-lead);
+		text-wrap: balance;
+	}
+
+	.visually-hidden {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	/* ---------------------------------------------------------------
+	 * The tasks: one column, then three from --bp-md, whose points are
+	 * joined by a line and whose parts share their rows. The tally follows
+	 * them as a sibling, so CSS can count the tasks before it.
+	 * --------------------------------------------------------------- */
+
+	.tasks {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		margin-block-start: var(--space-block);
+	}
+
+	.task {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: center;
+		inline-size: 100%;
+		max-inline-size: var(--test-width);
+		margin-inline: auto;
+	}
+
+	.task + .task {
+		margin-block-start: var(--space-row-end);
+	}
+
+	.step {
+		position: relative;
+		inline-size: 100%;
+		padding-block-end: var(--space-6);
+	}
+
+	/* From the point down to its screen, and, from --bp-md, on to the next. */
+	.step::before,
+	.step::after {
+		content: '';
+		position: absolute;
+		background-color: var(--color-text);
+	}
+
+	.step::before {
+		inset-block: var(--test-node) 0;
+		inset-inline-start: calc(50% - var(--rule-thick) / 2);
+		inline-size: var(--rule-thick);
+	}
+
+	.step::after {
+		display: none;
+	}
+
+	.node {
+		position: relative;
+		display: block;
+		inline-size: var(--test-node);
+		block-size: var(--test-node);
+		margin-inline: auto;
+	}
+
+	/* The ink, over the chalk and its cover. */
+	.ring {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+		border: var(--rule-thick) solid var(--color-text);
+		border-radius: 50%;
+		font-family: var(--font-display);
+		font-size: var(--text-nav);
+		line-height: 1;
+	}
+
+	.task:has(:checked) .node {
+		--drawn: 1;
+	}
+
+	.task:has(:checked) .number {
+		opacity: 0;
+	}
+
+	h3 {
+		margin-block-start: var(--space-5);
+	}
+
+	.why {
+		max-inline-size: var(--measure-lead);
+		margin-block-start: var(--space-3);
+		text-wrap: balance;
+	}
+
+	@media (min-width: 900px) {
+		.tasks {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			column-gap: var(--grid-gutter);
+		}
+
+		.task {
+			grid-row: 1 / span 4;
+			grid-template-rows: subgrid;
+			max-inline-size: none;
+		}
+
+		.task + .task {
+			margin-block-start: 0;
+		}
+
+		.task:not(:nth-child(3)) .step::after {
+			display: block;
+			/* Over the cover of the next tick, whose edge reaches past its point. */
+			z-index: 1;
+			inset-block-start: calc((var(--test-node) - var(--rule-thick)) / 2);
+			inset-inline-start: calc(50% + var(--test-node) / 2);
+			inline-size: calc(100% + var(--grid-gutter) - var(--test-node));
+			block-size: var(--rule-thick);
+		}
+	}
+
+	/* ---------------------------------------------------------------
+	 * A screen: a drawn device, exempt from the interface radii (D-054)
+	 * --------------------------------------------------------------- */
+
+	.screen {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		inline-size: 100%;
+		min-block-size: var(--test-screen);
+		padding: var(--space-5);
+		border: var(--rule-thick) solid var(--color-text);
+		border-radius: var(--radius-drawing);
+	}
+
+	/* Three across a narrow page: the ratings keep their 44px. */
+	@media (min-width: 900px) and (max-width: 1199px) {
+		.screen {
+			padding-inline: var(--space-4);
+		}
+	}
+
+	.name {
+		margin-block-start: var(--space-2);
+		font-family: var(--font-display);
+		font-size: var(--letter-serif);
+		line-height: var(--leading-item);
+		letter-spacing: var(--tracking-heading);
+		text-wrap: balance;
+	}
+
+	.caption {
+		color: var(--color-text-muted);
+		text-wrap: balance;
+	}
+
+	.push {
+		margin-block-start: auto;
+	}
+
+	/* The alternatives of a text, one over another; only the current one shows. */
+	.stack {
+		display: grid;
+		justify-items: center;
+		align-items: center;
+	}
+
+	.stack > * {
+		grid-area: 1 / 1;
+	}
+
+	.with-1,
+	.with-2,
+	.with-3,
+	.with-4,
+	.with-5,
+	.on,
+	.done-1,
+	.done-2,
+	.done-3,
+	.nobody,
+	.screen:has(:checked) :is(.rest, .off) {
+		visibility: hidden;
+		opacity: 0;
+	}
+
+	.subject:has([value='1']:checked) .with-1,
+	.subject:has([value='2']:checked) .with-2,
+	.subject:has([value='3']:checked) .with-3,
+	.subject:has([value='4']:checked) .with-4,
+	.subject:has([value='5']:checked) .with-5,
+	.screen:has(:checked) .on {
+		visibility: visible;
+		opacity: 1;
+	}
+
+	/* An input covers what stands for it, so it takes every tap, and the ring of its focus goes there. */
+	.rating,
+	.button,
+	.switch {
+		position: relative;
+		cursor: pointer;
+		touch-action: manipulation;
+	}
+
+	input {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		inline-size: 100%;
+		block-size: 100%;
+		margin: 0;
+		opacity: 0;
+		cursor: pointer;
+	}
+
+	input:focus-visible + * {
+		outline: var(--rule-thick) solid var(--color-accent);
+		outline-offset: var(--rule-drawn);
+	}
+
+	/* ---------------------------------------------------------------
+	 * Task 1: a rating
+	 * --------------------------------------------------------------- */
+
+	.average {
+		margin-block-start: var(--space-3);
+	}
+
+	.figure {
+		font-family: var(--font-display);
+		font-size: var(--letter-average);
+		line-height: var(--leading-hero);
+		letter-spacing: var(--tracking-display);
+	}
+
+	.bars,
+	.ratings {
+		display: grid;
+		grid-template-columns: repeat(5, var(--target-min));
+		justify-content: space-between;
+		inline-size: 100%;
+		/* Five targets and --space-2 between them, less where the screen has no room. */
+		max-inline-size: calc(5 * var(--target-min) + 4 * var(--space-2));
+	}
+
+	.bar {
+		display: flex;
+		flex-direction: column-reverse;
+		gap: var(--space-1);
+	}
+
+	.bar > * {
+		block-size: var(--space-3);
+		background-color: var(--color-rule);
+	}
+
+	.bar > .yours {
+		background-color: var(--color-chalk);
+		transform: scaleY(0);
+		transform-origin: bottom;
+	}
+
+	.subject:has([value='1']:checked) .yours-1,
+	.subject:has([value='2']:checked) .yours-2,
+	.subject:has([value='3']:checked) .yours-3,
+	.subject:has([value='4']:checked) .yours-4,
+	.subject:has([value='5']:checked) .yours-5 {
+		transform: none;
+	}
+
+	.ratings {
+		margin: var(--space-2) 0 0;
+		padding: 0;
+		border: 0;
+	}
+
+	.rating {
+		display: grid;
+		block-size: var(--target-min);
+		padding: var(--rule-thick);
+	}
+
+	.rating .face {
+		display: grid;
+		place-items: center;
+		border: var(--rule-thick) solid var(--color-text);
+		border-radius: 50%;
+	}
+
+	.rating :checked + .face {
+		background-color: var(--color-text);
+		color: var(--color-bg);
+	}
+
+	/* ---------------------------------------------------------------
+	 * Task 2: a place
+	 * --------------------------------------------------------------- */
+
+	.places {
+		display: grid;
+		grid-template-columns: repeat(6, var(--space-5));
+		gap: var(--space-3);
+		margin-block: var(--space-5) var(--space-3);
+	}
+
+	.places > * {
+		block-size: var(--space-5);
+		border: var(--rule-thick) solid var(--color-text);
+		border-radius: 50%;
+		background-color: var(--color-text);
+	}
+
+	/* The last one free. */
+	.places > :last-child {
+		border-style: dashed;
+		background-color: transparent;
+	}
+
+	.activity:has(:checked) .places > :last-child {
+		border: var(--rule-thick) solid var(--color-chalk);
+		background-color: var(--color-chalk);
+	}
+
+	.button,
+	.switch {
+		inline-size: 100%;
+		min-block-size: calc(var(--target-min) + var(--space-2));
+		margin-block-start: var(--space-3);
+	}
+
+	.button {
+		display: grid;
+		max-inline-size: var(--wordmark-width);
+	}
+
+	.button .face {
+		border: var(--rule-thick) solid var(--color-text);
+		border-radius: var(--radius-sm);
+		background-color: var(--color-text);
+		color: var(--color-bg);
+	}
+
+	.button :checked + .face {
+		background-color: transparent;
+		color: var(--color-text);
+	}
+
+	/* ---------------------------------------------------------------
+	 * Task 3: a report
+	 * --------------------------------------------------------------- */
+
+	.rows {
+		inline-size: 100%;
+		margin-block: var(--space-4) var(--space-3);
+		border-block-start: var(--rule-thick) solid var(--color-text);
+		text-align: start;
+	}
+
+	.rows > div {
+		display: grid;
+		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+		align-items: center;
+		min-block-size: var(--target-min);
+		border-block-end: var(--rule-thin) solid var(--color-rule);
+	}
+
+	dt {
+		font-family: var(--font-mono);
+		font-size: var(--text-small);
+		line-height: var(--leading-small);
+		color: var(--color-text-muted);
+	}
+
+	.sender {
+		display: grid;
+		justify-items: start;
+	}
+
+	.sender > * {
+		grid-area: 1 / 1;
+	}
+
+	/* The chalk lies under the name, and between them a strip of paper that withdraws. */
+	.signed {
+		--underline-top: calc(50% - 2 * var(--rule-drawn));
+		position: relative;
+		isolation: isolate;
+	}
+
+	.signed :global(.chalk-underline) {
+		z-index: -2;
+	}
+
+	.signed::after {
+		content: '';
+		position: absolute;
+		inset-inline: -10%;
+		inset-block: 0;
+		z-index: -1;
+		background-color: var(--color-bg);
+		transform-origin: 100% 50%;
+	}
+
+	.nobody {
+		color: var(--color-accent);
+	}
+
+	.report:has(:checked) .signed {
+		visibility: hidden;
+		opacity: 0;
+	}
+
+	.report:has(:checked) .signed::after {
+		transform: scaleX(0);
+	}
+
+	.report:has(:checked) .nobody {
+		visibility: visible;
+		opacity: 1;
+	}
+
+	.switch {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3);
+		text-align: start;
+	}
+
+	.track {
+		position: relative;
+		flex: none;
+		inline-size: var(--switch-width);
+		block-size: var(--switch-height);
+		border: var(--rule-thick) solid var(--color-text);
+		border-radius: var(--switch-height);
+	}
+
+	.track::after {
+		content: '';
+		position: absolute;
+		inset-block: var(--space-1);
+		inset-inline-start: var(--space-1);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background-color: var(--color-text);
+	}
+
+	:checked + .track {
+		border-color: var(--color-chalk);
+		background-color: var(--color-chalk);
+	}
+
+	:checked + .track::after {
+		background-color: var(--color-bg);
+		transform: translateX(calc(var(--switch-width) - var(--switch-height)));
+	}
+
+	/* ---------------------------------------------------------------
+	 * The tally: as many tasks done as there are before it
+	 * --------------------------------------------------------------- */
+
+	.tally,
+	.examples {
+		grid-column: 1 / -1;
+	}
+
+	.tally {
+		margin-block-start: var(--space-block);
+		padding-block: var(--space-footer-start);
+		border-block: var(--rule-thin) solid var(--color-rule);
+		font-family: var(--font-display);
+		font-size: var(--text-destination);
+		line-height: var(--leading-destination);
+		letter-spacing: var(--tracking-heading);
+	}
+
+	.task:has(:checked) ~ .tally .done-0,
+	.task:has(:checked) ~ .task:has(:checked) ~ .tally .done-1,
+	.task:has(:checked) ~ .task:has(:checked) ~ .task:has(:checked) ~ .tally .done-2 {
+		visibility: hidden;
+		opacity: 0;
+	}
+
+	.task:has(:checked) ~ .tally .done-1,
+	.task:has(:checked) ~ .task:has(:checked) ~ .tally .done-2,
+	.task:has(:checked) ~ .task:has(:checked) ~ .task:has(:checked) ~ .tally .done-3 {
+		visibility: visible;
+		opacity: 1;
+	}
+
+	.examples {
+		margin-block-start: var(--space-4);
+		color: var(--color-text-muted);
+		text-wrap: balance;
+	}
+
+	/* ---------------------------------------------------------------
+	 * Hover, press and motion. With reduced motion every change is instant.
+	 * --------------------------------------------------------------- */
+
+	@media (hover: hover) and (pointer: fine) {
+		:is(.rating, .button):hover .face,
+		.switch:hover .track {
+			border-color: var(--color-accent);
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:is(.rating, .button):active .face {
+			transform: scale(var(--press));
+		}
+
+		.face,
+		.track,
+		.track::after,
+		.places > :last-child,
+		.yours {
+			transition:
+				background-color var(--duration-base) var(--ease-standard),
+				border-color var(--duration-base) var(--ease-standard),
+				color var(--duration-base) var(--ease-standard),
+				transform var(--duration-base) var(--ease-out-strong);
+		}
+
+		.number {
+			transition: opacity var(--duration-base) var(--ease-standard);
+		}
+
+		/* Only what arrives fades: what leaves is gone at once, so there is never both. */
+		.stack > * {
+			transition: opacity var(--duration-base) var(--ease-standard);
+		}
+
+		/* The name is struck out, fades, and nobody takes its place. */
+		.report:has(:checked) .signed {
+			transition:
+				opacity var(--duration-base) var(--ease-standard) var(--duration-draw),
+				visibility 0s calc(var(--duration-draw) + var(--duration-base));
+		}
+
+		.report:has(:checked) .signed::after {
+			transition: transform var(--duration-draw) var(--ease-in-out-strong);
+		}
+
+		.report:has(:checked) .nobody {
+			transition:
+				opacity var(--duration-base) var(--ease-standard)
+					calc(var(--duration-draw) + var(--duration-base)),
+				visibility 0s calc(var(--duration-draw) + var(--duration-base));
+		}
+	}
+
+	/* Forced colours drop the fills that tell a checked control from the others. */
+	@media (forced-colors: active) {
+		.rating :checked + .face,
+		:checked + .track {
+			forced-color-adjust: none;
+			border-color: Highlight;
+			background-color: Highlight;
+			color: HighlightText;
+		}
+
+		.track::after {
+			background-color: CanvasText;
+		}
+	}
+</style>

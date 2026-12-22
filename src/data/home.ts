@@ -1,6 +1,6 @@
 /**
  * The Home's own strings (D-054). Identity copy is in profile.ts, Pidio's in
- * its content entry, UniTogether's in unitogether.ts.
+ * its content entry, UniTogether's in its entry and in unitogether.ts.
  */
 export const home = {
 	/** The leaves of the Journey branch: plain text, no dates. The stages themselves are on /journey. */

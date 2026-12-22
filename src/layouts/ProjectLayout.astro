@@ -8,8 +8,10 @@
  *   screens in use → where it stands → case close, one ruled row
  *
  * A full-depth project is composed entirely from its frontmatter. A brief
- * project has no rules, decisions or standing; its body renders as short
- * prose between the title block and the close (the slot).
+ * project has no rules or decisions; its body, if it has one, renders as
+ * short prose between the title block and the close (the slot). In the place
+ * of Fig. 1 it may open with a playable test, followed by what the test
+ * showed and where the project stands; its page is then centred (D-058).
  *
  * Everything sits on the 12-column grid and stacks to one column below
  * 900px (D-052). No section numbers and no labels above headings, except
@@ -22,6 +24,8 @@ import Emphasis from '../components/Emphasis.astro';
 import PhoneFigure from '../components/PhoneFigure.astro';
 import ProjectTitle from '../components/ProjectTitle.astro';
 import RowLink from '../components/RowLink.astro';
+import TestFindings from '../components/sections/TestFindings.astro';
+import UniTogetherTest from '../components/sections/UniTogetherTest.astro';
 import { isPublished, work } from '../data/nav';
 import { profile } from '../data/profile';
 import { ui } from '../data/ui';
@@ -49,6 +53,11 @@ const countedDate = new Intl.DateTimeFormat('en-GB', {
 });
 
 const full = data.depth === 'full' ? data : undefined;
+const brief = data.depth === 'brief' ? data : undefined;
+/* `test.screens` names the component of its screens; there is one so far. */
+const test = brief?.test;
+const standing = data.standing;
+const { cover, coverAlt, coverCaption } = data;
 /* Only whole numbers count up (D-053); anything else is shown as written. */
 const countable = (value: string) => /^\d+$/.test(value);
 /* The cover is Fig. 1, so a rule's figure at index i is Fig. i + 2; the screens in use follow them. */
@@ -57,10 +66,10 @@ const inUseNumber = (index: number) => figureNumber((full?.rules.length ?? 0) + 
 ---
 
 <BaseLayout title={title} description={summary} type="article" image={ogImage} progress motion>
-	<article class="project">
+	<article class:list={['project', { centred: test }]}>
 		<header class="title-block grid" data-motion>
 			<div class="title-text">
-				<h1><ProjectTitle {...headline} /></h1>
+				<h1><ProjectTitle {...headline} chalk={Boolean(test)} /></h1>
 				<p class="lead">{lead}</p>
 				<dl class="facts row-list">
 					<div>
@@ -83,17 +92,21 @@ const inUseNumber = (index: number) => figureNumber((full?.rules.length ?? 0) + 
 					</div>
 				</dl>
 			</div>
-			<div class="title-figure">
-				<PhoneFigure
-					image={data.cover}
-					alt={data.coverAlt}
-					caption={data.coverCaption}
-					number={1}
-					eager
-					reveal
-					mark={data.coverMark}
-				/>
-			</div>
+			{
+				cover && coverAlt && coverCaption && (
+					<div class="title-figure">
+						<PhoneFigure
+							image={cover}
+							alt={coverAlt}
+							caption={coverCaption}
+							number={1}
+							eager
+							reveal
+							mark={data.coverMark}
+						/>
+					</div>
+				)
+			}
 		</header>
 
 		{
@@ -192,34 +205,56 @@ const inUseNumber = (index: number) => figureNumber((full?.rules.length ?? 0) + 
 							</ul>
 						</section>
 					)}
-
-					<section class="standing" aria-labelledby="standing-heading">
-						<div class="grid">
-							<h2 id="standing-heading" class="section-heading">
-								<Emphasis {...t.standingHeading} />
-							</h2>
+				</>
+			) : (
+				<>
+					{test && (
+						<>
+							<UniTogetherTest heading={test.heading} lead={test.lead} tasks={test.tasks} />
+							<TestFindings {...test.findings} />
+						</>
+					)}
+					{project.body?.trim() && (
+						<div class="body grid">
+							<div class="prose">
+								<slot />
+							</div>
 						</div>
-						<dl class="figures-list row-list" data-reveal>
-							{full.standing.figures.map((figure) => (
-								<div>
-									<dt class="label">{figure.label}</dt>
-									<dd
-										class:list={['figure', { count: countable(figure.value) }]}
-										style={countable(figure.value) ? `--to: ${figure.value}` : undefined}
-									>
-										{figure.value}
-									</dd>
-								</div>
-							))}
+					)}
+				</>
+			)
+		}
+
+		{
+			standing && (
+				<section class="standing" aria-labelledby="standing-heading">
+					<div class="grid">
+						<h2 id="standing-heading" class="section-heading">
+							<Emphasis {...t.standingHeading} />
+						</h2>
+					</div>
+					<dl class="figures-list row-list" data-reveal>
+						{standing.figures.map((figure) => (
 							<div>
-								<dt class="label">{t.counted}</dt>
-								<dd class="figure figure-date">
-									<time datetime={isoDay(full.standing.measured)}>
-										{countedDate.format(full.standing.measured)}
-									</time>
+								<dt class="label">{figure.label}</dt>
+								<dd
+									class:list={['figure', { count: countable(figure.value) }]}
+									style={countable(figure.value) ? `--to: ${figure.value}` : undefined}
+								>
+									{figure.value}
 								</dd>
 							</div>
-						</dl>
+						))}
+						<div>
+							<dt class="label">{t.counted}</dt>
+							<dd class="figure figure-date">
+								<time datetime={isoDay(standing.measured)}>
+									{countedDate.format(standing.measured)}
+								</time>
+							</dd>
+						</div>
+					</dl>
+					{full && (
 						<div class="standing-text grid">
 							<p class="built">{full.standing.built}</p>
 							<div class="learning-block">
@@ -229,14 +264,18 @@ const inUseNumber = (index: number) => figureNumber((full?.rules.length ?? 0) + 
 								<p class="next">{full.standing.next}</p>
 							</div>
 						</div>
-					</section>
-				</>
-			) : (
-				<div class="body grid">
-					<div class="prose">
-						<slot />
-					</div>
-				</div>
+					)}
+					{brief?.standing && (
+						<div class="standing-halves">
+							{brief.standing.halves.map((half) => (
+								<div>
+									<h3>{half.title}</h3>
+									<p>{half.text}</p>
+								</div>
+							))}
+						</div>
+					)}
+				</section>
 			)
 		}
 
@@ -1093,6 +1132,96 @@ const inUseNumber = (index: number) => figureNumber((full?.rules.length ?? 0) + 
 
 		.grid > .questions {
 			grid-column: 9 / 13;
+		}
+	}
+
+	/* ---------------------------------------------------------------
+	 * A page that opens with a test (D-058): everything centred, every
+	 * block from margin to margin, the facts and the figures in cells.
+	 * --------------------------------------------------------------- */
+
+	.centred .title-text {
+		grid-column: 1 / -1;
+		text-align: center;
+	}
+
+	.centred h1 {
+		max-inline-size: var(--measure-title);
+		font-family: var(--font-display-held);
+		margin-inline: auto;
+	}
+
+	.centred .lead {
+		margin-inline: auto;
+		text-wrap: balance;
+	}
+
+	.centred .row-list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: 0;
+		text-align: center;
+	}
+
+	.centred .row-list > div {
+		padding-inline: var(--space-3);
+		text-wrap: balance;
+	}
+
+	.centred .row-list > div:not(:first-child) {
+		border-block: 0;
+	}
+
+	.centred .row-list > div:nth-child(even) {
+		border-inline-start: var(--rule-thin) solid var(--color-rule);
+	}
+
+	.centred .row-list > div:nth-child(-n + 2) {
+		border-block-end: var(--rule-thin) solid var(--color-rule);
+	}
+
+	.standing-halves {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-7) var(--grid-gutter);
+		margin-block-start: var(--space-7);
+		text-align: center;
+	}
+
+	.standing-halves p {
+		max-inline-size: var(--measure-bio);
+		margin-block-start: var(--space-3);
+		margin-inline: auto;
+		text-wrap: balance;
+	}
+
+	/* On a phone the line of the close runs to the margin, where its arrow has nowhere to go. */
+	@media (max-width: 899px) {
+		.centred .close {
+			--pointer-flex: 1 1 auto;
+			--pointer-nudge: 0px;
+			text-align: center;
+		}
+
+		.centred .questions {
+			text-wrap: balance;
+		}
+	}
+
+	@media (min-width: 900px) {
+		.centred .row-list {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+
+		.centred .row-list > div:nth-child(-n + 2) {
+			border-block-end: 0;
+		}
+
+		.centred .row-list > div:not(:first-child) {
+			border-inline-start: var(--rule-thin) solid var(--color-rule);
+		}
+
+		.standing-halves {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 </style>

@@ -1,9 +1,7 @@
 ---
 /**
  * /work (D-057): the index of projects as equal halves under a centred
- * title, each with its drawing, and a last row towards /journey. Every
- * published project links to its page; UniTogether has none in this version,
- * so its half has no link (D-050, amended). Below --bp-md they stack.
+ * title, each with its drawing, and a last row towards /journey. Below --bp-md they stack.
  */
 import { getCollection } from 'astro:content';
 import AppIcon from '../../components/AppIcon.astro';
@@ -12,30 +10,20 @@ import Emphasis from '../../components/Emphasis.astro';
 import StageDrawing from '../../components/drawings/StageDrawing.astro';
 import { isPublished, journey, work } from '../../data/nav';
 import { ui } from '../../data/ui';
-import { unitogether } from '../../data/unitogether';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
 	(a, b) => a.data.order - b.data.order,
 );
-const halves = [
-	...projects.map(({ id, data }) => ({
-		title: data.title,
-		icon: data.icon,
-		drawing: data.drawing,
-		headline: data.headline,
-		note: data.note,
-		href: `${work.href}${id}/`,
-	})),
-	{
-		title: unitogether.title,
-		icon: undefined,
-		drawing: 'unitogether' as const,
-		headline: { text: unitogether.index.headline },
-		note: unitogether.index.note,
-		href: undefined,
-	},
-];
+/* A brief project's headline is emphasised on its own page only (D-058). */
+const halves = projects.map(({ id, data }) => ({
+	title: data.title,
+	icon: data.icon,
+	drawing: data.drawing,
+	headline: data.depth === 'brief' ? { text: data.headline.text } : data.headline,
+	note: data.note,
+	href: data.depth === 'brief' ? undefined : `${work.href}${id}/`,
+}));
 ---
 
 <BaseLayout title={work.label} description={ui.work.description} motion>

@@ -1,0 +1,39 @@
+---
+/** What the test showed: the letters of the high-contrast mode, which barely grew, and then did. */
+import Drawing from './Drawing.astro';
+---
+
+<Drawing
+	label="The high-contrast letters, small before and large after."
+	height={240}
+	chalk={[
+		{ d: 'M206 122C224 114 248 128 270 119', at: 1, beats: 1.5 },
+		{ d: 'M256 106L272 119L258 134', at: 2.5, beats: 1 },
+	]}
+>
+	<rect class="solid" x="24" y="40" width="160" height="160"></rect>
+	<text class="mark on-ink" x="104" y="132">Aa</text>
+	<rect class="solid" x="296" y="40" width="160" height="160"></rect>
+	<text class="grown on-ink" x="376" y="164">Aa</text>
+</Drawing>
+
+<style>
+	.grown {
+		transform-box: fill-box;
+		transform-origin: 50% 100%;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:global(html.motion) .grown {
+			animation: letters-grow calc(2 * var(--beat)) var(--ease-in-out-strong)
+				calc(3.5 * var(--beat)) backwards;
+		}
+	}
+
+	/* From the size of the letters before. */
+	@keyframes letters-grow {
+		from {
+			transform: scale(calc(36 / 130));
+		}
+	}
+</style>
