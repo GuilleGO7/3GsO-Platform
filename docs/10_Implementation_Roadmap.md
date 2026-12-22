@@ -98,8 +98,8 @@ Metadata is built here rather than at the end, because the project-driven journe
 **Objective:** replace structure with substance.
 
 - Remaining projects (total 2–3, at least one at full depth).
-- Journey entries: education, experience, milestones, direction.
-- Profile copy for Home and Journey.
+- Journey entries: education, projects, experience (D-056).
+- Profile copy for the Home.
 - Project imagery and supporting media.
 - Thinking pieces, if the two-piece standard is met.
 - Review every page against `05_Content_Strategy.md` and the tone in `01_Brand_Identity.md`.

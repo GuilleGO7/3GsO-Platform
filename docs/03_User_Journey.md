@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the visitor profiles and the journeys they follow through the 3G'sO platform.
-Last Updated: 2026-08-12
+Last Updated: 2026-12-22
 ---
 
 # User Journey
@@ -84,7 +84,7 @@ The journey minimizes friction between interest and conversation.
 1. **Context** — current position and trajectory.
 2. **Perspective** — `/thinking` and the reasoning inside projects show how he approaches problems.
 3. **Evidence** — selected work demonstrates turning ideas into outcomes.
-4. **Potential** — the closing section of `/journey` makes clear that current experience is a stage in a longer trajectory.
+4. **Potential** — the end of `/journey`, Pidio and AI, makes clear that current experience is a stage in a longer trajectory.
 5. **Connection** — a direct, natural path to a conversation.
 
 ### Entrepreneur / Founder / Peer

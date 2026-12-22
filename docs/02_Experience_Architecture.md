@@ -46,7 +46,7 @@ This is the definitive model. No other section, taxonomy or destination exists i
 | `/` | **Home** | Identity, positioning, selected work, entry points into every area |
 | `/work` | **Work** | Curated index of projects |
 | `/work/[slug]` | *(project)* | A single project's narrative, at brief or full depth |
-| `/journey` | **Journey** | Who Guillermo is, education, experience, milestones and direction, closing with a short dated Now block (D-049) |
+| `/journey` | **Journey** | Education, projects and jobs as one line drawn from their dates, ending in Pidio and AI (D-056) |
 | `/thinking` | **Thinking** | Index of written ideas and perspectives |
 | `/thinking/[slug]` | *(piece)* | A single long-form piece |
 | `/connect` | **Connect** | Direct, low-friction paths to a professional conversation, and the CV as a download (D-049) |
@@ -57,7 +57,7 @@ This is the definitive model. No other section, taxonomy or destination exists i
 These resolve ambiguities that previously existed across documents. They are binding.
 
 **About is not a destination.**
-The personal narrative opens `/journey`, and a condensed form anchors `/`. There is no `/about` route and no About content directory. The identity copy lives in a single source (`src/data/profile.ts`) consumed by both surfaces, so the two can never drift apart.
+The personal narrative is `/journey`, which opens with its own heading and lead (D-056), and a short bio anchors `/`. There is no `/about` route and no About content directory. The bio lives in `src/data/profile.ts`, the text of `/journey` in `src/data/journey.ts` and its entries.
 
 **Work is the section; project is the entity.**
 "Work" is the user-facing name of the destination. "Project" is the name of the content entity and the URL segment for an individual item. These terms are not interchangeable and no synonyms are introduced.
@@ -66,7 +66,7 @@ The personal narrative opens `/journey`, and a condensed form anchors `/`. There
 Professional experience, education and milestones are all *journey entries*, distinguished by a `kind` field rather than by location. `/journey` presents them as an evolution, not a list.
 
 **Future is a thread, not a section.**
-Direction and ambition are expressed as the closing movement of `/journey` and as a recurring lens in Thinking. There is no Future destination and no Future content type.
+Direction and ambition are expressed as the end of `/journey`, Pidio and AI (D-056), and as a recurring lens in Thinking. There is no Future destination and no Future content type.
 
 **Connect is the only name.**
 The persistent action, the page and the footer block are all called Connect. "Contact" is not used as platform terminology.
@@ -157,7 +157,7 @@ A successful visit does not require contact. It may simply mean the visitor leav
 
 ### Adapt by Default, Redesign by Exception
 
-Layouts *adapt* responsively by default. Only two compositions are permitted bespoke mobile treatments: the **home hero** and the **project header**. Everywhere else, one layout responds rather than two layouts existing.
+Layouts *adapt* responsively by default. Only three compositions are permitted bespoke mobile treatments: the **home hero**, the **project header** and the **stages of `/journey`**, a map and a line on wide screens and a list on narrow ones, in one DOM (D-056). Everywhere else, one layout responds rather than two layouts existing.
 
 This bounds the responsive effort without compromising the experience.
 

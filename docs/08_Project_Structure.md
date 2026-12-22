@@ -31,7 +31,7 @@ This is the target structure for v1. What does not exist yet is created when it 
 ├── public/                     Served verbatim, referenced by absolute URL
 │   ├── fonts/                  Self-hosted woff2
 │   ├── og/                     Static social preview images
-│   ├── cv/                     The published CV, one PDF, once it exists (D-049)
+│   ├── cv/                     The published CV, one PDF (D-049)
 │   ├── favicon.svg
 │   └── robots.txt
 ├── src/
@@ -39,6 +39,7 @@ This is the target structure for v1. What does not exist yet is created when it 
 │   │   ├── images/
 │   │   └── icons/
 │   ├── components/             Reusable interface elements
+│   │   ├── drawings/           The stage drawings and the CV's page (D-056)
 │   │   └── sections/           Page-level composed blocks
 │   ├── layouts/                BaseLayout, ProjectLayout, ArticleLayout
 │   ├── pages/                  File-based routes
@@ -134,6 +135,9 @@ cover            image()           — required; Fig. 1
 coverAlt         string            — required
 coverCaption     string
 coverMark        { box, leaderY, label }?  — the chalk loop on Fig. 1 (D-053)
+icon             image()?          — the app icon, beside the name (D-057)
+drawing          string?           — a stage drawing, on /work
+note             string            — the line under the headline on /work
 ogImage          string?
 draft            boolean
 updated          date?
@@ -178,13 +182,19 @@ draft            boolean
 ```
 title            string
 kind             'education' | 'experience' | 'project' | 'milestone' | 'turning-point'
-organization     string?
+role             string
 start            date
-end              date?
-summary          string
-order            number
-relatedProjects  string[]         — project slugs
+end              date?             — none while it goes on
+precision        'month' | 'year'  — how its dates are shown
+summary          string            — what it was
+lesson           string            — what it taught
+drawing          string            — one of the stage drawings
+lane             integer           — its line on the map: 0 the degree, above or below it
+place            'way' | 'fork' | 'close'  — on the line, in the fork of three, or at its end
+relatedProjects  string[]          — project slugs
 ```
+
+The order is the order of the dates. The map is computed from them (`src/lib/journey.ts`, D-056).
 
 `relatedProjects` powers contextual navigation as data rather than hardcoded links.
 
@@ -192,13 +202,15 @@ relatedProjects  string[]         — project slugs
 
 Typed singletons — not collections, because there is exactly one of each:
 
-- **`profile.ts`** — name, the sentence, bio and AI line of the Home, long bio (Journey), location, email. The single source for identity copy across both surfaces.
+- **`profile.ts`** — name, the sentence, bio and AI line of the Home, location, email.
+- **`journey.ts`** — the heading, lead and map name of `/journey`, and its AI block, which has no dates (D-056).
+- **`connect.ts`** — the lead, the ways, the languages and the courses of `/connect` (D-057).
 - **`home.ts`** — the Home's own strings: the leaves of its Journey branch, the heading of the selected work, the phone's captions, alts and mark (D-054).
 - **`links.ts`** — external profiles.
 - **`contact.ts`** — the ways to get in touch, as the Home's tree lists them: email, profiles and, once published, the CV.
 - **`nav.ts`** — navigation structure, and which destinations exist: it reads the files in `src/pages/` at build time (D-055).
 - **`cv.ts`** — the path of the published CV, or nothing while the PDF is not in `public/cv/` (D-049).
-- **`unitogether.ts`** — UniTogether's heading, label, text and the strings of its three cards, until it has a page (D-050).
+- **`unitogether.ts`** — UniTogether's heading, label, text, the strings of its three cards and its text on `/work`, until it has a page (D-050).
 - **`ui.ts`** — user-facing interface strings, kept out of components so the platform stays i18n-ready at no cost.
 
 ### Absent Content Types

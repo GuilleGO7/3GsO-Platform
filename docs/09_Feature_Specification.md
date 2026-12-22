@@ -39,8 +39,8 @@ All seven routes in `02_Experience_Architecture.md`: `/`, `/work`, `/work/[slug]
 ### Content at Launch
 
 - **2–3 projects**, at least one written at full depth.
-- **Journey** populated with real education, experience and milestones, closing with direction.
-- **Profile** copy written for both Home and Journey.
+- **Journey** populated with real education, projects and experience, ending in Pidio and AI (D-056).
+- **Profile** copy written for the Home.
 - **Thinking** — conditional, see below.
 
 ### Home
@@ -57,7 +57,7 @@ Each project follows the canonical narrative in `05_Content_Strategy.md` at eith
 
 ### Journey
 
-The personal narrative, then education, experience and milestones presented as an evolution rather than a résumé, closing with direction and a short dated Now block (D-049).
+Education, projects and experience presented as an evolution rather than a résumé: from 900px a map drawn from the dates and a line through the stages; below, a list whose stages open in place. It ends in Pidio and AI. There is no Now block (D-056).
 
 ### Thinking — Conditional
 
@@ -69,7 +69,7 @@ This is a content standard, not a technical limitation. An empty or thin Thinkin
 
 ### Connect
 
-Email, external professional profiles and the CV, a PDF to download once it is published (D-049).
+The email from margin to margin, LinkedIn, the CV as a one-page PDF (D-049) and GitHub, then languages and courses (D-057).
 
 **No contact form.** A form would require a backend, spam handling and an email service to do less than a direct email link already does. This is settled, not deferred pending review.
 
@@ -159,7 +159,7 @@ v1 is complete when **all** of the following are true:
 
 1. All seven routes render with real content — no placeholder text anywhere.
 2. At least two projects are published, at least one at full depth. A project without its own page, as UniTogether is now, does not count (D-050, amended).
-3. Journey is populated with real entries and closes with direction.
+3. Journey is populated with real entries and ends in Pidio and AI (D-056).
 4. Thinking either has two strong pieces published, or is cleanly absent.
 5. Every performance and accessibility target in `11_Technical_Standards.md` passes on a production build.
 6. Every internal and external link resolves.

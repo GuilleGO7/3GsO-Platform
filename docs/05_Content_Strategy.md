@@ -43,7 +43,7 @@ How he approaches problems, opportunities, technology, business, strategy, produ
 
 Who he is, how his education, experiences and decisions shaped him — and where he is heading next.
 
-**Direction and future ambition are a thread running through all three, not a fourth pillar.** They surface as the closing movement of Journey and as a recurring lens in Thinking.
+**Direction and future ambition are a thread running through all three, not a fourth pillar.** They surface as the end of Journey, Pidio and AI (D-056), and as a recurring lens in Thinking.
 
 ---
 
@@ -51,7 +51,7 @@ Who he is, how his education, experiences and decisions shaped him — and where
 
 The personal narrative communicates Guillermo as a person, not only as a professional profile: curiosity, ambition, discipline, continuous growth, resilience, trust in the process, and a long-term perspective.
 
-It opens `/journey` and, in condensed form, anchors the homepage. Both draw from a single source so they cannot drift apart.
+It is `/journey`, told by its stages under a heading and a lead of its own (D-056). A short bio anchors the homepage.
 
 It provides context and personality without becoming an unrelated personal diary.
 
@@ -135,7 +135,7 @@ rather than:
 
 Journey entries reference the projects they produced, so the two areas connect through content rather than through hardcoded links.
 
-Journey ends with Now, a short dated block. The CV is not Journey content: it is a PDF that downloads from Connect (D-049).
+Each entry says in one or two sentences what the stage was, and in one line what it taught. Journey ends with Pidio and AI; AI has no dates, so it is not an entry (D-056). The CV is not Journey content: it is a PDF that downloads from Connect (D-049).
 
 ---
 

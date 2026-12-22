@@ -55,12 +55,14 @@ Resolves four competing taxonomies that previously existed across documents. Sev
 **D-007 · About is not a destination**
 The personal narrative opens `/journey` and, condensed, anchors `/`. Both read from `src/data/profile.ts`, so they cannot drift apart. A standalone About page would fragment the narrative and duplicate its source.
 *Revisit if* the personal narrative grows beyond what Journey can hold.
+*Amended 2026-12-22 by D-056:* `/journey` opens with its own heading and lead, not with the bio of `profile.ts`, which serves the Home. There is still no `/about`.
 
 **D-008 · Experience is not a separate section**
 Jobs, education and milestones are all journey entries distinguished by a `kind` field. They are the same kind of thing — moments in an evolution — and separating them would reproduce the résumé the platform explicitly rejects.
 
 **D-009 · Future is a thread, not a section**
 Direction and ambition close `/journey` and recur as a lens in Thinking. A dedicated Future section would be a container with no content of its own.
+*Amended 2026-12-22 by D-056:* the closing movement of `/journey` is Pidio and AI, what goes on today.
 
 **D-010 · "Connect", not "Contact"**
 One name for the action, the page and the footer block. Connect frames a conversation; contact frames a transaction.
@@ -330,6 +332,7 @@ Order: a title that states the result, with the product as Fig. 1; a facts row (
 *Amended 2026-12-14 (R11):* from 900px Fig. 1 sits flush with the content's right edge, where the header navigation ends, so the right margin beside it mirrors the left; its label still fits beside it. Below 900px each phone, its caption and its note are centred in the single column; running text stays left-aligned. Guillermo reported both on the 67b8a77 preview: a wide empty strip right of Fig. 1 on a 1920px laptop, and phones sitting left on an iPhone.
 *Amended 2026-12-15 (R12):* from 1200px each rule may have a small chalk drawing in the gap between its phone and the content edge, with a label under it: for Pidio, an empty podium with a question mark (No podium with one dish) and a camera (The photo comes first). It is centred in the gap, at most 300px wide and 24px clear on each side: below the margin note on the right, above it on the left. Below 1200px there is no gap and no drawing. Drawing and label are decorative and hidden from screen readers, because the rule's text already says it. Guillermo reviewed 67b8a77 at 1920px and found the gaps beside the staggered phones empty; he signed the drawings and both labels.
 *Amended 2026-12-21:* a full-depth project may have one more section, between the decisions and where it stands: a heading and three screens, each with its figure number, a title and one sentence. For Pidio it is "Before, during and after the meal", Fig. 4 to 6. From 900px the three phones run from margin to margin; below, they stack.
+*Amended 2026-12-22:* the heading of where it stands is centred, and from 900px its two texts take two equal halves of the grid. No other heading of the page moves.
 
 **D-046 · Product screenshots: dark appearance, ink outline, no other user's name**
 Screens show the product's dark appearance inside a generic phone outline drawn as a 2px ink line, never a simulated device of a real brand. The status bar is cropped. Photos by other users may appear with their permission; every username becomes @user. This replaces D-041's "only photos taken by Guillermo"; the rest of D-041 stands.
@@ -351,11 +354,13 @@ CSS transitions, scroll-driven animations and the View Transitions API only. GSA
 The four destinations in 02 stay. About is Journey's opening, Now is a short dated block at the end of Journey, and the CV is a PDF downloadable from /connect. This closes the open question on the CV. The published PDF is an output; its source stays in resources/ (D-030).
 *Revisit if* Now outgrows a block.
 *Amended 2026-12-21:* the CV is published at `/cv/guillermo-guzman-gonzalez-ortiz-cv.pdf`. Until the file exists, no entry and no link to it is built.
+*Amended 2026-12-22 by D-056:* there is no Now block; the lines without an end on the map, and Pidio and AI at the end of the page, say what is current. The CV is published since 2026-12-22.
 
 **D-050 · v1 content: positioning line, no availability status, two projects**
 The Home leads with "I know how systems work inside, and use it to decide what is worth building." No availability line while Guillermo is employed. Work holds Pidio at full depth (D-040) and UniTogether, his bachelor's thesis, as a brief entry. The DORA work belongs to the Deloitte journey entry, told by method and scope without naming the entity (D-042). English only stands (D-026). This closes the open question on the v1 projects.
 *Revisit if* the employment situation changes.
 *Amended 2026-12-21:* UniTogether has no page and no screenshot in this version. It appears on the Home and on /work as a heading, a label and a text. It does not count as a published project for 09.
+*Amended 2026-12-22 by D-057:* on /work UniTogether has a headline, a note and a drawing of its own. It still has no page and no link.
 
 **D-051 · The wordmark links carry the full name and meet the 44px minimum; D-035's exception is withdrawn**
 The header and footer no longer carry a Home link: the wordmark is the only route home inside each component, the condition D-035 named for revisiting it. Each wordmark link now wraps the wordmark and the full name beneath it, so the target is the whole identity block and meets 44×44px without an exception. Its accessible name is its visible text (WCAG 2.5.3). Home remains one of the four destinations of 02; the wordmark is its link.
@@ -365,6 +370,7 @@ The header and footer no longer carry a Home link: the wordmark is the only rout
 The v2 identity gets a recorded scale so 06 can enforce it. Breakpoints stay 640, 900 and 1200; layouts on the 12-column grid collapse to one column below 900. Type becomes a role scale (display, section, item, figure, lead, body, small, label) that replaces D-016's levels: headline figures use the display face, and labels and tabular data use Geist Mono. Section spacing uses tokens, not raw values. Font files rise to four (Instrument Serif regular and italic, Geist, Geist Mono), and only the display regular is preloaded. Radii of 0–4px apply to the interface; the phone outline is a drawn device illustration and is exempt. Links inside a sentence use WCAG 2.5.5's inline exception to the 44px minimum.
 *Revisit if* a page needs a level the scale does not have.
 *Amended 2026-12-21:* four roles are added. The hero, 52 to 120px, is used only by the Home h1. Destination, nav and contact serve D-055, and destination also sets the tree's names. The drawn cards join the phone outline as exempt from the interface radii.
+*Amended 2026-12-22 by D-057:* the hero role serves the h1 of the Home, /work and /connect. A thirteenth role, `--text-email`, is sized from its container, so that the address reaches both margins.
 
 ---
 
@@ -381,6 +387,7 @@ Only `transform`, `opacity`, `clip-path`, `stroke-dashoffset`, colour, for the a
 *Amended 2026-12-15 (R12, drawings):* a rule's chalk drawing (D-045, amended) draws once over `--duration-draw`, after its rule's marks and note, and its label then fades in; with reduced motion both appear by a 200 ms opacity fade. Each drawing has its own chalk filter, fitted as a mark's is. The chalk itself never animates: the same strokes, in the paper's colour and three strokes wide, lie over it and withdraw along their paths, uncovering it. Animating the filtered strokes dropped frames in WebKit at 2× pixel density: 7 over 50 ms while they drew at 1920 × 1080, the worst about 110 ms. With the cover the median run has none and a worst frame of about 50 ms, and the finished drawing is the same (measured 2026-12-15, Playwright WebKit on Windows). A mask over static chalk was measured and rejected: in WebKit it was no faster. *Revisit if* a drawing ever sits on anything but flat paper.
 *Amended 2026-12-21:* on the Home, the tree, the phone and the cards loop instead of playing once. Guillermo signed continuous motion there. WCAG 2.2.2 requires a way to pause movement that starts by itself and lasts more than five seconds, so there is one control at each place the motion needs it, with one shared state: any of them pauses or resumes every loop, all show the same label and icon, and the choice is kept for the visit. From 1200px that is one button, fixed in the right margin, always in view. Below 1200px the margin is too narrow for it, and the phone and the cards are far from the top of the page, so there are two: one beside Journey and one beside the Selected work heading. A loop also stops while its block is off screen. With reduced motion or without JavaScript there are no loops and no button, and every block shows its final state. Elsewhere, entrances still run once.
 *Amended 2026-12-22:* the loop's chalk on the Home's phone is redrawn on every cycle. In WebKit at 1440 and 2× its frames have a median of about 41 ms while it draws and fades out, against 16 ms for the rest of the loop; at 390 no frame passed 50 ms (measured 2026-12-22, Playwright WebKit on Windows; a real iPhone is unverified). An opacity fade and the paper cover were measured. The fade loses the drawing; the cover shows as dark strokes, because this chalk lies on a light screen. Guillermo keeps the drawing. Guillermo saw the Home on his iPhone on 2026-12-22 and reported no stutter; it was not measured there. *Revisit if* it stutters on a real iPhone.
+*Amended 2026-12-22 by D-056:* the stage drawings play once when they enter the view, all within five seconds, and again on hover or tap. In them the ink is drawn above the paper cover, so the cover hides only the chalk. The accent and the chalk also mark what 06 lists for /journey, /work and /connect.
 
 ---
 
@@ -392,11 +399,21 @@ The Home, with its header and footer, uses a night palette: ground `#121110`, te
 The tree, the phone and the cards move in continuous loops of 6.5, 10 and 15 seconds, with a control at each place the motion needs it, sharing one state, that pauses them all (D-053, amended). This order replaces the narrative order of 05 for this page only.
 *Revisit if* /journey ships, the loops cost frames in WebKit, or LCP passes 2.0 s.
 *Amended 2026-12-22:* below 1200px UniTogether leaves the tree's indent, because the line ends at the phone; below 900px, where its cards stack, its intro is centred.
+*Amended 2026-12-22 by D-056 and D-049:* /journey and the CV exist, so the Journey branch is a link and the Connect branch gains a CV leaf. The degree reads Computer Science Engineering. Nothing else on the Home moves.
 
 **D-055 · Header and footer A; navigation lists only pages that exist**
 Signed by Guillermo on 16 and 21 December 2026, for the whole site. The header keeps the identity block on the left and sets the navigation on the right in Instrument Serif, 24 to 26px, vertically centred with it. The footer sets the identity and the navigation at 30 to 40px, a thin rule, the public email at 18 to 34px with its chalk underline drawn, then LinkedIn, GitHub and the time in Madrid. Below 900px the navigation sits under the identity, and the rows spread from margin to margin. Hover, for a precise pointer, sets the accent and draws a chalk underline in 380 ms; the current page keeps its underline. Each underline has its own chalk filter (D-053). This replaces the previous header and the look of the D-047 colophon. Its content, its clock, the 44px targets and the accessible names of D-051 stay.
 The navigation lists only destinations whose page exists. `src/data/nav.ts` decides it at build time from the files in `src/pages/`, and every internal link to a destination asks it. The four destinations of 02 do not change.
 *Revisit if* a destination needs to exist without being listed.
+
+**D-056 · Journey: a map drawn from dates, then the way**
+Signed by Guillermo on 22 December 2026. From 900px a map opens the page, its lines computed at build time from the entries' dates; each name links to its stage. Below it, one line runs through the stages, forks into three projects and ends in Pidio and AI. Below 900px there is no map: the stages are a list, newest first, each opening in place. Both layouts are one DOM; the desktop order is reversed in CSS, an exception to 06. AI has no dates, so it is not an entry. There is no Now block. Drawings play once, and again on hover or tap.
+*Accepted consequence:* the map's "today" is the date of the last build.
+*Revisit if* a stage no longer fits its lane, or the reversed order causes a reported problem.
+
+**D-057 · Work and Connect: centred, from margin to margin**
+Signed by Guillermo on 22 December 2026. Both open with a centred h1 in the hero role. Work shows Pidio and UniTogether as two equal halves and closes towards Journey. Connect leads with the email from margin to margin, then LinkedIn, the CV and GitHub, four languages, and courses. The email has its own type role. The 404 rows run from margin to margin.
+*Revisit if* a third project is published, or the email changes length.
 
 ---
 

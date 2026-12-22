@@ -77,7 +77,7 @@ On the night ground, measured 2026-12-21:
 
 ### Colour Rules
 
-- The accent is kept for links, the reading-progress line, focus, crossed-out alternatives, and the drawn marks of D-053 (title emphasis and its underline, annotation labels and margin notes, the drawn strike) and the navigation and email underlines of D-055. Marks drawn on screenshots, and the drawings beside a rule's phone, are red chalk, in `--color-chalk`. Nothing else is red.
+- The accent is kept for links, the reading-progress line, focus, crossed-out alternatives, and the drawn marks of D-053 (title emphasis and its underline, annotation labels and margin notes, the drawn strike) the navigation and email underlines of D-055, and on `/journey`, `/work` and `/connect` (D-056, D-057) the lines and points of what goes on today, the lit line of the map, the open stage, the accent marks of the drawings, the underline under a "Read the case" link, the greetings and hovers. Marks drawn on screenshots, the drawings beside a rule's phone, the chalk of the stage drawings and the light that runs down the line of `/journey` are red chalk, in `--color-chalk`. Nothing else is red.
 - No gradients. No shadows. The halo of the Home's points of light is the one exception (D-044, amended): it is drawn once and only its opacity changes. The drawn strike is painted with a single-colour gradient, a flat fill (D-053).
 - Semantic colours (success, warning, error) are not defined in v1; no feature consumes them.
 - New colours require a recorded reason in `12_Decision_Record.md`.
@@ -98,13 +98,16 @@ Instrument Serif ships one weight. Its italic marks one word, or one short fragm
 
 ### Type Scale
 
-Twelve roles (D-052, amended). The display-face roles are fluid via `clamp()`: the minimum holds below about 375px and the signed desktop value from about 1270px. The four roles added on 2026-12-21 run from 390px to 1440px instead. The text roles are fixed.
+Thirteen roles (D-052, amended). The display-face roles are fluid via `clamp()`: the minimum holds below about 375px and the signed desktop value from about 1270px. The four roles added on 2026-12-21 run from 390px to 1440px instead. The text roles are fixed. `--text-email` follows its container (D-057).
+
+The words inside a stage drawing are sized in the units of the drawing (`--letter-*`), so they scale with it; at every width they stay at 12px or more on screen (D-056).
 
 | Token | Min → Max | Family | Line height | Tracking | Used for |
 |---|---|---|---|---|---|
-| `--text-hero` | 52 → 120px | display | 0.96 | −0.025em | The Home's `h1` only |
-| `--text-display` | 48 → 88px | display | 1.00 | −0.02em | The page title (`h1`) |
-| `--text-figure` | 40 → 56px | display | 1.00 | 0 | Headline figures, the case close link |
+| `--text-hero` | 52 → 120px | display | 0.96 | −0.025em | The `h1` of the Home, `/work` and `/connect` |
+| `--text-email` | 12.4 → 7.1cqi | display | 1.05 | −0.02em | The email on `/connect`, a share of its container: three lines below 900px, from margin to margin above |
+| `--text-display` | 48 → 88px | display | 1.00 | −0.02em | The page title (`h1`); from 1200px, the greetings on `/connect` |
+| `--text-figure` | 40 → 56px | display | 1.00 | 0 | Headline figures, the closing rows, the projects on `/work`, the ways on `/connect` |
 | `--text-section` | 36 → 52px | display | 1.05 | −0.02em | Section headings (`h2`), the wordmark |
 | `--text-destination` | 30 → 40px | display | 1.10 | −0.01em | The footer navigation, the names in the tree |
 | `--text-item` | 26 → 34px | display | 1.15 | −0.01em | Item headings (`h3`), the learning, a date figure |
@@ -168,7 +171,7 @@ Below 900px every grid layout stacks to one column (D-052).
 ### Layout Rules
 
 - Maintain consistent alignment points across sections; the grid columns are those points.
-- Visual order matches source order.
+- Visual order matches source order. One exception: from 900px the stages of `/journey` are shown oldest first, though the source has the newest first (D-056). `reading-flow` makes the reading order follow, where it is supported.
 - Never exceed the reading width for running text.
 
 ---
@@ -213,7 +216,7 @@ None. No shadows (D-044). The halo of the Home's points of light is a glow, not 
 
 ## Motion
 
-No library (D-048): CSS transitions, scroll-driven animations and the View Transitions API only. An inline observer decides when an entrance starts; every entrance runs once per page load (D-053). On the Home three blocks loop, and a control pauses them (D-053, amended).
+No library (D-048): CSS transitions, scroll-driven animations and the View Transitions API only. An inline observer decides when an entrance starts; every entrance runs once per page load (D-053). On the Home three blocks loop, and a control pauses them (D-053, amended). The stage drawings play once when they enter the view, and again on hover or tap (D-056).
 
 | Token | Value | Use |
 |---|---|---|
@@ -234,7 +237,9 @@ No library (D-048): CSS transitions, scroll-driven animations and the View Trans
 | `--duration-entrance` | `900ms` | Title words, the phone of Fig. 1 |
 | `--duration-reveal` | `700ms` | Rows, the lead, a rule's text |
 | `--duration-draw` | `600ms` | Underlines, strikes, annotations, chalk drawings |
-| `--duration-count` | `1600ms` | The standing figures counting up |
+| `--duration-count` | `1600ms` | The standing figures counting up; the ring that leaves the points of today |
+| `--beat` | `400ms` | The unit of a stage drawing: its parts start and last in beats |
+| `--duration-light` | `3500ms` | The light that runs down the line of `/journey`, once |
 | `--stagger-word` | `60ms` | Between title words |
 | `--stagger-figure` | `200ms` | Before Fig. 1 enters; between a rule's text and its phone |
 | `--stagger-row` | `350ms` | Between decision rows |
@@ -280,6 +285,14 @@ Components are built from tokens and stay minimal.
 **Chalk underline** (`ChalkUnderline.astro`) — a stroke under a link or a word, through its own chalk filter. A label has no fixed width, so the drawing stretches along its length only; its height, and so its stroke, is fixed.
 
 **Home** (D-054) — the sentence and the tree, Pidio with its phone, UniTogether with its cards. From 1200px the tree stands to the right of the sentence; below, it runs down the left margin.
+
+**Journey** (D-056) — from 900px the map, whose lines are computed from the entries' dates at build time, then the way: a line down the centre with the drawing on one side and the text on the other, forking into three cards and ending in two halves. Below 900px, a list of `<details>`, one open at a time, then Pidio and AI. The branches of a fork are drawn by the cards they reach, so they land at any width.
+
+**Stage drawing** (`components/drawings/`) — one image with one name. The chalk is static under a cover in the paper's colour that withdraws, with the ink drawn on top (D-053, amended).
+
+**Work and Connect** (D-057) — a centred title in the hero role, then blocks that run from margin to margin: two halves on `/work`; the email, three ways, four languages and the courses on `/connect`.
+
+**Closing row** (`ClosingRow.astro`) — a link to the next page, whose line runs to the right margin.
 
 **Pause control** — a 44px round button on `--color-surface`: from 1200px one, fixed in the right margin; below, one beside Journey and one beside Selected work, sharing one state (D-053, amended).
 
