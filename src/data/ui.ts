@@ -46,7 +46,7 @@ export const ui = {
 	},
 	connect: {
 		description:
-			'How to reach Guillermo Guzmán González Ortiz: email, LinkedIn and GitHub.',
+			'How to reach Guillermo Guzmán González Ortiz: email, LinkedIn, GitHub and a one-page CV. Also four languages and a few courses.',
 		email: 'Email',
 		cv: 'CV',
 	},

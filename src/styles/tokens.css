@@ -81,6 +81,12 @@
 	--text-nav: clamp(1.5rem, 1.4536rem + 0.1905vw, 1.625rem); /* 24 → 26 */
 	--text-contact: clamp(1.125rem, 0.839rem + 1.4286vw, 2.125rem); /* 18 → 34 */
 	--text-lead: clamp(1.25rem, 1.15rem + 0.445vw, 1.5rem); /* 20 → 24 */
+	/*
+	 * The email on /connect (D-057), in shares of its container: the size at
+	 * which the address, and only this address, runs from margin to margin.
+	 * Below --bp-md it takes three lines, sized to the longest.
+	 */
+	--text-email: 12.4cqi;
 	--text-body: 1.0625rem; /* 17 */
 	--text-small: 0.8125rem; /* 13 */
 	--text-label: 0.75rem; /* 12 */
@@ -93,6 +99,7 @@
 	--leading-destination: 1.1;
 	--leading-nav: 1.1;
 	--leading-contact: 1.15;
+	--leading-email: 1.05;
 	--leading-lead: 1.4;
 	/* The lead in the display face, as the Home's bio sets it. */
 	--leading-bio: 1.25;
@@ -261,6 +268,8 @@
 	/* A light that runs along a line, and the grey bars that stand for text. */
 	--stroke-drawing-wide: 6px;
 	--drawing-max: 520px;
+	/* The page of the CV on /connect (D-057). */
+	--cv-width: 220px;
 
 	/* ---------------------------------------------------------------
 	 * The map and the way of Journey (D-056)
@@ -351,6 +360,7 @@
 	:root {
 		--space-section: 7.5rem;
 		--space-close: 10rem;
+		--text-email: 7.1cqi;
 	}
 }
 

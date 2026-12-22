@@ -1,0 +1,28 @@
+---
+/** The CV on /connect: one page, its lines drawn as bars, and a chalk line under them. */
+import Drawing from './Drawing.astro';
+---
+
+<Drawing
+	label="A drawing of the CV: one page."
+	width={300}
+	height={400}
+	chalk={[{ d: 'M66 354C110 344 190 360 234 350', at: 1, beats: 2.4 }]}
+>
+	<path d="M30 10H238L270 42V390H30Z"></path>
+	<path d="M238 10V42H270"></path>
+	<text class="cv-name" x="150" y="66">Guillermo Guzmán</text>
+	<path d="M66 86H234M66 178H234M66 254H234"></path>
+	<path
+		class="bar"
+		d="M92 104H208M66 120H234M66 136H234M80 152H220M66 196H234M66 212H234M88 228H212M66 272H234M66 288H234M74 304H226M100 320H200"
+	></path>
+</Drawing>
+
+<style>
+	/* Its 300 units take 220px at most, so --letter-min is never needed. */
+	.cv-name:global(.cv-name) {
+		font-family: var(--font-display);
+		font-size: var(--letter-min);
+	}
+</style>

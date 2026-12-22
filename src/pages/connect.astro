@@ -1,24 +1,296 @@
 ---
 /**
- * /connect: direct ways to reach Guillermo, and the CV once it is published
- * (D-049). No contact form (docs/09_Feature_Specification.md).
+ * /connect (D-057): the email from margin to margin, as the way to reach
+ * Guillermo; then LinkedIn, the CV, once it is published (D-049), and
+ * GitHub; then his languages and his courses. No contact form
+ * (docs/09_Feature_Specification.md).
  */
-import BaseLayout from '../layouts/BaseLayout.astro';
-import LinkRows from '../components/LinkRows.astro';
-import { contact } from '../data/contact';
+import CvPage from '../components/drawings/CvPage.astro';
+import { courses, emailParts, languages, lead, ways } from '../data/connect';
 import { connect } from '../data/nav';
+import { profile } from '../data/profile';
 import { ui } from '../data/ui';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title={connect.label} description={ui.connect.description}>
-	<section class="page">
-		<h1>{connect.label}</h1>
-		<div class="ways"><LinkRows items={contact} /></div>
-	</section>
+<BaseLayout title={connect.label} description={ui.connect.description} motion>
+	<div class="page">
+		<h1 class="page-title">{connect.label}</h1>
+		<p class="lead">{lead}</p>
+
+		<div class="email-frame">
+			<a class="email" href={`mailto:${profile.email}`} aria-label={profile.email}
+				>{
+					emailParts.map((part, index) => (
+						<Fragment>
+							{index > 0 && <wbr />}
+							{part}
+						</Fragment>
+					))
+				}</a
+			>
+		</div>
+
+		<ul class="ways">
+			{
+				ways.map(({ label, href, note, drawing }) => (
+					<li>
+						<a href={href}>
+							{drawing && (
+								<span class="cv">
+									<CvPage />
+								</span>
+							)}
+							<span class="way">{label}</span>
+							<span class="note">{note}</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+
+		<section aria-labelledby="languages-heading">
+			<h2 id="languages-heading">{languages.heading}</h2>
+			<ul class="languages">
+				{
+					languages.items.map(({ greeting, lang, name, level }) => (
+						<li>
+							<p class="greeting" lang={lang}>
+								<em>{greeting}</em>
+							</p>
+							<p>{name}</p>
+							<p class="level">{level}</p>
+						</li>
+					))
+				}
+			</ul>
+		</section>
+
+		<section aria-labelledby="courses-heading">
+			<h2 id="courses-heading">{courses.heading}</h2>
+			<ul class="courses">
+				{
+					courses.items.map(({ name, by }) => (
+						<li>
+							<p class="course">{name}</p>
+							<p class="note">{by}</p>
+						</li>
+					))
+				}
+			</ul>
+		</section>
+	</div>
 </BaseLayout>
 
 <style>
-	.ways {
+	.page {
+		padding-block-start: var(--space-8);
+		text-align: center;
+	}
+
+	.lead {
+		margin-block-start: var(--space-5);
+		font-size: var(--text-lead);
+		line-height: var(--leading-lead);
+	}
+
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	/* ---------------------------------------------------------------
+	 * The email: --text-email is a share of this frame's width
+	 * --------------------------------------------------------------- */
+
+	.email-frame {
+		container-type: inline-size;
 		margin-block-start: var(--space-7);
+	}
+
+	.email {
+		display: block;
+		padding-block: var(--space-5);
+		border-block: var(--rule-thick) solid var(--color-text);
+		color: var(--color-text);
+		font-family: var(--font-display);
+		font-size: var(--text-email);
+		line-height: var(--leading-email);
+		letter-spacing: var(--tracking-display);
+		text-decoration: none;
+		/* Exact widths at every size, or the address would miss the margins. */
+		text-rendering: geometricPrecision;
+		transition:
+			color var(--duration-base) var(--ease-standard),
+			background-color var(--duration-base) var(--ease-standard);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.email:hover {
+			color: var(--color-bg);
+			background-color: var(--color-text);
+		}
+	}
+
+	/* ---------------------------------------------------------------
+	 * The other ways: three equal columns, each one whole target
+	 * --------------------------------------------------------------- */
+
+	.ways {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		border-block-end: var(--rule-thin) solid var(--color-rule);
+	}
+
+	.ways li + li {
+		border-block-start: var(--rule-thin) solid var(--color-rule);
+	}
+
+	.ways a {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: var(--space-2);
+		block-size: 100%;
+		padding-block: var(--space-6);
+		color: var(--color-text);
+		text-decoration: none;
+	}
+
+	.cv {
+		inline-size: 100%;
+		max-inline-size: var(--cv-width);
+		margin-block-end: var(--space-3);
+		transition: transform var(--duration-slow) var(--ease-out-strong);
+	}
+
+	.way {
+		font-family: var(--font-display);
+		font-size: var(--text-figure);
+		line-height: var(--leading-figure);
+		letter-spacing: var(--tracking-display);
+		transition: color var(--duration-base) var(--ease-standard);
+	}
+
+	.note {
+		color: var(--color-text-muted);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.ways a:hover .way {
+			color: var(--color-accent);
+		}
+	}
+
+	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+		.ways a:hover .cv {
+			transform: translateY(calc(-1 * var(--nudge)));
+		}
+	}
+
+	/* ---------------------------------------------------------------
+	 * Languages: two by two, then four columns
+	 * --------------------------------------------------------------- */
+
+	section {
+		margin-block-start: var(--space-section);
+	}
+
+	.languages {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		margin-block-start: var(--space-6);
+		border-block-start: var(--rule-thick) solid var(--color-text);
+		border-block-end: var(--rule-thin) solid var(--color-rule);
+	}
+
+	.languages li {
+		padding: var(--space-6) var(--space-2) var(--space-row-end);
+	}
+
+	.languages li:nth-child(even) {
+		border-inline-start: var(--rule-thin) solid var(--color-rule);
+	}
+
+	.languages li:nth-child(n + 3) {
+		border-block-start: var(--rule-thin) solid var(--color-rule);
+	}
+
+	.greeting {
+		padding-block-end: var(--space-4);
+		font-family: var(--font-display);
+		font-size: var(--text-figure);
+		line-height: var(--leading-figure);
+		letter-spacing: var(--tracking-display);
+		color: var(--color-accent);
+	}
+
+	.level {
+		font-family: var(--font-mono);
+		font-size: var(--text-small);
+		line-height: var(--leading-small);
+		color: var(--color-text-muted);
+	}
+
+	/* ---------------------------------------------------------------
+	 * Courses: rows from margin to margin
+	 * --------------------------------------------------------------- */
+
+	.courses {
+		margin-block-start: var(--space-6);
+		border-block-start: var(--rule-thick) solid var(--color-text);
+	}
+
+	.courses li {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-1) var(--space-5);
+		padding-block: var(--space-stack);
+		border-block-end: var(--rule-thin) solid var(--color-rule);
+	}
+
+	.course {
+		font-family: var(--font-display);
+		font-size: var(--text-item);
+		line-height: var(--leading-item);
+	}
+
+	@media (min-width: 900px) {
+		.ways {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		.ways a {
+			padding: var(--space-7) var(--space-5);
+		}
+
+		.ways li + li {
+			border-block-start: 0;
+			border-inline-start: var(--rule-thin) solid var(--color-rule);
+		}
+
+		.languages {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+
+		.languages li:nth-child(n + 2) {
+			border-block-start: 0;
+			border-inline-start: var(--rule-thin) solid var(--color-rule);
+		}
+
+		.courses li {
+			flex-direction: row;
+			align-items: baseline;
+			justify-content: space-between;
+		}
+	}
+
+	@media (min-width: 1200px) {
+		.greeting {
+			font-size: var(--text-display);
+			line-height: var(--leading-display);
+		}
 	}
 </style>
