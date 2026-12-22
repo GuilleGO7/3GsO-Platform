@@ -39,7 +39,7 @@ This is the target structure for v1. What does not exist yet is created when it 
 │   │   ├── images/
 │   │   └── icons/
 │   ├── components/             Reusable interface elements
-│   │   ├── drawings/           The stage drawings and the CV's page (D-056)
+│   │   ├── drawings/           The stage drawings, the CV's page and what a test showed (D-056, D-058)
 │   │   └── sections/           Page-level composed blocks
 │   ├── layouts/                BaseLayout, ProjectLayout, ArticleLayout
 │   ├── pages/                  File-based routes
@@ -131,9 +131,9 @@ depth            'brief' | 'full'
 featured         boolean
 order            number
 links            { live?, repo?, doc? }
-cover            image()           — required; Fig. 1
-coverAlt         string            — required
-coverCaption     string
+cover            image()           — Fig. 1; required, unless a brief project opens with a test
+coverAlt         string            — required with the cover
+coverCaption     string            — required with the cover
 coverMark        { box, leaderY, label }?  — the chalk loop on Fig. 1 (D-053)
 icon             image()?          — the app icon, beside the name (D-057)
 drawing          string?           — a stage drawing, on /work
@@ -141,6 +141,18 @@ note             string            — the line under the headline on /work
 ogImage          string?
 draft            boolean
 updated          date?
+```
+
+`depth: 'brief'` adds (D-058):
+
+```
+test             { screens: 'unitogether', heading: { text, em? }, lead,
+                   tasks: { title, text }[3],
+                   findings: { heading: { text, em? }, lead,
+                               items: { title, text, drawing }[2] } }?
+                                  — instead of the cover, never with it
+standing         { measured: date, figures: { label, value }[],
+                   halves: { title, text }[2] }?
 ```
 
 `depth: 'full'` adds:
@@ -160,11 +172,11 @@ inUse            { heading: { text, em? },
                                   — numbered after the rules' figures
 ```
 
-The page follows the anatomy in `05_Content_Strategy.md` (D-045). A full-depth project is composed entirely from frontmatter and **must have an empty body**: `src/pages/work/[slug].astro` fails the build otherwise. A brief project's body is short prose, rendered between the title block and the close. Headings that every project page shares live in `src/data/ui.ts`.
+The page follows the anatomy in `05_Content_Strategy.md` (D-045). A full-depth project is composed entirely from frontmatter and **must have an empty body**: `src/pages/work/[slug].astro` fails the build otherwise. A brief project's body, if it has one, is short prose, rendered between the title block and the close. Headings that every project page shares live in `src/data/ui.ts`.
 
 **`depth` is the only difference between a project page and a case study.** There is no case-study collection, route or layout.
 
-`coverAlt` is required by the schema, which makes missing alt text a build failure rather than an audit finding.
+`coverAlt` is required by the schema wherever there is a cover, which makes missing alt text a build failure rather than an audit finding.
 
 ### `thinking`
 
@@ -210,7 +222,7 @@ Typed singletons — not collections, because there is exactly one of each:
 - **`contact.ts`** — the ways to get in touch, as the Home's tree lists them: email, profiles and, once published, the CV.
 - **`nav.ts`** — navigation structure, and which destinations exist: it reads the files in `src/pages/` at build time (D-055).
 - **`cv.ts`** — the path of the published CV, or nothing while the PDF is not in `public/cv/` (D-049).
-- **`unitogether.ts`** — UniTogether's heading, label, text, the strings of its three cards and its text on `/work`, until it has a page (D-050).
+- **`unitogether.ts`** — what UniTogether's entry cannot own: its label and text on the Home, and the words inside its three cards and inside the three screens of its test (D-054, D-058).
 - **`ui.ts`** — user-facing interface strings, kept out of components so the platform stays i18n-ready at no cost.
 
 ### Absent Content Types

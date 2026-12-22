@@ -45,7 +45,7 @@ This is the definitive model. No other section, taxonomy or destination exists i
 |---|---|---|
 | `/` | **Home** | Identity, positioning, selected work, entry points into every area |
 | `/work` | **Work** | Curated index of projects |
-| `/work/[slug]` | *(project)* | A single project's narrative, at brief or full depth |
+| `/work/[slug]` | *(project)* | A single project's narrative, at brief or full depth: Pidio at full depth, UniTogether at brief (D-058) |
 | `/journey` | **Journey** | Education, projects and jobs as one line drawn from their dates, ending in Pidio and AI (D-056) |
 | `/thinking` | **Thinking** | Index of written ideas and perspectives |
 | `/thinking/[slug]` | *(piece)* | A single long-form piece |

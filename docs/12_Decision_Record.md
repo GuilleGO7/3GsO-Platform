@@ -333,6 +333,7 @@ Order: a title that states the result, with the product as Fig. 1; a facts row (
 *Amended 2026-12-15 (R12):* from 1200px each rule may have a small chalk drawing in the gap between its phone and the content edge, with a label under it: for Pidio, an empty podium with a question mark (No podium with one dish) and a camera (The photo comes first). It is centred in the gap, at most 300px wide and 24px clear on each side: below the margin note on the right, above it on the left. Below 1200px there is no gap and no drawing. Drawing and label are decorative and hidden from screen readers, because the rule's text already says it. Guillermo reviewed 67b8a77 at 1920px and found the gaps beside the staggered phones empty; he signed the drawings and both labels.
 *Amended 2026-12-21:* a full-depth project may have one more section, between the decisions and where it stands: a heading and three screens, each with its figure number, a title and one sentence. For Pidio it is "Before, during and after the meal", Fig. 4 to 6. From 900px the three phones run from margin to margin; below, they stack.
 *Amended 2026-12-22:* the heading of where it stands is centred, and from 900px its two texts take two equal halves of the grid. No other heading of the page moves.
+*Amended 2026-12-22 by D-058:* a brief project may open with a playable test instead of a screenshot. The test, what it showed and where it stands then take the place of its prose body, and its page is centred.
 
 **D-046 · Product screenshots: dark appearance, ink outline, no other user's name**
 Screens show the product's dark appearance inside a generic phone outline drawn as a 2px ink line, never a simulated device of a real brand. The status bar is cropped. Photos by other users may appear with their permission; every username becomes @user. This replaces D-041's "only photos taken by Guillermo"; the rest of D-041 stands.
@@ -361,6 +362,7 @@ The Home leads with "I know how systems work inside, and use it to decide what i
 *Revisit if* the employment situation changes.
 *Amended 2026-12-21:* UniTogether has no page and no screenshot in this version. It appears on the Home and on /work as a heading, a label and a text. It does not count as a published project for 09.
 *Amended 2026-12-22 by D-057:* on /work UniTogether has a headline, a note and a drawing of its own. It still has no page and no link.
+*Amended 2026-12-22 by D-058:* UniTogether has a page, at brief depth, and the Home, /work and /journey link to it. It counts as a published project for 09.
 
 **D-051 · The wordmark links carry the full name and meet the 44px minimum; D-035's exception is withdrawn**
 The header and footer no longer carry a Home link: the wordmark is the only route home inside each component, the condition D-035 named for revisiting it. Each wordmark link now wraps the wordmark and the full name beneath it, so the target is the whole identity block and meets 44×44px without an exception. Its accessible name is its visible text (WCAG 2.5.3). Home remains one of the four destinations of 02; the wordmark is its link.
@@ -414,6 +416,11 @@ Signed by Guillermo on 22 December 2026. From 900px a map opens the page, its li
 **D-057 · Work and Connect: centred, from margin to margin**
 Signed by Guillermo on 22 December 2026. Both open with a centred h1 in the hero role. Work shows Pidio and UniTogether as two equal halves and closes towards Journey. Connect leads with the email from margin to margin, then LinkedIn, the CV and GitHub, four languages, and courses. The email has its own type role. The 404 rows run from margin to margin.
 *Revisit if* a third project is published, or the email changes length.
+*Amended 2026-12-22 by D-058:* UniTogether has a page, so its half on /work links to it, as Pidio's does. It counts as a published project.
+
+**D-058 · UniTogether: a page that opens with its test**
+Signed by Guillermo on 22 December 2026. UniTogether has a page at brief depth, on the one route and layout of every project. In the place of Fig. 1 it opens with its usability test, for the visitor to take: rate a subject, take a seat, report without a name. The controls are native and work without JavaScript, and nothing on the page moves when a value changes. A chalk tick marks each task done and withdraws if it is undone. What the test showed follows, in two drawings, then where it stands. Everything is centred, from margin to margin. The figures in the three screens are examples, and the page says so.
+*Revisit if* UniTogether goes live, a second project wants a test, or a browser that visitors use lacks `:has()`.
 
 ---
 

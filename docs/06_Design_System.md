@@ -77,7 +77,7 @@ On the night ground, measured 2026-12-21:
 
 ### Colour Rules
 
-- The accent is kept for links, the reading-progress line, focus, crossed-out alternatives, and the drawn marks of D-053 (title emphasis and its underline, annotation labels and margin notes, the drawn strike), the navigation and email underlines of D-055, and on `/journey`, `/work` and `/connect` (D-056, D-057) the lines and points of what goes on today, the lit line of the map, the open stage, the accent marks of the drawings, the underline under a "Read the case" link, the greetings and hovers. Marks drawn on screenshots, the drawings beside a rule's phone, the chalk of the stage drawings and the light that runs down the line of `/journey` are red chalk, in `--color-chalk`. Nothing else is red.
+- The accent is kept for links, the reading-progress line, focus, crossed-out alternatives, and the drawn marks of D-053 (title emphasis and its underline, annotation labels and margin notes, the drawn strike), the navigation and email underlines of D-055, and on `/journey`, `/work` and `/connect` (D-056, D-057) the lines and points of what goes on today, the lit line of the map, the open stage, the accent marks of the drawings, the underline under a "Read the case" link, the greetings and hovers, and in UniTogether's test (D-058) the word that stands for the name once it is not saved. Marks drawn on screenshots, the drawings beside a rule's phone, the chalk of the stage drawings and the light that runs down the line of `/journey` are red chalk, in `--color-chalk`; so are, on UniTogether's page, the title's underline, the ticks, the strike, and the fills of the visitor's rating, their seat and the switch that is on. Nothing else is red.
 - No gradients. No shadows. The halo of the Home's points of light is the one exception (D-044, amended): it is drawn once and only its opacity changes. The drawn strike is painted with a single-colour gradient, a flat fill (D-053).
 - Semantic colours (success, warning, error) are not defined in v1; no feature consumes them.
 - New colours require a recorded reason in `12_Decision_Record.md`.
@@ -87,6 +87,8 @@ On the night ground, measured 2026-12-21:
 ## Typography Tokens
 
 Three families, four files (D-044, D-052). Self-hosted `woff2`, latin subset, in `public/fonts/`, `font-display: swap`. Only the display regular is preloaded. All three are under SIL OFL 1.1; the licence texts sit beside the files.
+
+`--font-display-held` is the display family with a fallback in between, Georgia narrowed to the width of Instrument Serif (`size-adjust` in `base.css`). A centred title uses it, so it takes the same lines before and after the font arrives and nothing under it moves (D-058). Where Georgia is not installed, as on Android, the plain fallback applies.
 
 | Role | Family | Files | Token |
 |---|---|---|---|
@@ -127,7 +129,7 @@ Headline figures use the display face with `font-variant-numeric: tabular-nums`.
 - No arbitrary font sizes. A size needed twice is a role; a size the scale lacks is a recorded decision (D-052).
 - Never use `--text-label` for running text.
 - Text is stored in natural case; uppercase is set with `text-transform`.
-- Long-form content keeps to a measure: `--width-reading` (68ch) for prose, `--measure-lead` (42ch), `--measure-reason` (44ch), `--measure-bio` (52ch, the Home's texts), `--measure-project` (26ch, a project's headline on the Home).
+- Long-form content keeps to a measure: `--width-reading` (68ch) for prose, `--measure-lead` (42ch), `--measure-reason` (44ch), `--measure-bio` (52ch, the Home's texts), `--measure-project` (26ch, a project's headline on the Home), `--measure-title` (12.5em, a centred project title).
 
 ---
 
@@ -203,6 +205,8 @@ Marks drawn on screenshots (the loop, its leader and connecting lines, underline
 `--radius-sm: 4px` — the only interface radius (D-044: 0–4px). Most surfaces are square.
 
 **The drawn cards of the Home are exempt** (D-054): `--radius-drawing` 18px, a 2px outline in `--color-outline`, on `--color-surface`.
+
+**The three screens of UniTogether's test are exempt** (D-058): `--radius-drawing`, on `--color-bg`. In `tokens.css` under their own heading: `--test-node` 44px, the numbered points; `--test-screen` 384px, a screen's least height; `--test-width` 460px, the most it takes where they stack; `--letter-average` 92px; the switch, `--switch-width` 60px by `--switch-height` 34px. `--letter-grown` 130px is the lettering that grew, in the drawing of what the test showed.
 
 **The phone outline is exempt** (D-052): it is a drawn device illustration, not interface, in `--color-outline`. Its geometry is tokenised: `--phone-width` 282px, `--phone-ratio` 1170 / 2402, `--phone-ratio-full` 1170 / 2532 for a screenshot whose status bar is covered rather than cropped (`PhoneFigure` picks it from the image's own size, and any other size fails the build), `--phone-padding` 7px, `--phone-radius` 46px, `--phone-screen-radius` 37px. In the rules section, `--phone-width-rule` 320px applies from 1200px, where each phone starts half way down the one before it (D-045, amended 2026-12-14). It is a generic outline, never a simulated device of a real brand (D-046).
 
@@ -296,13 +300,17 @@ Components are built from tokens and stay minimal.
 
 **Pause control** — a 44px round button on `--color-surface`: from 1200px one, fixed in the right margin; below, one beside Journey and one beside Selected work, sharing one state (D-053, amended).
 
-**Project page** — the anatomy of D-045: title block with Fig. 1 and the facts, the rules it keeps, each beside the screen that shows it (D-045, amended 2026-12-14), decisions with crossed-out alternatives, optionally three screens of it in use (D-045, amended 2026-12-21), where it stands, case close.
+**Project page** — the anatomy of D-045: title block with Fig. 1 and the facts, the rules it keeps, each beside the screen that shows it (D-045, amended 2026-12-14), decisions with crossed-out alternatives, optionally three screens of it in use (D-045, amended 2026-12-21), where it stands, case close. A brief project may open with a playable test in the place of Fig. 1; its page is then centred, title, facts and close included, except that from 900px the close keeps its columns (D-058).
 
-**Phone outline** — a figure: the screenshot inside a 2px ink outline (D-046), with its caption in the label style; a rule's figure adds its margin note in the accent. From 900px Fig. 1 sits flush with the content's right edge, where the navigation ends. Below 900px every phone, its caption and its note are centred in the column; running text stays left-aligned (D-045, amended).
+**Playable test** (`UniTogetherTest.astro`, D-058) — three drawn screens under three numbered points, each with a native control: a radio group, a checkbox shown as a button and a switch. No script: `:has()` draws every state from the inputs. Texts that change are stacked in one cell the size of the largest, so nothing moves; only the current one is visible, and so exposed to assistive technology. Each value is its own live region.
+
+**Chalk tick** (`ChalkTick.astro`, D-058) — static chalk over a numbered point, under a cover in the paper's colour that withdraws when the task is done and returns if it is undone. Instant with reduced motion.
+
+**Phone outline** — a figure: the screenshot inside a 2px ink outline (D-046), with its caption in the label style; a rule's figure adds its margin note in the accent. From 900px Fig. 1 sits flush with the content's right edge, where the navigation ends. Below 900px every phone, its caption and its note are centred in the column; running text stays left-aligned (D-045, amended), except on a page that opens with a test (D-058).
 
 **Links** — clearly identifiable in prose: accent and underline.
 
-**Forms** — none in v1.
+**Forms** — none in v1. The controls of the playable test send nothing and keep nothing (D-058).
 
 ---
 

@@ -75,8 +75,8 @@ Work content is meaningful evidence, not exhaustive documentation.
 
 Every project is told in one fixed anatomy (D-045). It is short and scannable: a reader judges the work in a minute and finds the reasoning where it is needed.
 
-1. **Title and Fig. 1** — a title that states the result, a lead of one or two sentences, and the product as Fig. 1.
-2. **Facts** — Role, Period, Status, Built with, in the title block beside Fig. 1.
+1. **Title and Fig. 1** — a title that states the result, a lead of one or two sentences, and the product as Fig. 1. A brief project may open with a playable test in the place of Fig. 1 (D-045, amended 2026-12-22).
+2. **Facts** — Role, Period, Status, Built with, in the title block beside Fig. 1, or under the lead where there is none.
 3. **The rules it keeps** — the rules the product holds, each stated with its reason beside the screen that shows it, with a margin note on the screen.
 4. **Decisions** — each decision with its reason, beside the alternative it ruled out, crossed out. *This carries the most weight.*
 5. **In use** (optional) — a heading and three screens, each with its figure number, a title and one sentence (D-045, amended 2026-12-21).
@@ -87,7 +87,7 @@ There are no section numbers on the page and no labels above headings, with one 
 
 ### Two Depths, One Anatomy
 
-**Brief** — the title and Fig. 1, the facts, a short prose body, and the close. Enough for a reader to understand the work and judge its substance.
+**Brief** — the title and Fig. 1, the facts, a short prose body, and the close. Where it opens with a test instead of Fig. 1, the test, what it showed and where it stands take the place of the body (D-058). Enough for a reader to understand the work and judge its substance.
 
 **Full** — the whole anatomy, composed from structured content rather than prose. This is what "case study" means at 3G'sO: **a project written at full depth, not a separate kind of page.** There is no separate case-study format, route or template.
 

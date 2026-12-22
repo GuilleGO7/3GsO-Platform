@@ -53,7 +53,7 @@ It opens with one sentence, whose underline is the trunk of a tree with the dest
 
 A curated index of projects, and a project page that works with no prior context — because most visitors will arrive at one directly (`03_User_Journey.md`).
 
-Each project follows the canonical narrative in `05_Content_Strategy.md` at either brief or full depth.
+Each project follows the canonical narrative in `05_Content_Strategy.md` at either brief or full depth. UniTogether's page opens with a usability test the visitor can take (D-058).
 
 ### Journey
 
@@ -71,7 +71,7 @@ This is a content standard, not a technical limitation. An empty or thin Thinkin
 
 The email from margin to margin, LinkedIn, the CV as a one-page PDF (D-049) and GitHub, then languages and courses (D-057).
 
-**No contact form.** A form would require a backend, spam handling and an email service to do less than a direct email link already does. This is settled, not deferred pending review.
+**No contact form.** The controls of UniTogether's test are not one: they send nothing (D-058). A form would require a backend, spam handling and an email service to do less than a direct email link already does. This is settled, not deferred pending review.
 
 ### Cross-Cutting
 
@@ -158,7 +158,7 @@ High value and low complexity is built. Low value and high complexity is rejecte
 v1 is complete when **all** of the following are true:
 
 1. All seven routes render with real content — no placeholder text anywhere.
-2. At least two projects are published, at least one at full depth. A project without its own page, as UniTogether is now, does not count (D-050, amended).
+2. At least two projects are published, at least one at full depth. A project without its own page does not count. Pidio and UniTogether both have one (D-050, amended by D-058).
 3. Journey is populated with real entries and ends in Pidio and AI (D-056).
 4. Thinking either has two strong pieces published, or is cleanly absent.
 5. Every performance and accessibility target in `11_Technical_Standards.md` passes on a production build.
