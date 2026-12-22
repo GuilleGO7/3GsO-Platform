@@ -950,6 +950,17 @@ const inUseNumber = (index: number) => figureNumber((full?.rules.length ?? 0) + 
 		}
 	}
 
+	/* Centred, as the heading over the three screens is. */
+	.standing .section-heading {
+		text-align: center;
+	}
+
+	@media (min-width: 900px) {
+		.standing .grid > .section-heading {
+			grid-column: 1 / 13;
+		}
+	}
+
 	.standing-text {
 		margin-block-start: var(--space-7);
 		row-gap: var(--space-7);
@@ -957,7 +968,7 @@ const inUseNumber = (index: number) => figureNumber((full?.rules.length ?? 0) + 
 
 	.built,
 	.next {
-		max-inline-size: var(--measure-reason);
+		max-inline-size: var(--measure-bio);
 	}
 
 	.learning-block {
@@ -976,11 +987,11 @@ const inUseNumber = (index: number) => figureNumber((full?.rules.length ?? 0) + 
 
 	@media (min-width: 900px) {
 		.grid > .built {
-			grid-column: 4 / 8;
+			grid-column: 1 / 7;
 		}
 
 		.grid > .learning-block {
-			grid-column: 9 / 13;
+			grid-column: 7 / 13;
 		}
 	}
 
