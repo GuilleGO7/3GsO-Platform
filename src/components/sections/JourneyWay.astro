@@ -128,6 +128,20 @@ if (ends.length !== 2) {
 </div>
 
 <script>
+	/*
+	 * Opening a stage closes the one before it, which can be above: the row
+	 * that was activated keeps its place on screen. The click comes before the
+	 * change, and the next frame after it and before it is painted.
+	 */
+	document.querySelector('.stages')?.addEventListener('click', ({ target }) => {
+		const row = target instanceof Element && target.closest('summary');
+		if (!row) return;
+		const { top } = row.getBoundingClientRect();
+		requestAnimationFrame(() => {
+			scrollBy({ top: row.getBoundingClientRect().top - top, behavior: 'instant' });
+		});
+	});
+
 	/* Browsers without ::details-content, from --bp-md: every stage open. */
 	if (!CSS.supports('selector(::details-content)')) {
 		const list = document.querySelector('.stages');
