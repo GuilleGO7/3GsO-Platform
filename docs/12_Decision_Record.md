@@ -407,7 +407,7 @@ The navigation lists only destinations whose page exists. `src/data/nav.ts` deci
 *Revisit if* a destination needs to exist without being listed.
 
 **D-056 · Journey: a map drawn from dates, then the way**
-Signed by Guillermo on 22 December 2026. From 900px a map opens the page, its lines computed at build time from the entries' dates; each name links to its stage. Below it, one line runs through the stages, forks into three projects and ends in Pidio and AI. Below 900px there is no map: the stages are a list, newest first, each opening in place. Both layouts are one DOM; the desktop order is reversed in CSS, an exception to 06. AI has no dates, so it is not an entry. There is no Now block. Drawings play once, and again on hover or tap.
+Signed by Guillermo on 22 December 2026. From 900px a map opens the page, its lines computed at build time from the entries' dates; each name links to its stage. Below it, one line runs through the stages, forks into three projects and ends in Pidio and AI. Below 900px there is no map: the stages are a list, newest first, each opening in place. Opening a stage keeps its row where it was activated, as far as the page can scroll. Both layouts are one DOM; the desktop order is reversed in CSS, an exception to 06. AI has no dates, so it is not an entry. There is no Now block. Drawings play once, and again on hover or tap.
 *Accepted consequence:* the map's "today" is the date of the last build.
 *Revisit if* a stage no longer fits its lane, or the reversed order causes a reported problem.
 
