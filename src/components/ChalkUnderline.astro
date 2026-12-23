@@ -76,7 +76,7 @@ const id = chalkId(scope, d);
 	path {
 		/* A gap longer than the dash, and an offset past it, so no end cap shows before it draws. */
 		stroke-dasharray: 1 2;
-		stroke-dashoffset: calc((1 - var(--drawn, 1)) * 1.1);
+		stroke-dashoffset: calc((1 - var(--drawn, 1)) * 1.1px);
 		transition: stroke-dashoffset var(--duration-underline) var(--ease-out-strong);
 	}
 
