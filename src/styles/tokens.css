@@ -236,6 +236,8 @@
 	--tree-leaf: 4px;
 	--tree-halo: 44px;
 	--tree-tick: 18px;
+	/* The height of a link among the leaves. */
+	--tree-leaf-target: var(--target-min);
 	/* The line's middle, from the left edge of what it runs beside. */
 	--tree-x: calc(var(--tree-node) / 2);
 	--tree-indent: var(--space-6);
@@ -405,4 +407,82 @@
 	--color-surface: #1A1816;
 	--color-tree: #5A544A;
 	--color-light: #FF6A4D;
+}
+
+/*
+ * Short screens, such as laptops: the design was signed on a taller one. The
+ * root's size carries the display type and the distances down; running text
+ * is set back, and the drawings follow. Read by height, from --bp-md (D-060).
+ *
+ * Two floors, since labels stay at 12px and targets at 44px: a phone is never
+ * narrower than its caption, up to 254px with the outline, or the outline
+ * would stretch away from the screen; and the menu is 23px, since the
+ * smaller "Work" is inside its target, the wider the gap after it.
+ */
+@media (min-width: 900px) and (max-height: 820px) {
+	:root {
+		font-size: 80%;
+		--text-body: 1.25rem; /* 16 */
+		--text-small: 1.0156rem; /* 13 */
+		--text-label: 0.9375rem; /* 12 */
+		--text-nav: 1.7969rem; /* 23 */
+		--phone-width: 232px;
+		--phone-radius: 38px;
+		--phone-screen-radius: 31px;
+		--phone-width-rule: 264px;
+		--drawing-width: 250px;
+		--drawing-max: 430px;
+		--card-height: 216px;
+		--map-height: 560px;
+		--test-screen: 330px;
+		--letter-average: 76px;
+		--tree-node: 12px;
+		--tree-halo: 36px;
+		--tree-tick: 14px;
+	}
+
+	/* Below --bp-lg the rules' phones, with the longest captions, take this width too. */
+	@media (max-width: 1199px) {
+		:root {
+			--phone-width: 236px;
+		}
+	}
+}
+
+@media (min-width: 900px) and (max-height: 700px) {
+	:root {
+		font-size: 70%;
+		--text-body: 1.3393rem; /* 15 */
+		--text-small: 1.1607rem; /* 13 */
+		--text-label: 1.0714rem; /* 12 */
+		--text-nav: 2.0536rem; /* 23 */
+		--phone-width: 222px;
+		--phone-radius: 36px;
+		--phone-screen-radius: 29px;
+		--phone-width-rule: 236px;
+		--drawing-width: 220px;
+		--drawing-max: 380px;
+		--card-height: 200px;
+		--map-height: 490px;
+		--test-screen: 300px;
+		--letter-average: 66px;
+		--tree-node: 11px;
+		--tree-halo: 32px;
+		--tree-tick: 12px;
+		--tree-width: 250px;
+	}
+
+	/* Below --bp-lg the rules' phones, with the longest captions, take this width too. */
+	@media (max-width: 1199px) {
+		:root {
+			--phone-width: 236px;
+		}
+	}
+}
+
+/* Beside the sentence, Connect's four leaves fit above Work only at this height. */
+@media (min-width: 1200px) and (max-height: 820px) {
+	:root {
+		--tree-leaf-target: 28px;
+	}
 }

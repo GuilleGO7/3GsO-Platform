@@ -217,7 +217,7 @@ const links = [
 	}
 
 	.leaves li {
-		--tick: calc(var(--target-min) / 2);
+		--tick: calc(var(--tree-leaf-target) / 2);
 		position: relative;
 	}
 
@@ -250,7 +250,7 @@ const links = [
 	.leaves a {
 		display: inline-flex;
 		align-items: center;
-		min-block-size: var(--target-min);
+		min-block-size: var(--tree-leaf-target);
 		min-inline-size: var(--target-min);
 		text-decoration: none;
 		transition: color var(--duration-fast) var(--ease-standard);
@@ -373,7 +373,7 @@ const links = [
 		}
 
 		.connect {
-			--line-end: calc(var(--target-min) / 2);
+			--line-end: calc(var(--tree-leaf-target) / 2);
 		}
 
 		/* The last place's second line and the lower half of its first. */

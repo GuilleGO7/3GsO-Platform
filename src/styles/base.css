@@ -92,6 +92,13 @@ html {
 	-webkit-text-size-adjust: 100%;
 	/* Offsets in-page anchors so a target never sits against the viewport edge. */
 	scroll-padding-block-start: var(--space-8);
+	/* No scrollbar (D-060). The page still scrolls by every means. */
+	scrollbar-width: none;
+}
+
+/* The same, where scrollbar-width is not known. */
+html::-webkit-scrollbar {
+	display: none;
 }
 
 body {
