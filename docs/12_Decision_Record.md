@@ -29,7 +29,7 @@ The platform is content-first and largely static; its quality bar is typography,
 *Amended 2026-08-13:* this entry originally specified Astro 5. The major version is now Astro 7 — see D-031. The reasoning above is version-independent and stands unchanged.
 
 **D-002 · No UI framework**
-No island in v1 earns a framework runtime. The only interactivity is a mobile navigation toggle and small progressive enhancements. Astro allows adding a framework per component later without restructuring.
+No island in v1 earns a framework runtime. The only interactivity is small progressive enhancements. Astro allows adding a framework per component later without restructuring.
 *Revisit if* a genuinely interactive feature appears.
 
 **D-003 · Plain CSS with custom properties; no utility framework, no CSS-in-JS**
@@ -375,6 +375,7 @@ The v2 identity gets a recorded scale so 06 can enforce it. Breakpoints stay 640
 *Revisit if* a page needs a level the scale does not have.
 *Amended 2026-12-21:* four roles are added. The hero, 52 to 120px, is used only by the Home h1. Destination, nav and contact serve D-055, and destination also sets the tree's names. The drawn cards join the phone outline as exempt from the interface radii.
 *Amended 2026-12-22 by D-057:* the hero role serves the h1 of the Home, /work and /connect. A thirteenth role, `--text-email`, is sized from its container, so that the address reaches both margins.
+*Amended 2026-12-23 by D-060:* the sizes of the scale are those of a screen over 820px high. On a shorter one, from 900px wide, the root is 80% or 70% and the roles follow, with floors for running text, labels and the menu. The links among the leaves of the Home's tree are 28px high there, from 1200px wide: a second exception to the 44px minimum.
 
 ---
 
@@ -405,6 +406,7 @@ The tree, the phone and the cards move in continuous loops of 6.5, 10 and 15 sec
 *Amended 2026-12-22:* below 1200px UniTogether leaves the tree's indent, because the line ends at the phone; below 900px, where its cards stack, its intro is centred.
 *Amended 2026-12-22 by D-056 and D-049:* /journey and the CV exist, so the Journey branch is a link and the Connect branch gains a CV leaf. The degree reads Computer Science Engineering. Nothing else on the Home moves.
 *Amended 2026-12-23:* Pidio shows its app icon and its name in the display face, as on /work, instead of its wordmark. Guillermo did not like the wordmark and left the choice to Claude. The light in the wordmark's O goes with it; the icon and the name do not move.
+*Amended 2026-12-23 by D-060:* on short screens the sentence, the tree, the phone and the cards are smaller, so that the sentence and the start of its bio fit a laptop's first screen. From 1200px wide the leaves of Connect and Work are 28px high instead of 44, because CV ran into Work. The forks keep their shape.
 
 **D-055 · Header and footer A; navigation lists only pages that exist**
 Signed by Guillermo on 16 and 21 December 2026, for the whole site. The header keeps the identity block on the left and sets the navigation on the right in Instrument Serif, 24 to 26px, vertically centred with it. The footer sets the identity and the navigation at 30 to 40px, a thin rule, the public email at 18 to 34px with its chalk underline drawn, then LinkedIn, GitHub and the time in Madrid. Below 900px the navigation sits under the identity, and the rows spread from margin to margin. Hover, for a precise pointer, sets the accent and draws a chalk underline in 380 ms; the current page keeps its underline. Each underline has its own chalk filter (D-053). This replaces the previous header and the look of the D-047 colophon. Its content, its clock, the 44px targets and the accessible names of D-051 stay.
@@ -437,6 +439,15 @@ The icon is 3G'sO over its red chalk line, on black: an SVG, with an ICO for bro
 `public/_headers` sends four headers on every path: `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, and a `Content-Security-Policy` that closes `base-uri`, `object-src`, `frame-ancestors` and `form-action`. It has no `script-src` or `style-src`: the site has inline scripts and styles, and a list of their hashes would break silently at the next change.
 *Accepted consequence:* at 16px the icon is recognised by its black and its red line, not read. The policy does not limit which scripts run. A new project needs its own image, or it shares the site's.
 *Revisit if* the site takes a form, an embed or a script from elsewhere, or the pages pass ten (09).
+
+**D-060 · Short screens, and no scrollbar**
+Signed by Guillermo on 23 December 2026. The design was signed at 1440 × 900, but a common laptop shows about 645 to 790px of page. The type read the width of the screen and never its height, so there everything was too large and the Home's sentence did not fit.
+From 900px wide, the height sets the root's size: 80% up to 820px high, 70% up to 700px. The display type and the distances follow it. Running text is set back to 16 and 15px, small text to 13 and labels to 12. The drawings and the phones have their own smaller sizes. All of it is tokens, in three blocks at the end of `tokens.css`; the values are in 06.
+Two floors were found while checking it, on the same day. A phone is not narrower than its caption, because its outline stretched and the chalk loop left the score it circles. The menu is 23px and not 22, because "Work" is narrower than its 44px target: at 22px the gaps between the links differed by 5px, at 23px by about 3px.
+The links among the leaves of the Home's tree are 28px high from 1200px wide and up to 820px high. It is an exception to the 44px of this site, and above the 24px of WCAG 2.5.8 AA.
+The scrollbar is hidden on every page. The page still scrolls by wheel, touch, keyboard and anchor.
+*Accepted consequence:* with zoom on a desktop the page steps down before it grows. At 1920 × 950, body text is at 132% of its size at a zoom of 150%, 176% at 200% and 250% at 250%. Without a scrollbar nothing shows how long a page is, except the progress line of the project pages.
+*Revisit if* visitors do not find what is below the first screen, or a text or a caption changes the two floors.
 
 ---
 

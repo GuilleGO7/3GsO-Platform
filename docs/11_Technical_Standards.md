@@ -25,7 +25,7 @@ These are the numbers. They are verified on a production build, not in developme
 | UI and graphical contrast | ≥ 3:1; decorative lines are exempt (`06_Design_System.md`) |
 | Keyboard operability | Every interactive element, no traps |
 | Focus indicator | Visible via `:focus-visible`, 2px accent, 2px offset, never removed |
-| Touch targets | ≥ 44×44px; links inside a sentence use WCAG 2.5.5's inline exception (D-052) |
+| Touch targets | ≥ 44×44px; links inside a sentence use WCAG 2.5.5's inline exception (D-052). One exception: the links among the leaves of the Home's tree are 28px high from 1200px wide and up to 820px high, above the 24px of WCAG 2.5.8 AA (D-060) |
 | Headings | One `<h1>` per page, no skipped levels |
 | Images | Alt text on every image; required by content schema |
 | Landmarks | `header`, `nav`, `main`, `footer` on every page, plus a skip link |
@@ -208,7 +208,7 @@ Before work is considered complete:
 - `astro check` passes.
 - The production build succeeds with no console errors.
 - The change follows the architecture and the design system.
-- Responsive behaviour verified at all three breakpoints.
+- Responsive behaviour verified at all three breakpoints, and at 390 × 844, 1360 × 645, 1440 × 900 and 1920 × 950 (D-060).
 - Accessibility requirements met for the change.
 - Relevant performance targets still pass.
 - No unnecessary dependency, no secret, no recurring cost introduced.

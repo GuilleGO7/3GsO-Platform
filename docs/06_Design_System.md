@@ -100,7 +100,7 @@ Instrument Serif ships one weight. Its italic marks one word, or one short fragm
 
 ### Type Scale
 
-Thirteen roles (D-052, amended). The display-face roles are fluid via `clamp()`: the minimum holds below about 375px and the signed desktop value from about 1270px. The four roles added on 2026-12-21 run from 390px to 1440px instead. The text roles are fixed. `--text-email` follows its container (D-057).
+Thirteen roles (D-052, amended). The display-face roles are fluid via `clamp()`: the minimum holds below about 375px and the signed desktop value from about 1270px. The four roles added on 2026-12-21 run from 390px to 1440px instead. The text roles are fixed. On short screens every role but the email, the small text and the labels has another size (Short Screens, below; D-060). `--text-email` follows its container (D-057).
 
 The words inside a stage drawing are sized in the units of the drawing (`--letter-*`), so they scale with it; at every width they stay at 12px or more on screen (D-056).
 
@@ -135,7 +135,7 @@ Headline figures use the display face with `font-variant-numeric: tabular-nums`.
 
 ## Spacing Tokens
 
-4px base, ten steps.
+4px base, ten steps, in `rem`: on short screens they shrink with the root (Short Screens, below; D-060).
 
 `--space-1: 4` · `--space-2: 8` · `--space-3: 12` · `--space-4: 16` · `--space-5: 24` · `--space-6: 32` · `--space-7: 48` · `--space-8: 64` · `--space-9: 96` · `--space-10: 128`
 
@@ -188,7 +188,35 @@ Three. Mobile-first (D-052).
 | `--bp-md` | `900px` | The 12-column grid; desktop section spacing |
 | `--bp-lg` | `1200px` | The display roles reach their maximum near here |
 
-No other breakpoints without a recorded reason.
+Two heights besides, 820px and 700px, from `--bp-md` (D-060). No other breakpoints without a recorded reason.
+
+### Short Screens
+
+From 900px wide, the height of the page area sets the root's font size, and with it the display type and every distance in `rem` (D-060). The values in this document are those of a taller screen; the ones below replace them.
+
+| Token | Up to 820px high | Up to 700px high |
+|---|---|---|
+| Root | 80%, 12.8px | 70%, 11.2px |
+| `--text-hero`, at most | 96px | 84px |
+| `--text-display`, at most | 70px | 62px |
+| `--text-body` | 16px | 15px |
+| `--text-small`, `--text-label` | 13px, 12px | 13px, 12px |
+| `--text-nav` | 23px | 23px |
+| `--phone-width`, from 1200px | 232px | 222px |
+| `--phone-width`, from 900 to 1199px | 236px | 236px |
+| `--phone-width-rule` | 264px | 236px |
+| `--phone-radius`, `--phone-screen-radius` | 38px, 31px | 36px, 29px |
+| `--drawing-width`, `--drawing-max` | 250px, 430px | 220px, 380px |
+| `--card-height`, `--map-height`, `--test-screen` | 216px, 560px, 330px | 200px, 490px, 300px |
+| `--letter-average` | 76px | 66px |
+| `--tree-node`, `--tree-halo`, `--tree-tick` | 12px, 36px, 14px | 11px, 32px, 12px |
+| `--tree-width` | 336 units | 250px |
+| `--tree-leaf-target`, from 1200px | 28px | 28px |
+
+Two floors, because labels stay at 12px and targets at 44px:
+
+- A phone is never narrower than its caption, up to 254px with the outline. If it were, the outline would stretch away from the screen, and the marks would leave what they point at.
+- The menu is not under 23px. "Work" is narrower than its 44px target, so the smaller it is, the wider the gap after it: at 23px the gaps between the links differ by about 3px, at 22px by 5px.
 
 ---
 
@@ -274,7 +302,9 @@ Required for every interactive element: **default, hover, focus, active** — pl
 
 **Current destination** — keeps its chalk underline drawn (D-055).
 
-**Touch targets** — minimum 44×44px, `--target-min`. The wordmark links wrap the wordmark and the full name, and meet the minimum on their own (D-051). Links inside a sentence use WCAG 2.5.5's inline exception (D-052).
+**Touch targets** — minimum 44×44px, `--target-min`. The wordmark links wrap the wordmark and the full name, and meet the minimum on their own (D-051). Links inside a sentence use WCAG 2.5.5's inline exception (D-052). One exception by size: from 1200px wide and up to 820px high, the links among the leaves of the Home's tree are 28px high, `--tree-leaf-target` (D-060).
+
+**Scrollbar** — hidden, on every page (D-060). Scrolling itself is untouched.
 
 ---
 

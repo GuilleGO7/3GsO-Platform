@@ -153,6 +153,8 @@ A successful visit does not require contact. It may simply mean the visitor leav
 
 **Mobile** — clarity, readability, effortless navigation, efficient use of vertical space.
 
+**Short screens** — on a laptop, whose page area is wide but low, the desktop composition holds and everything in it is smaller (D-060). The page has no visible scrollbar; it scrolls by wheel, touch, keyboard and anchor.
+
 **Consistency** — identity, hierarchy, content and interaction principles hold at every size.
 
 ### Adapt by Default, Redesign by Exception

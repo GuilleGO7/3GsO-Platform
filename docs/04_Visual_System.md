@@ -83,7 +83,7 @@ Body text prioritizes comfortable line length and never feels dense or compresse
 
 The layout system creates structure while preserving freedom for expressive composition.
 
-**Grid** — twelve columns with a 24px gutter (D-044). Titles, notes, figures and decisions sit on its columns; below 900px everything stacks to one column (D-052).
+**Grid** — twelve columns with a 24px gutter (D-044), less on short screens (D-060). Titles, notes, figures and decisions sit on its columns; below 900px everything stacks to one column (D-052).
 
 **Alignment** — major elements share alignment points. Intentional deviation is allowed when it strengthens composition.
 
@@ -152,6 +152,8 @@ The visual system adapts intelligently rather than scaling down.
 **Desktop** — the broadest canvas: large typography, editorial composition, generous whitespace, subtle motion.
 
 **Tablet** — preserves hierarchy while adapting grid and spacing.
+
+**Short screens** — the same composition, one or two steps smaller, so that a page opens on its whole statement and not on part of it. Running text and labels hold their size better than titles and distances do (D-060).
 
 **Mobile** — readability, clear hierarchy, touch-friendly interaction, efficient vertical space.
 
