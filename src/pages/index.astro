@@ -42,7 +42,7 @@ const lines = profile.sentence.map((line) => line.split(' '));
 const isTrunk = (word: string) => word === profile.sentenceEmphasis;
 ---
 
-<BaseLayout title={ui.siteName} description={profile.siteDescription} theme="night" motion="loops">
+<BaseLayout title={profile.name} description={profile.siteDescription} theme="night" motion="loops">
 	<div class="home">
 		<PauseMotion place="margin" />
 

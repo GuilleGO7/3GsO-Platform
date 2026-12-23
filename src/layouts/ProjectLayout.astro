@@ -65,7 +65,14 @@ const figureNumber = (index: number) => index + 2;
 const inUseNumber = (index: number) => figureNumber((full?.rules.length ?? 0) + index);
 ---
 
-<BaseLayout title={title} description={summary} type="article" image={ogImage} progress motion>
+<BaseLayout
+	title={title}
+	description={summary}
+	type="article"
+	image={ogImage ? { src: ogImage, alt: title } : undefined}
+	progress
+	motion
+>
 	<article class:list={['project', { centred: test }]}>
 		<header class="title-block grid" data-motion>
 			<div class="title-text">

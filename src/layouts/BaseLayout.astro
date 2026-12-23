@@ -6,20 +6,26 @@
  * accessibility foundations. Pages supply their own metadata through props;
  * nothing page-specific is hard-coded here.
  */
+import { existsSync } from 'node:fs';
+import { publicDir } from 'astro:config/server';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/prose.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { profile } from '../data/profile';
 import { ui } from '../data/ui';
 
 interface Props {
-	/** Page title. Used verbatim for <title>, Open Graph and Twitter. */
+	/** The page's name; the Home passes the full name. The rest of the title is added here (D-059). */
 	title: string;
 	/** One-sentence summary for search results and link previews. */
 	description: string;
-	/** Social preview image, root-relative (e.g. `/og/project.png`). Falls back to the site default. */
-	image?: string;
+	/**
+	 * Social preview: a 1200 × 630 PNG in `public/`, root-relative (e.g.
+	 * `/og/project.png`), and the words it shows. Falls back to the site's own.
+	 */
+	image?: { src: string; alt: string };
 	/** Overrides the canonical path when a page is reachable at more than one URL. */
 	canonical?: string;
 	/** Open Graph type. `article` for a project or a piece of thinking. */
@@ -56,12 +62,18 @@ const {
  */
 const canonicalUrl = new URL(canonical ?? Astro.url.pathname, Astro.site);
 
+/* "<page> · <name>"; the Home is the name itself, so the site's follows it (D-059). */
+const fullTitle = `${title} · ${title === profile.name ? ui.siteName : profile.name}`;
+
 /*
- * Every page previews with an image. Pages override it as soon as they have
- * one of their own — a project cover, for instance.
+ * Every page previews with an image, its own or the site's (D-059). Nothing
+ * else would notice a missing file, so it fails the build.
  */
-const DEFAULT_OG_IMAGE = '/og/default.png';
-const imageUrl = new URL(image ?? DEFAULT_OG_IMAGE, Astro.site);
+const preview = image ?? { src: '/og/home.png', alt: `${ui.siteName}, ${profile.name}` };
+if (!existsSync(new URL(`.${preview.src}`, publicDir))) {
+	throw new Error(`The social preview image public${preview.src} does not exist (D-059).`);
+}
+const imageUrl = new URL(preview.src, Astro.site);
 ---
 
 <html lang="en" data-theme={theme}>
@@ -70,7 +82,7 @@ const imageUrl = new URL(image ?? DEFAULT_OG_IMAGE, Astro.site);
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 
-		<title>{title}</title>
+		<title>{fullTitle}</title>
 		<meta name="description" content={description} />
 		{
 			noindex ? (
@@ -80,7 +92,9 @@ const imageUrl = new URL(image ?? DEFAULT_OG_IMAGE, Astro.site);
 			)
 		}
 
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
 		<!--
 			Only the display regular is preloaded (D-052): it sets the wordmark
@@ -95,16 +109,21 @@ const imageUrl = new URL(image ?? DEFAULT_OG_IMAGE, Astro.site);
 		/>
 
 		<meta property="og:type" content={type} />
-		<meta property="og:title" content={title} />
+		<meta property="og:title" content={fullTitle} />
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonicalUrl} />
 		<meta property="og:site_name" content={ui.siteName} />
 		<meta property="og:image" content={imageUrl} />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={preview.alt} />
 
 		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:title" content={title} />
+		<meta name="twitter:title" content={fullTitle} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={imageUrl} />
+		<meta name="twitter:image:alt" content={preview.alt} />
 
 		<!--
 			The motion gate (D-053). Blocking, in <head>, so the starting states

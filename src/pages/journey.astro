@@ -22,7 +22,12 @@ const { text, em } = story.heading;
 const [before, after] = text.split(em);
 ---
 
-<BaseLayout title={journey.label} description={story.description} motion>
+<BaseLayout
+	title={journey.label}
+	description={story.description}
+	image={{ src: '/og/journey.png', alt: journey.label }}
+	motion
+>
 	<div class="journey">
 		<div class="opening">
 			<div class="intro">

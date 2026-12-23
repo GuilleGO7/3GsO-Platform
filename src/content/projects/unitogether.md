@@ -19,6 +19,7 @@ featured: true
 order: 2
 links: {}
 drawing: unitogether
+ogImage: /og/unitogether.png
 note: Bachelor’s thesis, full stack, 2026. For Computer Science students at Complutense.
 # In the place of Fig. 1: the three tasks of its usability test, to be done
 # by the visitor (D-058).

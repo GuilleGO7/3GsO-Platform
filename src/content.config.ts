@@ -86,6 +86,7 @@ const projects = defineCollection({
 					label: z.string(),
 				})
 				.optional(),
+			/** Social preview, root-relative: a 1200 × 630 PNG that shows the title (D-059). */
 			ogImage: z.string().optional(),
 			draft: z.boolean(),
 			updated: z.coerce.date().optional(),
