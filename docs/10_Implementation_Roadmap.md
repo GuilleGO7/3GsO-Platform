@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the implementation phases, their order and the exit criteria that move the 3G'sO platform from an empty repository to a public v1.
-Last Updated: 2026-12-22
+Last Updated: 2026-12-23
 ---
 
 # Implementation Roadmap
@@ -53,7 +53,7 @@ No phase is complete until its exit criterion is met. Exit criteria are objectiv
 - Base styles and prose styles.
 - Self-host the four font files of the v2 identity, latin subset, and preload only the display regular (D-044, D-052; they replaced Fraunces and IBM Plex Sans).
 - `BaseLayout` and a metadata component covering title, description, canonical, Open Graph and Twitter.
-- Navigation (four destinations + Connect) and footer.
+- Navigation (the published destinations + Connect) and footer.
 - Designed `404`.
 - Accessibility foundations: skip link, landmarks, focus-visible ring, reduced-motion handling.
 
@@ -85,11 +85,10 @@ Metadata is built here rather than at the end, because the project-driven journe
 - Project page, finalized against the real project from Phase 2.
 - Journey.
 - Connect.
-- Thinking index and article layout.
-- Contextual linking between projects, journey entries and thinking.
+- Contextual linking between projects and journey entries.
 - Per-page metadata and static social images.
 
-**Exit criterion:** all seven routes render, no page is a dead end, and every internal link resolves.
+**Exit criterion:** all five routes and the `404` render, no page is a dead end, and every internal link resolves.
 
 ---
 
@@ -101,12 +100,11 @@ Metadata is built here rather than at the end, because the project-driven journe
 - Journey entries: education, projects, experience (D-056).
 - Profile copy for the Home.
 - Project imagery and supporting media.
-- Thinking pieces, if the two-piece standard is met.
 - Review every page against `05_Content_Strategy.md` and the tone in `01_Brand_Identity.md`.
 
 Content is written progressively. A small amount of strong, authentic content beats a large amount of unfinished material.
 
-**Exit criterion:** no placeholder text remains anywhere, and the Thinking decision — publish or omit — is made and applied.
+**Exit criterion:** no placeholder text remains anywhere. Thinking is left out of v1, signed on 2026-12-23 (D-017, amended).
 
 ---
 
@@ -164,7 +162,7 @@ The first release does not need to contain everything 3G'sO could become. It nee
 
 Development is driven by real observation rather than assumption.
 
-Likely next steps, in no fixed order: additional projects, deeper project narratives, more thinking, a custom domain, and any deferred item from `09_Feature_Specification.md` whose condition has been met.
+Likely next steps, in no fixed order: additional projects, deeper project narratives, Thinking once it has two strong pieces (D-017), a custom domain, and any deferred item from `09_Feature_Specification.md` whose condition has been met.
 
 Every future addition is evaluated against `01_Brand_Identity.md`, `02_Experience_Architecture.md`, `07_Technology_Architecture.md` and `09_Feature_Specification.md`, and recorded in `12_Decision_Record.md`.
 

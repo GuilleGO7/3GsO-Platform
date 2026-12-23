@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the definitive information architecture, navigation and content hierarchy of the 3G'sO platform.
-Last Updated: 2026-12-22
+Last Updated: 2026-12-23
 ---
 
 # Experience Architecture
@@ -39,7 +39,7 @@ Visitors arrive with different objectives. The architecture accommodates all of 
 
 3G'sO is a single connected experience organized around **four destinations and one persistent action**.
 
-This is the definitive model. No other section, taxonomy or destination exists in v1.
+This is the definitive model. No other section, taxonomy or destination exists. v1 launches without Thinking, which is built later (D-017, amended).
 
 | Route | Destination | Contains |
 |---|---|---|
@@ -47,8 +47,8 @@ This is the definitive model. No other section, taxonomy or destination exists i
 | `/work` | **Work** | Curated index of projects |
 | `/work/[slug]` | *(project)* | A single project's narrative, at brief or full depth: Pidio at full depth, UniTogether at brief (D-058) |
 | `/journey` | **Journey** | Education, projects and jobs as one line drawn from their dates, ending in Pidio and AI (D-056) |
-| `/thinking` | **Thinking** | Index of written ideas and perspectives |
-| `/thinking/[slug]` | *(piece)* | A single long-form piece |
+| `/thinking` | **Thinking** | Index of written ideas and perspectives. Not in v1 (D-017) |
+| `/thinking/[slug]` | *(piece)* | A single long-form piece. Not in v1 (D-017) |
 | `/connect` | **Connect** | Direct, low-friction paths to a professional conversation, and the CV as a download (D-049) |
 | `404` | — | A designed recovery page that offers real next steps |
 
@@ -80,7 +80,7 @@ A case study is a project written at full depth. There is no separate case-study
 
 Navigation is minimal, persistent and secondary to the content.
 
-Primary navigation contains exactly four destinations — **Home, Work, Thinking, Journey** — plus a persistent **Connect** action.
+Primary navigation contains exactly four destinations — **Home, Work, Thinking, Journey** — plus a persistent **Connect** action. In v1 it lists them without Thinking.
 
 In the header and in the footer, Home's link is the wordmark, which carries the full name beneath it (D-051). The navigation beside it lists Work, Thinking, Journey and Connect, each only once its page exists (D-055). `src/data/nav.ts` decides it, and no link on the site may lead to a page that does not exist.
 
@@ -92,7 +92,7 @@ Navigation must:
 - Allow direct movement to any destination.
 - Preserve the feeling of a single connected platform.
 
-If Thinking has no published pieces at launch, its route is not generated, so its destination is not listed. The architecture does not change when it appears; see `09_Feature_Specification.md`.
+Thinking is left out of v1, so it has no route and is not listed. The architecture does not change when it appears; see `09_Feature_Specification.md`.
 
 ### Contextual Navigation
 
@@ -107,7 +107,7 @@ Journey entries declare their related projects in content, so these connections 
 
 ### Mobile Navigation
 
-On mobile, the four destinations and the Connect action remain immediately accessible without introducing unnecessary interaction or visual complexity.
+On mobile, the published destinations and the Connect action remain immediately accessible without introducing unnecessary interaction or visual complexity.
 
 ---
 

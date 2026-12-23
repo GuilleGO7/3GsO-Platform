@@ -34,14 +34,13 @@ Everything listed here ships in the first public version.
 
 ### Routes
 
-All seven routes in `02_Experience_Architecture.md`: `/`, `/work`, `/work/[slug]`, `/journey`, `/thinking`, `/thinking/[slug]`, `/connect`, and a designed `404`.
+Five of the seven routes in `02_Experience_Architecture.md`: `/`, `/work`, `/work/[slug]`, `/journey` and `/connect`, and a designed `404`. The other two, `/thinking` and `/thinking/[slug]`, are not in v1 (D-017, amended).
 
 ### Content at Launch
 
 - **2–3 projects**, at least one written at full depth.
 - **Journey** populated with real education, projects and experience, ending in Pidio and AI (D-056).
 - **Profile** copy written for the Home.
-- **Thinking** — conditional, see below.
 
 ### Home
 
@@ -59,11 +58,11 @@ Each project follows the canonical narrative in `05_Content_Strategy.md` at eith
 
 Education, projects and experience presented as an evolution rather than a résumé: from 900px a map drawn from the dates and a line through the stages; below, a list whose stages open in place. It ends in Pidio and AI. There is no Now block (D-056).
 
-### Thinking — Conditional
+### Thinking — Not in v1
 
-Routes, index and article layout are **built in v1**. The cost is content, not code.
+v1 launches without Thinking, signed on 2026-12-23 (D-017, amended). Its routes, index and article layout are not built, and the navigation does not list it. Only the collection's schema and a hidden navigation entry exist.
 
-**Publication gate: at least two genuinely strong pieces.** If that bar is not met at launch, the collection is empty, the route is not generated, and the destination is omitted from navigation. Nothing else changes. Thinking then appears in a later release with no redesign and no architectural change.
+**Condition to build it: at least two genuinely strong pieces.** It then appears in a later release with no redesign and no architectural change.
 
 This is a content standard, not a technical limitation. An empty or thin Thinking section damages the platform more than its absence.
 
@@ -101,7 +100,8 @@ Removed or deferred, each with the condition that would bring it back.
 | Custom domain | Worth the recurring cost; no code impact |
 | Theme switching | The report, with its night ground on the Home (D-044, D-054), proves limiting |
 | Spanish / i18n | The audience proves ES-primary; strings already externalized |
-| RSS | Ships alongside Thinking if Thinking ships |
+| Thinking | Two genuinely strong pieces exist (D-017, amended) |
+| RSS | Ships alongside Thinking |
 | MDX | A project page genuinely needs components inline |
 | UI framework islands | A genuinely interactive feature appears |
 | View transitions | A signed effect needs them; D-048 allows them, and they are unused |
@@ -157,10 +157,10 @@ High value and low complexity is built. Low value and high complexity is rejecte
 
 v1 is complete when **all** of the following are true:
 
-1. All seven routes render with real content — no placeholder text anywhere.
+1. All five routes and the `404` render with real content — no placeholder text anywhere.
 2. At least two projects are published, at least one at full depth. A project without its own page does not count. Pidio and UniTogether both have one (D-050, amended by D-058).
 3. Journey is populated with real entries and ends in Pidio and AI (D-056).
-4. Thinking either has two strong pieces published, or is cleanly absent.
+4. Thinking is cleanly absent: no route, no link and no mention in the navigation (D-017, amended).
 5. Every performance and accessibility target in `11_Technical_Standards.md` passes on a production build.
 6. Every internal and external link resolves.
 7. Every page has complete, correct metadata and a working social preview.

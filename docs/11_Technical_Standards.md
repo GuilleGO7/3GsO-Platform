@@ -39,7 +39,7 @@ These are the numbers. They are verified on a production build, not in developme
 | Lighthouse Performance (mobile) | ≥ 95 |
 | Lighthouse Accessibility | 100 |
 | Lighthouse Best Practices | ≥ 95 |
-| Lighthouse SEO | ≥ 95 |
+| Lighthouse SEO | ≥ 95, on the pages that are indexed. The `404` is out on purpose: it answers 404 and carries `noindex` |
 | LCP | < 2.0s |
 | CLS | < 0.05 |
 | INP | < 200ms |

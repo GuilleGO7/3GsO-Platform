@@ -44,11 +44,10 @@ This is the target structure for v1. What does not exist yet is created when it 
 │   ├── components/             Reusable interface elements
 │   │   ├── drawings/           The stage drawings, the CV's page and what a test showed (D-056, D-058)
 │   │   └── sections/           Page-level composed blocks
-│   ├── layouts/                BaseLayout, ProjectLayout, ArticleLayout
+│   ├── layouts/                BaseLayout, ProjectLayout
 │   ├── pages/                  File-based routes
 │   ├── content/                Markdown collections
 │   │   ├── projects/
-│   │   ├── thinking/
 │   │   └── journey/
 │   ├── data/                   Typed singletons and UI strings
 │   ├── lib/                    Shared helpers
@@ -84,15 +83,14 @@ src/pages/
 ├── work/
 │   ├── index.astro             /work
 │   └── [slug].astro            /work/[slug]
-├── thinking/
-│   ├── index.astro             /thinking
-│   └── [slug].astro            /thinking/[slug]
 ├── journey.astro               /journey
 ├── connect.astro               /connect
 └── 404.astro
 ```
 
-Seven routes plus a designed `404` — eight page files over three layouts (`BaseLayout`, `ProjectLayout`, `ArticleLayout`). No route exists that is not in this list.
+Five routes plus a designed `404` — six page files over two layouts (`BaseLayout`, `ProjectLayout`). No route exists that is not in this list.
+
+Thinking is not in v1 (D-017, amended). When it is built it adds `src/pages/thinking/`, for `/thinking` and `/thinking/[slug]`, an article layout and `src/content/thinking/`.
 
 ### Directories Deliberately Absent
 
@@ -182,6 +180,8 @@ The page follows the anatomy in `05_Content_Strategy.md` (D-045). A full-depth p
 `coverAlt` is required by the schema wherever there is a cover, which makes missing alt text a build failure rather than an audit finding.
 
 ### `thinking`
+
+Its schema is defined and it has no entries: Thinking is not in v1 (D-017, amended). Until its directory exists, the build prints one warning about it.
 
 ```
 title            string

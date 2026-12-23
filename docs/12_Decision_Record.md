@@ -102,6 +102,7 @@ The original system specified values with no consumer — four elevation levels 
 
 **D-017 · Thinking is built in v1, published only with two strong pieces**
 The routes cost little; the content costs everything. An empty or thin Thinking section damages the platform more than its absence. If the bar is unmet, the route is not generated and the destination is omitted from navigation, with no redesign needed later.
+*Amended 2026-12-23:* v1 launches without Thinking, signed by Guillermo. Its routes, index and article layout are not built in v1 and come later; only the collection's schema and the navigation entry, which stays hidden until its page exists (D-055), are in the code. Two strong pieces remain the condition to build it.
 
 **D-018 · No contact form**
 A form requires a backend, spam handling and an email service to do less than a direct email link. Settled, not deferred.
@@ -257,6 +258,7 @@ Measured against clients that do reach the site, the tags are correct. The same 
 The cause is unconfirmed. The likely explanation is Cloudflare's anti-abuse protection on `*.workers.dev` turning away LinkedIn's crawler, but confirming it would require enabling Workers Observability, which is instrumentation the platform has not justified. Registering a custom domain was considered and rejected on the same ground: D-024 fixes zero recurring cost as a constraint, and buying a domain to resolve an unconfirmed cause would be implementing against an inference.
 
 *Revisit if* the hostname changes (D-023, as amended by D-032), or if reach on LinkedIn grows enough to justify enabling observability and confirming the cause.
+*Checked again 2026-12-23:* the Post Inspector still answers "Unable to connect to server" for the production URL.
 
 **D-037 · Unmatched routes serve the designed 404; SPA fallback rejected**
 `wrangler.jsonc` sets `not_found_handling` to `"404-page"`. The default, `"none"`, returns an empty body — which is what production served before `9881d05`, even though Astro was generating `dist/404.html` correctly. The designed page existed the whole time and was simply never reached.
@@ -440,8 +442,4 @@ The icon is 3G'sO over its red chalk line, on black: an SVG, with an ICO for bro
 
 ## Open Questions
 
-Not yet decided. Listed so they are not mistaken for oversights.
-
-| Question | Needed by |
-|---|---|
-| Whether Thinking will meet its two-piece standard before launch | Phase 4 |
+Questions not yet decided are listed here, so they are not mistaken for oversights. None is listed now: the last one, whether Thinking would be ready before launch, closed on 2026-12-23 (D-017, amended).

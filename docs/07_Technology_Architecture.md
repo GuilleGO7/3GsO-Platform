@@ -43,7 +43,7 @@ The alternatives were rejected on the same criterion: a general-purpose applicat
 
 ### Why No UI Framework
 
-No island in v1 earns a framework runtime. The only interactive elements are a mobile navigation toggle and small progressive enhancements, which vanilla TypeScript handles in a few lines.
+No island in v1 earns a framework runtime. The only interactive elements are small progressive enhancements, which vanilla TypeScript handles in a few lines.
 
 Astro supports adding a framework later, per component, without restructuring the project. This is a deferral, not an exclusion.
 
