@@ -1,0 +1,8 @@
+# Security headers for every path (D-059). No script-src or style-src: the
+# site has inline scripts and styles, and a list of hashes would break
+# silently at the next change.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'none'
