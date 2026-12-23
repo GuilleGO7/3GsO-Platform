@@ -8,12 +8,14 @@ import { Image } from 'astro:assets';
 
 interface Props {
 	image: ImageMetadata;
+	/** The widest it is shown, in CSS pixels, so its file is never enlarged. */
+	width?: number;
 }
 
-const { image } = Astro.props;
+const { image, width = 56 } = Astro.props;
 ---
 
-<Image class="icon" src={image} alt="" width={56} densities={[1, 2, 3]} />
+<Image class="icon" src={image} alt="" width={width} densities={[1, 2, 3]} />
 
 <style>
 	.icon {

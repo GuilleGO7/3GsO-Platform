@@ -244,7 +244,6 @@
 	--tree-dim: 0.22;
 	/* The halo of a point of light, at rest. */
 	--halo-rest: 0.45;
-	--wordmark-width: 260px;
 	--card-height: 256px;
 	--seat: 18px;
 	--radius-drawing: 18px;
@@ -287,6 +286,8 @@
 	/* A screen's least height, and the most it takes where they stack. */
 	--test-screen: 384px;
 	--test-width: 460px;
+	/* The most its button takes. */
+	--test-button: 260px;
 	--letter-average: 92px;
 	--switch-width: 60px;
 	--switch-height: 34px;
