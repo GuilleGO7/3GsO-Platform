@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the visual direction and intent of the 3G'sO platform.
-Last Updated: 2026-12-22
+Last Updated: 2026-12-23
 ---
 
 # Visual System
@@ -75,7 +75,7 @@ Three roles, three families (D-044):
 - **Text — Geist.** Body copy, interface text and facts.
 - **Labels and data — Geist Mono.** Uppercase with +0.04em tracking, in muted grey: labels, captions, figure references.
 
-Body text prioritizes comfortable line length and never feels dense or compressed. Hierarchy comes from size, face, spacing and position — not from an accumulation of weights and styles. The scale has twelve roles (D-052, amended); its values are owned by `06_Design_System.md`.
+Body text prioritizes comfortable line length and never feels dense or compressed. Hierarchy comes from size, face, spacing and position — not from an accumulation of weights and styles. The scale has thirteen roles (D-052, amended); its values are owned by `06_Design_System.md`.
 
 ---
 

@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the concrete design tokens, component rules and responsive behaviour of the 3G'sO platform.
-Last Updated: 2026-12-22
+Last Updated: 2026-12-23
 ---
 
 # Design System
@@ -108,7 +108,7 @@ The words inside a stage drawing are sized in the units of the drawing (`--lette
 |---|---|---|---|---|---|
 | `--text-hero` | 52 → 120px | display | 0.96 | −0.025em | The `h1` of the Home, `/work` and `/connect` |
 | `--text-email` | 12.4 → 7.1cqi | display | 1.05 | −0.02em | The email on `/connect`, a share of its container: three lines below 900px, from margin to margin above |
-| `--text-display` | 48 → 88px | display | 1.00 | −0.02em | The page title (`h1`); from 1200px, the greetings on `/connect` |
+| `--text-display` | 48 → 88px | display | 1.00 | −0.02em | The page title (`h1`); Pidio's name on the Home; from 1200px, the greetings on `/connect` |
 | `--text-figure` | 40 → 56px | display | 1.00 | 0 | Headline figures, the closing rows, the projects on `/work`, the ways on `/connect` |
 | `--text-section` | 36 → 52px | display | 1.05 | −0.02em | Section headings (`h2`), the wordmark |
 | `--text-destination` | 30 → 40px | display | 1.10 | −0.01em | The footer navigation, the names in the tree |
@@ -206,7 +206,7 @@ Marks drawn on screenshots (the loop, its leader and connecting lines, underline
 
 **The drawn cards of the Home are exempt** (D-054): `--radius-drawing` 18px, a 2px outline in `--color-outline`, on `--color-surface`.
 
-**The three screens of UniTogether's test are exempt** (D-058): `--radius-drawing`, on `--color-bg`. In `tokens.css` under their own heading: `--test-node` 44px, the numbered points; `--test-screen` 384px, a screen's least height; `--test-width` 460px, the most it takes where they stack; `--letter-average` 92px; the switch, `--switch-width` 60px by `--switch-height` 34px. `--letter-grown` 130px is the lettering that grew, in the drawing of what the test showed.
+**The three screens of UniTogether's test are exempt** (D-058): `--radius-drawing`, on `--color-bg`. In `tokens.css` under their own heading: `--test-node` 44px, the numbered points; `--test-screen` 384px, a screen's least height; `--test-width` 460px, the most it takes where they stack; `--test-button` 260px, the most its button takes; `--letter-average` 92px; the switch, `--switch-width` 60px by `--switch-height` 34px. `--letter-grown` 130px is the lettering that grew, in the drawing of what the test showed.
 
 **The phone outline is exempt** (D-052): it is a drawn device illustration, not interface, in `--color-outline`. Its geometry is tokenised: `--phone-width` 282px, `--phone-ratio` 1170 / 2402, `--phone-ratio-full` 1170 / 2532 for a screenshot whose status bar is covered rather than cropped (`PhoneFigure` picks it from the image's own size, and any other size fails the build), `--phone-padding` 7px, `--phone-radius` 46px, `--phone-screen-radius` 37px. In the rules section, `--phone-width-rule` 320px applies from 1200px, where each phone starts half way down the one before it (D-045, amended 2026-12-14). It is a generic outline, never a simulated device of a real brand (D-046).
 
@@ -288,13 +288,15 @@ Components are built from tokens and stay minimal.
 
 **Chalk underline** (`ChalkUnderline.astro`) — a stroke under a link or a word, through its own chalk filter. A label has no fixed width, so the drawing stretches along its length only; its height, and so its stroke, is fixed.
 
-**Home** (D-054) — the sentence and the tree, Pidio with its phone, UniTogether with its cards. From 1200px the tree stands to the right of the sentence; below, it runs down the left margin.
+**Home** (D-054) — the sentence and the tree, Pidio with its app icon, its name and its phone, UniTogether with its cards. From 1200px the tree stands to the right of the sentence; below, it runs down the left margin.
 
 **Journey** (D-056) — from 900px the map, whose lines are computed from the entries' dates at build time, then the way: a line down the centre with the drawing on one side and the text on the other, forking into three cards and ending in two halves. Below 900px, a list of `<details>`, one open at a time, then Pidio and AI. The branches of a fork are drawn by the cards they reach, so they land at any width.
 
 **Stage drawing** (`components/drawings/`) — one image with one name. The chalk is static under a cover in the paper's colour that withdraws, with the ink drawn on top (D-053, amended).
 
 **Work and Connect** (D-057) — a centred title in the hero role, then blocks that run from margin to margin: two halves on `/work`; the email, three ways, four languages and the courses on `/connect`.
+
+**App icon** (`AppIcon.astro`) — a product's icon beside its name, sized by the name: `--icon-size` 0.95em, `--icon-radius` 0.2em. On the Home, `/work` and `/journey`. It takes the widest it is shown, so its file is never enlarged.
 
 **Closing row** (`ClosingRow.astro`) — a link to the next page, whose line runs to the right margin.
 

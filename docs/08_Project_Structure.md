@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the Astro repository structure, content model and naming conventions of the 3G'sO platform.
-Last Updated: 2026-12-22
+Last Updated: 2026-12-23
 ---
 
 # Project Structure
@@ -30,9 +30,12 @@ This is the target structure for v1. What does not exist yet is created when it 
 ├── docs/                       Project documentation (source of truth)
 ├── public/                     Served verbatim, referenced by absolute URL
 │   ├── fonts/                  Self-hosted woff2
-│   ├── og/                     Static social preview images
+│   ├── og/                     Static social preview images, 1200 × 630 (D-059)
 │   ├── cv/                     The published CV, one PDF (D-049)
-│   ├── favicon.svg
+│   ├── _headers                Security headers; read by Cloudflare, not served (D-059)
+│   ├── favicon.svg             The icon
+│   ├── favicon.ico             The same at 16, 32 and 48px
+│   ├── apple-touch-icon.png    The same at 180px
 │   └── robots.txt
 ├── src/
 │   ├── assets/                 Processed and optimized by Astro
@@ -66,7 +69,7 @@ This is the target structure for v1. What does not exist yet is created when it 
 
 This distinction is binding, because getting it wrong silently forfeits image optimization.
 
-- **`public/`** — files served exactly as they are, referenced by absolute path: fonts, favicon, `robots.txt`, static social images, the published CV.
+- **`public/`** — files served exactly as they are, referenced by absolute path: fonts, the icons, `robots.txt`, static social images, the published CV. The one exception is `_headers`, which Cloudflare reads and does not serve. The social images, `favicon.svg` and `apple-touch-icon.png` carry Content Credentials (C2PA), so they are never recompressed.
 - **`src/assets/`** — anything Astro should process: all project imagery and photography, imported into components and rendered through `astro:assets`.
 
 Project images always live in `src/assets/images/`. They are never placed in `public/`.
@@ -138,7 +141,7 @@ coverMark        { box, leaderY, label }?  — the chalk loop on Fig. 1 (D-053)
 icon             image()?          — the app icon, beside the name (D-057)
 drawing          string?           — a stage drawing, on /work
 note             string            — the line under the headline on /work
-ogImage          string?
+ogImage          string?           — social preview, a 1200 × 630 PNG in public/og/ (D-059)
 draft            boolean
 updated          date?
 ```

@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the engineering standards, measurable quality targets and Git workflow of the 3G'sO codebase.
-Last Updated: 2026-12-22
+Last Updated: 2026-12-23
 ---
 
 # Technical Standards
@@ -180,7 +180,7 @@ Static output removes most of the attack surface. What applies:
 - **Secrets** — none exist in v1. If one is needed, it lives in an environment variable, never in the repository. `.env` is gitignored.
 - **External input** — none is accepted. If that changes, it is untrusted by default.
 - **External links** — `rel="noopener"` on any `target="_blank"`.
-- **Headers** — a minimal security header set configured at the hosting layer.
+- **Headers** — a minimal security header set for every path, in `public/_headers`: `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` and a `Content-Security-Policy` without `script-src` or `style-src` (D-059). A new form, frame or embedded object is checked against it.
 - **Authentication** — none. If ever introduced, it follows established practice and is not implemented casually.
 
 ---

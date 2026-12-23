@@ -2,7 +2,7 @@
 Document Version: 1.0
 Status: Living document
 Purpose: Record meaningful decisions made about the 3G'sO platform, with the reasoning behind them.
-Last Updated: 2026-12-22
+Last Updated: 2026-12-23
 ---
 
 # Decision Record
@@ -402,6 +402,7 @@ The tree, the phone and the cards move in continuous loops of 6.5, 10 and 15 sec
 *Revisit if* /journey ships, the loops cost frames in WebKit, or LCP passes 2.0 s.
 *Amended 2026-12-22:* below 1200px UniTogether leaves the tree's indent, because the line ends at the phone; below 900px, where its cards stack, its intro is centred.
 *Amended 2026-12-22 by D-056 and D-049:* /journey and the CV exist, so the Journey branch is a link and the Connect branch gains a CV leaf. The degree reads Computer Science Engineering. Nothing else on the Home moves.
+*Amended 2026-12-23:* Pidio shows its app icon and its name in the display face, as on /work, instead of its wordmark. Guillermo did not like the wordmark and left the choice to Claude. The light in the wordmark's O goes with it; the icon and the name do not move.
 
 **D-055 · Header and footer A; navigation lists only pages that exist**
 Signed by Guillermo on 16 and 21 December 2026, for the whole site. The header keeps the identity block on the left and sets the navigation on the right in Instrument Serif, 24 to 26px, vertically centred with it. The footer sets the identity and the navigation at 30 to 40px, a thin rule, the public email at 18 to 34px with its chalk underline drawn, then LinkedIn, GitHub and the time in Madrid. Below 900px the navigation sits under the identity, and the rows spread from margin to margin. Hover, for a precise pointer, sets the accent and draws a chalk underline in 380 ms; the current page keeps its underline. Each underline has its own chalk filter (D-053). This replaces the previous header and the look of the D-047 colophon. Its content, its clock, the 44px targets and the accessible names of D-051 stay.
@@ -421,6 +422,19 @@ Signed by Guillermo on 22 December 2026. Both open with a centred h1 in the hero
 **D-058 · UniTogether: a page that opens with its test**
 Signed by Guillermo on 22 December 2026. UniTogether has a page at brief depth, on the one route and layout of every project. In the place of Fig. 1 it opens with its usability test, for the visitor to take: rate a subject, take a seat, report without a name. The controls are native and work without JavaScript, and nothing on the page moves when a value changes. A chalk tick marks each task done and withdraws if it is undone. What the test showed follows, in two drawings, then where it stands. Everything is centred, from margin to margin. The figures in the three screens are examples, and the page says so.
 *Revisit if* UniTogether goes live, a second project wants a test, or a browser that visitors use lacks `:has()`.
+*Amended 2026-12-23:* Guillermo saw the first drawing of what the test showed on his iPhone on 2026-12-22, and it runs smoothly. The WebKit frame of 55 to 84 ms measured while it draws is accepted.
+
+---
+
+## 2026-12-23 — Launch
+
+**D-059 · How the site looks when it is shared, and its security headers**
+Signed by Guillermo on 22 and 23 December 2026. Four social images, 1200 × 630, in the Home's night palette: the site's own, which the Home, /work, /connect and the 404 use, and one each for /journey, Pidio and UniTogether. Their addresses are new on purpose, because apps cache the old one; the image of the previous identity is deleted. Every page states its image's size, type and alt, and the alt is only what the image says. An image that names a file that does not exist fails the build (`BaseLayout.astro`).
+Titles are built in one place: the Home is "<name> · 3G'sO" and every other page, the 404 included, is "<page> · <name>". The visible h1 does not change.
+The icon is 3G'sO over its red chalk line, on black: an SVG, with an ICO for browsers that do not take it and a 180px PNG for Apple devices.
+`public/_headers` sends four headers on every path: `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, and a `Content-Security-Policy` that closes `base-uri`, `object-src`, `frame-ancestors` and `form-action`. It has no `script-src` or `style-src`: the site has inline scripts and styles, and a list of their hashes would break silently at the next change.
+*Accepted consequence:* at 16px the icon is recognised by its black and its red line, not read. The policy does not limit which scripts run. A new project needs its own image, or it shares the site's.
+*Revisit if* the site takes a form, an embed or a script from elsewhere, or the pages pass ten (09).
 
 ---
 

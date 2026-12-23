@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the functional scope of the 3G'sO platform and the exact boundaries of v1.
-Last Updated: 2026-12-22
+Last Updated: 2026-12-23
 ---
 
 # Feature Specification
@@ -78,7 +78,7 @@ The email from margin to margin, LinkedIn, the CV as a one-page PDF (D-049) and 
 - **Responsive** across three breakpoints, adapt-by-default per `02_Experience_Architecture.md`.
 - **Accessible** to WCAG 2.2 AA, verified per `11_Technical_Standards.md`.
 - **Fast**, against the measured budget in `11_Technical_Standards.md`.
-- **Discoverable** — per-page title, description, canonical URL, Open Graph and Twitter tags, static social preview images, `sitemap-index.xml`, `robots.txt`.
+- **Discoverable** — per-page title, description, canonical URL, Open Graph and Twitter tags, static social preview images, the icons (D-059), `sitemap-index.xml`, `robots.txt`.
 
 Metadata is foundational, not an optimization step: the project-driven journey depends entirely on how a shared link previews.
 

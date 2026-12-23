@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the confirmed technology stack, engineering principles and long-term technical direction of the 3G'sO platform.
-Last Updated: 2026-11-26
+Last Updated: 2026-12-23
 ---
 
 # Technology Architecture
@@ -167,7 +167,7 @@ What remains applies:
 - **Secrets** — none exist in v1. If one is needed, it lives in an environment variable, never in the repository. `.env` is gitignored.
 - **Dependencies** — three of them, kept current and reviewed before every addition.
 - **External input** — none is accepted. Should that change, it is untrusted by default.
-- **Headers** — a minimal security header set is configured at the hosting layer.
+- **Headers** — a minimal security header set, in `public/_headers`, which Cloudflare applies to every path (D-059).
 - **External links** — `rel="noopener"` on any `target="_blank"`.
 
 ---
