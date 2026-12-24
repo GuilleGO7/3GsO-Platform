@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the functional scope of the 3G'sO platform and the exact boundaries of v1.
-Last Updated: 2026-12-23
+Last Updated: 2026-12-24
 ---
 
 # Feature Specification
@@ -97,7 +97,7 @@ Removed or deferred, each with the condition that would bring it back.
 | Tag or filter pages | More than 10 projects or 15 articles |
 | Contact form | A direct email link demonstrably loses contacts |
 | Analytics | A specific question needs measuring; must remain free and cookieless |
-| Custom domain | Worth the recurring cost; no code impact |
+| A domain with Guillermo's own name | Worth the recurring cost, or Pidio and `pidio.app` part ways (D-061) |
 | Theme switching | The report, with its night ground on the Home (D-044, D-054), proves limiting |
 | Spanish / i18n | The audience proves ES-primary; strings already externalized |
 | Thinking | Two genuinely strong pieces exist (D-017, amended) |

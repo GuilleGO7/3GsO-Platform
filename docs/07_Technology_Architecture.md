@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the confirmed technology stack, engineering principles and long-term technical direction of the 3G'sO platform.
-Last Updated: 2026-12-23
+Last Updated: 2026-12-24
 ---
 
 # Technology Architecture
@@ -29,7 +29,7 @@ These decisions are made. They are not open questions.
 | SEO | Hand-written metadata component + `@astrojs/sitemap` |
 | Backend | **None** |
 | Database | **None** |
-| Hosting | **Cloudflare Workers** with static assets, free tier, `*.workers.dev` |
+| Hosting | **Cloudflare Workers** with static assets, free tier, at `guillermo.pidio.app` (D-061) |
 | Analytics | **None** |
 | Recurring cost | **€0** |
 
@@ -85,11 +85,11 @@ Content lives as Markdown with typed, Zod-validated frontmatter. Invalid or inco
 
 **The platform has zero recurring software or infrastructure cost.**
 
-Hosting, HTTPS, builds and preview deployments are all covered by the Cloudflare free tier. No domain is registered in v1; the platform launches on its `*.workers.dev` URL. No analytics service is used. No paid font, asset or service is used.
+Hosting, HTTPS, builds and preview deployments are all covered by the Cloudflare free tier. The address is a subdomain of `pidio.app`, a domain Guillermo already pays for because Pidio uses it, so the platform adds no cost (D-061). No analytics service is used. No paid font, asset or service is used.
 
 The only development tool paid for by the creator is Claude Pro, which is an existing resource and not a platform dependency.
 
-Paid services may be introduced later when they provide clear, justified value — a custom domain being the most likely first candidate. Any such cost must be a deliberate decision recorded in `12_Decision_Record.md`, never an accidental dependency.
+Paid services may be introduced later when they provide clear, justified value — a domain with Guillermo's own name being the most likely first candidate. Any such cost must be a deliberate decision recorded in `12_Decision_Record.md`, never an accidental dependency.
 
 ---
 
@@ -154,7 +154,7 @@ This is the only concession made to a deferred capability, and it costs nothing 
 
 **Environments** — local development and production. Branch previews cover everything a staging environment would.
 
-**Domain** — none in v1. The site URL is read from configuration, so registering a domain later is a configuration change and a DNS record, with no code impact.
+**Domain** — `https://guillermo.pidio.app` is the main address (D-061). The canonicals, the sitemap and the social tags read it from `site` in `astro.config.mjs`; `public/robots.txt` names it too. The domain is connected to the Worker in the Cloudflare dashboard, not in `wrangler.jsonc`, whose comment says why. The `*.workers.dev` address keeps answering, and branch previews live there.
 
 ---
 

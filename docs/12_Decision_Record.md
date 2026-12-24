@@ -2,7 +2,7 @@
 Document Version: 1.0
 Status: Living document
 Purpose: Record meaningful decisions made about the 3G'sO platform, with the reasoning behind them.
-Last Updated: 2026-12-23
+Last Updated: 2026-12-24
 ---
 
 # Decision Record
@@ -131,6 +131,7 @@ A genuinely free tier with unlimited bandwidth, automatic HTTPS, branch previews
 A domain is the only recurring cost the platform would carry, and it blocks nothing. The site URL is read from configuration, so registering one later is a config change and a DNS record.
 *Revisit* whenever the brand benefit is judged worth roughly €10/year. This is the most likely first accepted cost.
 *Amended 2026-08-13 by D-032:* the launch hostname is `*.workers.dev`. The decision not to register a domain in v1 is unchanged.
+*Amended 2026-12-24 by D-061:* the main address is `guillermo.pidio.app`. No domain was registered for the platform: it is a subdomain of one Guillermo already had for Pidio.
 
 **D-024 · Zero recurring cost is a constraint, not an aspiration**
 Every technology decision is filtered through it. Accepting a cost requires an entry here.
@@ -190,6 +191,7 @@ Every property D-022 selected Cloudflare for is unchanged: a genuinely free tier
 What changes is the hostname, and only the hostname. D-023's substance — no custom domain in v1, no recurring cost — stands exactly as written; `*.pages.dev` simply becomes `*.workers.dev`. The site URL is read from `site` in `astro.config.mjs`, so registering a domain later remains a configuration change and a DNS record.
 
 *Revisit* together with D-023, whenever a custom domain is judged worth its cost.
+*Amended 2026-12-24 by D-061:* the main address is `guillermo.pidio.app`, on the same Worker. The `*.workers.dev` address keeps answering, and branch previews stay on it.
 
 **D-033 · `@astrojs/check` and `typescript` as development dependencies**
 `10_Implementation_Roadmap.md` requires `astro check` as a script in Phase 0, and `11_Technical_Standards.md` requires it to pass before any commit is considered complete. The command does not ship with Astro: it requires `@astrojs/check`, which in turn requires `typescript`.
@@ -259,6 +261,7 @@ The cause is unconfirmed. The likely explanation is Cloudflare's anti-abuse prot
 
 *Revisit if* the hostname changes (D-023, as amended by D-032), or if reach on LinkedIn grows enough to justify enabling observability and confirming the cause.
 *Checked again 2026-12-23:* the Post Inspector still answers "Unable to connect to server" for the production URL.
+*Amended 2026-12-24 by D-061:* the Post Inspector reads the same site at `guillermo.pidio.app`, and not at `*.workers.dev`. That supports the idea that the hostname was the cause. It is evidence, not proof.
 
 **D-037 · Unmatched routes serve the designed 404; SPA fallback rejected**
 `wrangler.jsonc` sets `not_found_handling` to `"404-page"`. The default, `"none"`, returns an empty body — which is what production served before `9881d05`, even though Astro was generating `dist/404.html` correctly. The designed page existed the whole time and was simply never reached.
@@ -448,6 +451,19 @@ The links among the leaves of the Home's tree are 28px high from 1200px wide and
 The scrollbar is hidden on every page. The page still scrolls by wheel, touch, keyboard and anchor.
 *Accepted consequence:* with zoom on a desktop the page steps down before it grows. At 1920 × 950, body text is at 132% of its size at a zoom of 150%, 176% at 200% and 250% at 250%. Without a scrollbar nothing shows how long a page is, except the progress line of the project pages.
 *Revisit if* visitors do not find what is below the first screen, or a text or a caption changes the two floors.
+
+---
+
+## 2026-12-24 — Address
+
+**D-061 · The main address is guillermo.pidio.app**
+Signed by Guillermo. The site's main address is `https://guillermo.pidio.app`, a subdomain of `pidio.app`, a domain he already has and pays for because Pidio uses it. It adds no cost, so D-024 stands. He connected it to the Worker on 23 December 2026, in the Cloudflare dashboard.
+LinkedIn reads the site at this address, and could not at the old one (D-036).
+The old `*.workers.dev` address keeps answering. The canonicals, the sitemap and the social tags name the new one, on both and on the branch previews.
+The domain stays out of `wrangler.jsonc`: with `routes` in that file `workers_dev` defaults to false, which turns off the old address and can take the branch previews with it.
+The Home and /work have new descriptions, because LinkedIn asks for at least 100 characters. The six pages now pass that length.
+*Accepted consequence:* the address says pidio before his name, and it depends on that domain, which expires on 2027-11-25.
+*Revisit if* he takes a domain with his own name, or if Pidio and that domain part ways.
 
 ---
 

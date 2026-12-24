@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the implementation phases, their order and the exit criteria that move the 3G'sO platform from an empty repository to a public v1.
-Last Updated: 2026-12-23
+Last Updated: 2026-12-24
 ---
 
 # Implementation Roadmap
@@ -162,7 +162,7 @@ The first release does not need to contain everything 3G'sO could become. It nee
 
 Development is driven by real observation rather than assumption.
 
-Likely next steps, in no fixed order: additional projects, deeper project narratives, Thinking once it has two strong pieces (D-017), a custom domain, and any deferred item from `09_Feature_Specification.md` whose condition has been met.
+Likely next steps, in no fixed order: additional projects, deeper project narratives, Thinking once it has two strong pieces (D-017), a domain with Guillermo's own name (D-061), and any deferred item from `09_Feature_Specification.md` whose condition has been met.
 
 Every future addition is evaluated against `01_Brand_Identity.md`, `02_Experience_Architecture.md`, `07_Technology_Architecture.md` and `09_Feature_Specification.md`, and recorded in `12_Decision_Record.md`.
 
