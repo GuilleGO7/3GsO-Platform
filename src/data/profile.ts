@@ -37,6 +37,7 @@ export const profile: Profile = {
 	ai: 'AI is part of my everyday work now, and I’m learning where it adds value and where it doesn’t.',
 	location: 'Madrid, Spain',
 	email: 'guillermoguzmangonzalezortiz@gmail.com',
-	/* The definition in docs/00_Project_Vision.md rather than new copy. */
-	siteDescription: "3G'sO is the digital identity of Guillermo Guzmán González Ortiz.",
+	/* The Home's description in search results and link previews (D-061). */
+	siteDescription:
+		'Cyber strategy at Deloitte, backend before that, and Pidio on my own. The work, the journey and how to reach me.',
 };

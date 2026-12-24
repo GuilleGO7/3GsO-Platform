@@ -4,8 +4,8 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-	// Production URL. Read from here so a custom domain is a config change (D-023, D-032).
-	site: 'https://3gso-platform.guilleggo73.workers.dev',
+	// The main address (D-061). Canonicals, the sitemap and the social tags read it from here.
+	site: 'https://guillermo.pidio.app',
 	output: 'static',
 	integrations: [sitemap()],
 });

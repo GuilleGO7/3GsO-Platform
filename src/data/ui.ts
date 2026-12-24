@@ -39,7 +39,8 @@ export const ui = {
 		play: 'Play motion',
 	},
 	work: {
-		description: 'Projects by Guillermo Guzmán González Ortiz: Pidio and UniTogether.',
+		description:
+			'Two projects by Guillermo Guzmán González Ortiz: Pidio, a Madrid food app, and UniTogether, a bachelor’s thesis.',
 		readCase: 'Read the case',
 		/** The closing row, to /journey (D-057). */
 		close: { text: 'The journey behind it', em: 'journey' },

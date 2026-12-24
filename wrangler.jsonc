@@ -9,6 +9,11 @@
 	// `name` must match the existing Worker. Changing it deploys somewhere
 	// else and the production URL moves with it.
 	"name": "3gso-platform",
+
+	// The custom domain, guillermo.pidio.app, lives in the Cloudflare dashboard
+	// and not here (D-061): with `routes` in this file `workers_dev` defaults
+	// to false, which turns off the workers.dev address and can take the
+	// branch previews with it.
 	"compatibility_date": "2026-08-18",
 
 	"assets": {

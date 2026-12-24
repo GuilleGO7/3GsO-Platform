@@ -58,7 +58,7 @@ const {
 
 /*
  * Every absolute URL is resolved against `site` in astro.config.mjs, so
- * registering a domain later stays a configuration change (D-023, D-032).
+ * the site's address is set in one place (D-061).
  */
 const canonicalUrl = new URL(canonical ?? Astro.url.pathname, Astro.site);
 
