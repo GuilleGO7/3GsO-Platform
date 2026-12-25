@@ -13,6 +13,11 @@ export const ui = texts(
 		/** Distinguishes the header and footer navigations for assistive technology. */
 		primaryNavLabel: { en: 'Primary', es: 'Principal' },
 		footerNavLabel: { en: 'Footer', es: 'Pie de página' },
+		/** The language control. Each text is about its own language, and is in it (D-062). */
+		language: {
+			short: { en: 'EN', es: 'ES' },
+			view: { en: 'View in English', es: 'Ver en español' },
+		},
 		/** The footer's clock without JavaScript; the script appends ", HH:MM" (D-047). */
 		madrid: { en: 'Madrid', es: 'Madrid' },
 		/** The fixed anatomy of a project page (D-045). */

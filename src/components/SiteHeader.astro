@@ -5,26 +5,30 @@
  * The identity block is Home's link (D-051): it wraps the wordmark and the
  * full name, so the target meets 44×44px by itself and its accessible name
  * is its visible text. The navigation lists the destinations that exist, as
- * published.ts decides (D-055).
+ * published.ts decides (D-055), and the language control follows it (D-062).
  *
  * On project pages only, a 2px line above the row shows reading progress
  * (D-044). It is a CSS scroll-driven animation of transform: scaleX, with
  * no JavaScript (D-048), and it is hidden where animation-timeline is not
  * supported.
  */
+import LanguageLink from './LanguageLink.astro';
 import NavLink from './NavLink.astro';
 import { home, isCurrent, langOf } from '../data/nav';
 import { profile } from '../data/profile';
 import { ui } from '../data/ui';
 import { inLang } from '../lib/lang';
+import type { Both } from '../lib/lang';
 import { menu } from '../lib/published';
 
 interface Props {
 	/** Shows the reading-progress line. Set by project pages. */
 	progress?: boolean;
+	/** The address of the page in each language. */
+	pair: Both;
 }
 
-const { progress = false } = Astro.props;
+const { progress = false, pair } = Astro.props;
 const path = Astro.url.pathname;
 const lang = langOf(Astro.url);
 const homeHref = home.href[lang];
@@ -51,6 +55,8 @@ const t = inLang(ui, lang);
 				}
 			</ul>
 		</nav>
+
+		<div class="language"><LanguageLink pair={pair} /></div>
 	</div>
 </header>
 
@@ -100,6 +106,25 @@ const t = inLang(ui, lang);
 		list-style: none;
 		padding: 0;
 		margin: 0;
+	}
+
+	/* After the menu, behind a thin rule. */
+	@media (min-width: 900px) {
+		.row {
+			flex-wrap: nowrap;
+		}
+
+		nav {
+			margin-inline-start: auto;
+		}
+
+		.language {
+			display: flex;
+			align-items: center;
+			block-size: 1.5rem;
+			padding-inline-start: var(--space-6);
+			border-inline-start: var(--rule-thin) solid var(--color-rule);
+		}
 	}
 
 	@media (hover: hover) and (pointer: fine) {
@@ -164,18 +189,31 @@ const t = inLang(ui, lang);
 	/*
 	 * Below 900px the identity sits above the navigation (D-052), which
 	 * spreads from margin to margin (D-055). The links are 44px tall, so
-	 * they already hold most of the row's space.
+	 * they already hold most of the row's space. The language control is at
+	 * the top right, level with the wordmark.
 	 */
 	@media (max-width: 899px) {
 		.row {
-			flex-direction: column;
-			align-items: stretch;
+			display: grid;
+			grid-template-columns: 1fr auto;
 			gap: var(--space-2);
 			padding-block-end: var(--space-2);
 		}
 
 		.identity {
-			align-self: flex-start;
+			justify-self: start;
+		}
+
+		nav {
+			grid-row: 2;
+			grid-column: 1 / -1;
+		}
+
+		.language {
+			display: flex;
+			align-items: center;
+			align-self: start;
+			block-size: var(--target-min);
 		}
 
 		ul {

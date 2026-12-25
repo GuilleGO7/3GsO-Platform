@@ -13,7 +13,7 @@ import '../styles/base.css';
 import '../styles/prose.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { langOf, pairOf } from '../data/nav';
+import { langOf, notFound, pairOf } from '../data/nav';
 import { profile } from '../data/profile';
 import { ui } from '../data/ui';
 import { inLang } from '../lib/lang';
@@ -67,11 +67,12 @@ const t = inLang(ui, lang);
 const canonicalUrl = new URL(canonical ?? Astro.url.pathname, Astro.site);
 
 /*
- * The page in each language, for search engines (D-062). English is also the
- * one for any other language. A 404 is not a page to find, so it has none.
+ * The page in each language (D-062), for the header's control and for search
+ * engines, where English is also the one for any other language. A 404 is not
+ * a page to find, so it leads to the other 404 and announces nothing.
  */
-const pair = noindex ? undefined : pairOf(Astro.url.pathname);
-const alternates = pair && [
+const pair = noindex ? notFound : pairOf(Astro.url.pathname);
+const alternates = !noindex && [
 	{ hreflang: 'en', path: pair.en },
 	{ hreflang: 'es', path: pair.es },
 	{ hreflang: 'x-default', path: pair.en },
@@ -108,7 +109,7 @@ const imageUrl = new URL(preview.src, Astro.site);
 			)
 		}
 		{
-			alternates?.map(({ hreflang, path }) => (
+			alternates && alternates.map(({ hreflang, path }) => (
 				<link rel="alternate" hreflang={hreflang} href={new URL(path, Astro.site)} />
 			))
 		}
@@ -180,7 +181,7 @@ const imageUrl = new URL(preview.src, Astro.site);
 	<body>
 		<a class="skip-link" href="#main">{t.skipToContent}</a>
 
-		<SiteHeader progress={progress} />
+		<SiteHeader progress={progress} pair={pair} />
 
 		<main id="main" tabindex="-1">
 			<slot />
