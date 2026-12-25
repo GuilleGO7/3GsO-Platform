@@ -20,13 +20,19 @@ import type { CollectionEntry } from 'astro:content';
 import TreeLine from '../TreeLine.astro';
 import { contact } from '../../data/contact';
 import { home } from '../../data/home';
-import { connect, isPublished, journey, work } from '../../data/nav';
+import * as nav from '../../data/nav';
+import { inLang } from '../../lib/lang';
+import { isPublished } from '../../lib/published';
 
 interface Props {
 	projects: CollectionEntry<'projects'>[];
 }
 
 const { projects } = Astro.props;
+const lang = nav.langOf(Astro.url);
+const work = inLang(nav.work, lang);
+const journey = inLang(nav.journey, lang);
+const connect = inLang(nav.connect, lang);
 
 /* Up to the second fork, then to each branch; "work" leaves the first fork. */
 const forks = [

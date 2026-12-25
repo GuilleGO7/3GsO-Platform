@@ -11,9 +11,14 @@ import ClosingRow from '../components/ClosingRow.astro';
 import JourneyMap from '../components/sections/JourneyMap.astro';
 import JourneyWay from '../components/sections/JourneyWay.astro';
 import { story } from '../data/journey';
-import { isPublished, journey, work } from '../data/nav';
+import { journey, langOf, work } from '../data/nav';
 import { ui } from '../data/ui';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { isPublished } from '../lib/published';
+
+const lang = langOf(Astro.url);
+const title = journey.label[lang];
+const workHref = work.href[lang];
 
 const stages = (await getCollection('journey')).sort(
 	(a, b) => a.data.start.getTime() - b.data.start.getTime(),
@@ -23,9 +28,9 @@ const [before, after] = text.split(em);
 ---
 
 <BaseLayout
-	title={journey.label}
+	title={title}
 	description={story.description}
-	image={{ src: '/og/journey.png', alt: journey.label }}
+	image={{ src: '/og/journey.png', alt: title }}
 	motion
 >
 	<div class="journey">
@@ -41,7 +46,7 @@ const [before, after] = text.split(em);
 			<JourneyMap stages={stages} />
 		</div>
 		<JourneyWay stages={stages} />
-		{isPublished(work.href) && <ClosingRow href={work.href} {...ui.project.allWork} />}
+		{isPublished(workHref) && <ClosingRow href={workHref} {...ui.project.allWork} />}
 	</div>
 </BaseLayout>
 

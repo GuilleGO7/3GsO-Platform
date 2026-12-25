@@ -13,17 +13,20 @@
  */
 import ChalkUnderline from './ChalkUnderline.astro';
 import NavLink from './NavLink.astro';
-import { isCurrent, menu } from '../data/nav';
+import { home, isCurrent, langOf } from '../data/nav';
 import { links } from '../data/links';
 import { profile } from '../data/profile';
 import { ui } from '../data/ui';
+import { menu } from '../lib/published';
 
 const path = Astro.url.pathname;
+const lang = langOf(Astro.url);
+const homeHref = home.href[lang];
 ---
 
 <footer class="site-footer">
 	<div class="row primary">
-		<a class="identity" href="/" aria-current={isCurrent(path, '/') ? 'page' : undefined}>
+		<a class="identity" href={homeHref} aria-current={isCurrent(path, homeHref) ? 'page' : undefined}>
 			<span class="wordmark">{ui.siteName}</span>{' '}
 			<span class="name">{profile.name}</span>
 		</a>
@@ -31,7 +34,7 @@ const path = Astro.url.pathname;
 		<nav aria-label={ui.footerNavLabel} data-motion>
 			<ul>
 				{
-					menu.map((item) => (
+					menu(lang).map((item) => (
 						<li>
 							<NavLink item={item} place="footer" />
 						</li>

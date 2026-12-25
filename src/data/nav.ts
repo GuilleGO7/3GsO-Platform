@@ -1,56 +1,83 @@
 /**
- * Navigation structure, and the one place that decides which destinations
- * exist (D-055).
+ * Navigation structure: the destinations, with their address and their name
+ * in each language (D-062). It is the only place that pairs two addresses;
+ * the menu, the language control, hreflang and the sitemap all read it.
  *
  * Exactly four destinations plus the persistent Connect action (D-006).
  * No other destination exists in v1; introducing a fifth is an architectural
  * decision to be recorded in `12_Decision_Record.md`.
  *
- * A destination is published when its page file is in `src/pages/`. The menu
- * lists only those, and every internal link to a destination asks
- * `isPublished` first, so no link can lead to a 404 and adding a page needs
- * no change here.
- *
- * Home is not listed: its link is the wordmark, which wraps the wordmark and
- * the full name (D-051).
+ * Which of them exist is decided in src/lib/published.ts (D-055). It is apart
+ * because astro.config.mjs reads this file too, outside Vite, where
+ * import.meta.glob does not exist: only types may be imported here.
  */
+import type { Both, Lang } from '../lib/lang';
+
 export interface NavItem {
 	href: string;
 	label: string;
-}
-
-/* Only the keys are read: at build time, no page is imported. */
-const pages = import.meta.glob('../pages/**/*.astro');
-
-/** Whether a root-relative path has a page of its own. Fragments and dynamic routes are not resolved. */
-export function isPublished(href: string): boolean {
-	const route = href.replace(/^\/+|\/+$/g, '') || 'index';
-	return `../pages/${route}.astro` in pages || `../pages/${route}/index.astro` in pages;
 }
 
 /*
  * Hrefs end in a slash because that is the address Cloudflare serves; the
  * bare path answers with a redirect.
  */
-export const work: NavItem = { href: '/work/', label: 'Work' };
-export const thinking: NavItem = { href: '/thinking/', label: 'Thinking' };
-export const journey: NavItem = { href: '/journey/', label: 'Journey' };
-/** An action rather than a peer destination (D-010), so it closes the menu. */
-export const connect: NavItem = { href: '/connect/', label: 'Connect' };
 
-/** The header, the footer and the 404 page list these, in this order. */
-export const menu: readonly NavItem[] = [work, thinking, journey, connect].filter((item) =>
-	isPublished(item.href),
-);
+/** Home has no name: its link is the wordmark, which carries the full name (D-051). */
+export const home = { href: { en: '/', es: '/es/' } };
+export const work = {
+	href: { en: '/work/', es: '/es/proyectos/' },
+	label: { en: 'Work', es: 'Proyectos' },
+};
+/** Hidden (D-017), and with no Spanish yet: its page cannot be added without it. */
+export const thinking = {
+	href: { en: '/thinking/' },
+	label: { en: 'Thinking' },
+};
+export const journey = {
+	href: { en: '/journey/', es: '/es/trayectoria/' },
+	label: { en: 'Journey', es: 'Trayectoria' },
+};
+/** An action rather than a peer destination (D-010), so it closes the menu. */
+export const connect = {
+	href: { en: '/connect/', es: '/es/contacto/' },
+	label: { en: 'Connect', es: 'Contacto' },
+};
+
+/** With no slash at the end, which is how Cloudflare serves these two files. */
+export const notFound: Both = { en: '/404', es: '/es/404' };
+
+const bare = (path: string) => path.replace(/\/+$/, '');
+
+/** The language of a page is the first part of its address. */
+export const langOf = ({ pathname }: { pathname: string }): Lang =>
+	`${pathname}/`.startsWith('/es/') ? 'es' : 'en';
+
+/**
+ * The addresses of a page in both languages, from either of them. What
+ * follows a destination, such as a project's slug, is the same in both.
+ */
+export function pairOf(pathname: string): Both {
+	const path = `${bare(pathname)}/`;
+	const lang = langOf({ pathname: path });
+	if (path === home.href[lang]) return home.href;
+	for (const { href } of [work, journey, connect]) {
+		if (!path.startsWith(href[lang])) continue;
+		const rest = path.slice(href[lang].length);
+		return { en: href.en + rest, es: href.es + rest };
+	}
+	throw new Error(`${pathname} has no address in the other language in src/data/nav.ts (D-062).`);
+}
 
 /**
  * Marks the destination a path belongs to, so `/work/a-project/` highlights
- * Work. Home matches only itself, since every path starts with `/`.
+ * Work. A Home matches only itself, since every path of its language starts
+ * with it.
  */
 export function isCurrent(pathname: string, href: string): boolean {
-	const bare = (path: string) => path.replace(/\/+$/, '');
 	const path = bare(pathname);
 	const target = bare(href);
-	if (target === '') return path === '';
-	return path === target || path.startsWith(`${target}/`);
+	if (path === target) return true;
+	const isHome = Object.values(home.href).some((address) => bare(address) === target);
+	return !isHome && path.startsWith(`${target}/`);
 }

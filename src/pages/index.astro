@@ -21,7 +21,7 @@ import HomeTree from '../components/sections/HomeTree.astro';
 import PauseMotion from '../components/sections/PauseMotion.astro';
 import UniTogetherCards from '../components/sections/UniTogetherCards.astro';
 import { home } from '../data/home';
-import { work } from '../data/nav';
+import { langOf, work } from '../data/nav';
 import { profile } from '../data/profile';
 import { ui } from '../data/ui';
 import { unitogether } from '../data/unitogether';
@@ -35,6 +35,8 @@ const thesis = await getEntry('projects', 'unitogether');
 if (!pidio || !thesis) {
 	throw new Error('The Home needs pidio.md and unitogether.md in src/content/projects/ (D-054).');
 }
+
+const workHref = work.href[langOf(Astro.url)];
 
 /* The sentence as words on their lines; the emphasised one starts the trunk. */
 const lines = profile.sentence.map((line) => line.split(' '));
@@ -115,7 +117,7 @@ const isTrunk = (word: string) => word === profile.sentenceEmphasis;
 				<h3><Emphasis {...pidio.data.headline} /></h3>
 				<p class="text">{pidio.data.summary}</p>
 				<p>
-					<a class="read" href={`${work.href}${pidio.id}/`}>
+					<a class="read" href={`${workHref}${pidio.id}/`}>
 						{ui.work.readCase} <span aria-hidden="true">&rarr;</span>
 					</a>
 				</p>
@@ -143,7 +145,7 @@ const isTrunk = (word: string) => word === profile.sentenceEmphasis;
 					<p class="text">{unitogether.text}</p>
 					<p class="label">{unitogether.label}</p>
 					<p class="case">
-						<a class="read" href={`${work.href}${thesis.id}/`}>
+						<a class="read" href={`${workHref}${thesis.id}/`}>
 							{ui.work.readCase} <span aria-hidden="true">&rarr;</span>
 						</a>
 					</p>

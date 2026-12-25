@@ -10,8 +10,9 @@
 import type { CollectionEntry } from 'astro:content';
 import { getEntries } from 'astro:content';
 import AppIcon from '../AppIcon.astro';
-import { isPublished, work } from '../../data/nav';
+import { langOf, work } from '../../data/nav';
 import { ui } from '../../data/ui';
+import { isPublished } from '../../lib/published';
 
 interface Props {
 	title: string;
@@ -29,6 +30,7 @@ const projects: CollectionEntry<'projects'>[] = (
 	await getEntries(related.map((id) => ({ collection: 'projects' as const, id })))
 ).filter((project) => project && !project.data.draft);
 const icon = projects[0]?.data.icon;
+const workHref = work.href[langOf(Astro.url)];
 ---
 
 <div class:list={['text', { folded }]}>
@@ -40,9 +42,9 @@ const icon = projects[0]?.data.icon;
 	<p class="summary">{summary}</p>
 	<p class="lesson"><em>{lesson}</em></p>
 	{
-		isPublished(work.href) &&
+		isPublished(workHref) &&
 			projects.map((project) => (
-				<a class="read" href={`${work.href}${project.id}/`}>
+				<a class="read" href={`${workHref}${project.id}/`}>
 					{ui.work.readCase}
 				</a>
 			))

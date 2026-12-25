@@ -9,9 +9,14 @@ import AppIcon from '../../components/AppIcon.astro';
 import ClosingRow from '../../components/ClosingRow.astro';
 import Emphasis from '../../components/Emphasis.astro';
 import StageDrawing from '../../components/drawings/StageDrawing.astro';
-import { isPublished, journey, work } from '../../data/nav';
+import { journey, langOf, work } from '../../data/nav';
 import { ui } from '../../data/ui';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { isPublished } from '../../lib/published';
+
+const lang = langOf(Astro.url);
+const title = work.label[lang];
+const journeyHref = journey.href[lang];
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
 	(a, b) => a.data.order - b.data.order,
@@ -23,13 +28,13 @@ const halves = projects.map(({ id, data }) => ({
 	drawing: data.drawing,
 	headline: data.depth === 'brief' ? { text: data.headline.text } : data.headline,
 	note: data.note,
-	href: `${work.href}${id}/`,
+	href: `${work.href[lang]}${id}/`,
 }));
 ---
 
-<BaseLayout title={work.label} description={ui.work.description} motion>
+<BaseLayout title={title} description={ui.work.description} motion>
 	<div class="page">
-		<h1 class="page-title">{work.label}</h1>
+		<h1 class="page-title">{title}</h1>
 
 		<ul class="halves">
 			{
@@ -53,9 +58,9 @@ const halves = projects.map(({ id, data }) => ({
 		</ul>
 
 		{
-			isPublished(journey.href) && (
+			isPublished(journeyHref) && (
 				<div class="close">
-					<ClosingRow href={journey.href} {...ui.work.close} />
+					<ClosingRow href={journeyHref} {...ui.work.close} />
 				</div>
 			)
 		}

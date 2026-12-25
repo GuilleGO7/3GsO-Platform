@@ -8,8 +8,11 @@
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LinkRows from '../components/LinkRows.astro';
-import { menu } from '../data/nav';
+import { langOf } from '../data/nav';
 import { ui } from '../data/ui';
+import { menu } from '../lib/published';
+
+const lang = langOf(Astro.url);
 ---
 
 <BaseLayout title={ui.notFound.title} description={ui.notFound.description} noindex>
@@ -19,7 +22,7 @@ import { ui } from '../data/ui';
 		<p class="lede">{ui.notFound.body}</p>
 
 		<h2 class="next-heading label">{ui.notFound.nextHeading}</h2>
-		<div class="destinations"><LinkRows items={menu} /></div>
+		<div class="destinations"><LinkRows items={menu(lang)} /></div>
 	</section>
 </BaseLayout>
 

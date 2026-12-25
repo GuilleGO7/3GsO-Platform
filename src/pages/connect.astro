@@ -7,15 +7,17 @@
  */
 import CvPage from '../components/drawings/CvPage.astro';
 import { courses, emailParts, languages, lead, ways } from '../data/connect';
-import { connect } from '../data/nav';
+import { connect, langOf } from '../data/nav';
 import { profile } from '../data/profile';
 import { ui } from '../data/ui';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = connect.label[langOf(Astro.url)];
 ---
 
-<BaseLayout title={connect.label} description={ui.connect.description} motion>
+<BaseLayout title={title} description={ui.connect.description} motion>
 	<div class="page">
-		<h1 class="page-title">{connect.label}</h1>
+		<h1 class="page-title">{title}</h1>
 		<p class="lead">{lead}</p>
 
 		<div class="email-frame">

@@ -26,9 +26,10 @@ import ProjectTitle from '../components/ProjectTitle.astro';
 import RowLink from '../components/RowLink.astro';
 import TestFindings from '../components/sections/TestFindings.astro';
 import UniTogetherTest from '../components/sections/UniTogetherTest.astro';
-import { isPublished, work } from '../data/nav';
+import { langOf, work } from '../data/nav';
 import { profile } from '../data/profile';
 import { ui } from '../data/ui';
+import { isPublished } from '../lib/published';
 
 interface Props {
 	project: CollectionEntry<'projects'>;
@@ -38,6 +39,7 @@ const { project } = Astro.props;
 const data = project.data;
 const { title, summary, headline, lead, role, period, status, tech, ogImage } = data;
 const t = ui.project;
+const workHref = work.href[langOf(Astro.url)];
 
 /* Content dates are calendar dates; formatting in UTC keeps them from shifting a day. */
 const monthYear = (date: Date) =>
@@ -288,9 +290,9 @@ const inUseNumber = (index: number) => figureNumber((full?.rules.length ?? 0) + 
 
 		<footer class="close grid" data-reveal data-motion>
 			{
-				isPublished(work.href) && (
+				isPublished(workHref) && (
 					<div class="all-work">
-						<RowLink href={work.href} {...t.allWork} />
+						<RowLink href={workHref} {...t.allWork} />
 					</div>
 				)
 			}
