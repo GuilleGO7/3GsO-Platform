@@ -11,7 +11,7 @@ import AppIcon from '../AppIcon.astro';
 import { langOf, work } from '../../data/nav';
 import { ui } from '../../data/ui';
 import { getProjects } from '../../lib/content';
-import { inLang } from '../../lib/lang';
+import { inLang, spoken } from '../../lib/lang';
 import { isPublished } from '../../lib/published';
 
 interface Props {
@@ -34,9 +34,9 @@ const { readCase } = inLang(ui.work, lang);
 ---
 
 <div class:list={['text', { folded }]}>
-	<h2 class="name">{icon && <AppIcon image={icon} />}{title}</h2>
+	<h2 class="name" lang={spoken(title, lang)}>{icon && <AppIcon image={icon} />}{title}</h2>
 	<div class="facts">
-		<p class="role">{role}</p>
+		<p class="role" lang={spoken(role, lang)}>{role}</p>
 		<p class="dates">{dates}</p>
 	</div>
 	<p class="summary">{summary}</p>

@@ -13,7 +13,7 @@ import '../styles/base.css';
 import '../styles/prose.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { langOf } from '../data/nav';
+import { langOf, pairOf } from '../data/nav';
 import { profile } from '../data/profile';
 import { ui } from '../data/ui';
 import { inLang } from '../lib/lang';
@@ -57,13 +57,26 @@ const {
 	theme,
 	motion = false,
 } = Astro.props;
-const t = inLang(ui, langOf(Astro.url));
+const lang = langOf(Astro.url);
+const t = inLang(ui, lang);
 
 /*
  * Every absolute URL is resolved against `site` in astro.config.mjs, so
  * the site's address is set in one place (D-061).
  */
 const canonicalUrl = new URL(canonical ?? Astro.url.pathname, Astro.site);
+
+/*
+ * The page in each language, for search engines (D-062). English is also the
+ * one for any other language. A 404 is not a page to find, so it has none.
+ */
+const pair = noindex ? undefined : pairOf(Astro.url.pathname);
+const alternates = pair && [
+	{ hreflang: 'en', path: pair.en },
+	{ hreflang: 'es', path: pair.es },
+	{ hreflang: 'x-default', path: pair.en },
+];
+const locale = { en: 'en_GB', es: 'es_ES' };
 
 /* "<page> · <name>"; the Home is the name itself, so the site's follows it (D-059). */
 const fullTitle = `${title} · ${title === profile.name ? t.siteName : profile.name}`;
@@ -79,7 +92,7 @@ if (!existsSync(new URL(`.${preview.src}`, publicDir))) {
 const imageUrl = new URL(preview.src, Astro.site);
 ---
 
-<html lang="en" data-theme={theme}>
+<html lang={lang} data-theme={theme}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -93,6 +106,11 @@ const imageUrl = new URL(preview.src, Astro.site);
 			) : (
 				<link rel="canonical" href={canonicalUrl} />
 			)
+		}
+		{
+			alternates?.map(({ hreflang, path }) => (
+				<link rel="alternate" hreflang={hreflang} href={new URL(path, Astro.site)} />
+			))
 		}
 
 		<link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -116,6 +134,8 @@ const imageUrl = new URL(preview.src, Astro.site);
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonicalUrl} />
 		<meta property="og:site_name" content={t.siteName} />
+		<meta property="og:locale" content={locale[lang]} />
+		<meta property="og:locale:alternate" content={locale[lang === 'es' ? 'en' : 'es']} />
 		<meta property="og:image" content={imageUrl} />
 		<meta property="og:image:type" content="image/png" />
 		<meta property="og:image:width" content="1200" />

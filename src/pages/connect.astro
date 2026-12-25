@@ -11,7 +11,7 @@ import { connect, langOf } from '../data/nav';
 import { profile } from '../data/profile';
 import { ui } from '../data/ui';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { inLang } from '../lib/lang';
+import { inLang, spoken } from '../lib/lang';
 
 const lang = langOf(Astro.url);
 const title = connect.label[lang];
@@ -81,7 +81,9 @@ const courses = inLang(say.courses, lang);
 				{
 					courses.items.map(({ name, by }) => (
 						<li>
-							<p class="course">{name}</p>
+							<p class="course" lang={spoken(name, lang)}>
+								{name}
+							</p>
 							<p class="note">{by}</p>
 						</li>
 					))

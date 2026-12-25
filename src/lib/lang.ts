@@ -73,3 +73,21 @@ export function texts<const T extends object>(
 	}
 	return all;
 }
+
+/**
+ * English names that stay in English on a Spanish page and that a Spanish
+ * voice would misread. Names of companies, and words such as Full stack or
+ * Software, are not here: a Spanish voice reads them well enough.
+ */
+const ENGLISH_NAMES: readonly string[] = [
+	'Cyber Strategy & Governance',
+	'Product manager',
+	'Football Scouting App',
+	'Business for All',
+	'Fintech Course',
+	'AI Specialist (Basic)',
+];
+
+/** The `lang` of the element that holds a name, where it is not the page's. */
+export const spoken = (name: string, lang: Lang): Lang | undefined =>
+	lang !== 'en' && ENGLISH_NAMES.includes(name) ? 'en' : undefined;

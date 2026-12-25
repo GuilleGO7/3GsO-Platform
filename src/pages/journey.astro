@@ -25,13 +25,15 @@ const stages = await getStages(lang);
 const { heading, lead, description } = inLang(story, lang);
 const { text, em } = heading;
 const { allWork } = inLang(ui.project, lang);
+/* The image shows the page's name, so each language has its own (D-059, D-062). */
+const preview = { en: '/og/journey.png', es: '/og/trayectoria.png' }[lang];
 const [before, after] = text.split(em);
 ---
 
 <BaseLayout
 	title={title}
 	description={description}
-	image={{ src: '/og/journey.png', alt: title }}
+	image={{ src: preview, alt: title }}
 	motion
 >
 	<div class="journey">

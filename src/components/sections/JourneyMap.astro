@@ -14,6 +14,7 @@ import { story } from '../../data/journey';
 import { langOf } from '../../data/nav';
 import type { Stage } from '../../lib/content';
 import { MAP, drawMap } from '../../lib/journey';
+import { spoken } from '../../lib/lang';
 
 interface Props {
 	/** In order of start date, which is also the order of the keyboard. */
@@ -21,6 +22,7 @@ interface Props {
 }
 
 const { stages } = Astro.props;
+const lang = langOf(Astro.url);
 const { lines, years, trunk } = drawMap(
 	stages.map((stage) => stage.data),
 	new Date(),
@@ -28,7 +30,7 @@ const { lines, years, trunk } = drawMap(
 const viewBox = `0 0 ${MAP.width} ${MAP.height}`;
 ---
 
-<nav class="map" aria-label={story.map[langOf(Astro.url)]}>
+<nav class="map" aria-label={story.map[lang]}>
 	<div class="years" aria-hidden="true">
 		<svg viewBox={viewBox} preserveAspectRatio="none" focusable="false">
 			{years.map(({ at, first }) => !first && <path d={`M${at} ${trunk}V${MAP.height}`} />)}
@@ -48,7 +50,9 @@ const viewBox = `0 0 ${MAP.width} ${MAP.height}`;
 				const place = `--x: ${x}; --y: ${y}`;
 				return (
 					<li class:list={{ open }} style={room ? `${place}; --room: ${room}` : place}>
-						<a href={`#${stage.id}`}>{stage.data.title}</a>
+						<a href={`#${stage.id}`} lang={spoken(stage.data.title, lang)}>
+							{stage.data.title}
+						</a>
 						<svg viewBox={viewBox} preserveAspectRatio="none" aria-hidden="true" focusable="false">
 							{gap && <path class="gap" d={gap} />}
 							<path class="line" d={line} />

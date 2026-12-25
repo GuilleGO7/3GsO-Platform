@@ -1,0 +1,8 @@
+---
+/** /work/[slug] in Spanish, with the same projects: the address gives the language (D-062). */
+import Page from '../../work/[slug].astro';
+
+export { getStaticPaths } from '../../work/[slug].astro';
+---
+
+<Page {...Astro.props} />

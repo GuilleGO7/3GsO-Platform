@@ -22,7 +22,7 @@ import { contact } from '../../data/contact';
 import { home } from '../../data/home';
 import * as nav from '../../data/nav';
 import type { Project } from '../../lib/content';
-import { inLang } from '../../lib/lang';
+import { inLang, spoken } from '../../lib/lang';
 import { isPublished } from '../../lib/published';
 
 interface Props {
@@ -97,7 +97,9 @@ const links = [
 				places.map((leaf) => (
 					<li>
 						{leaf.place}
-						<span class="label">{leaf.role}</span>
+						<span class="label" lang={spoken(leaf.role, lang)}>
+							{leaf.role}
+						</span>
 					</li>
 				))
 			}

@@ -25,7 +25,7 @@ import { story } from '../../data/journey';
 import { langOf } from '../../data/nav';
 import type { Stage } from '../../lib/content';
 import { shownDates } from '../../lib/journey';
-import { inLang } from '../../lib/lang';
+import { inLang, spoken } from '../../lib/lang';
 
 interface Props {
 	/** In order of start date. */
@@ -103,7 +103,9 @@ if (ends.length !== 2) {
 					)}
 					<details name="stage" open={index === 0}>
 						<summary>
-							<h2 class="fold-name">{data(stage).title}</h2>
+							<h2 class="fold-name" lang={spoken(data(stage).title, lang)}>
+								{data(stage).title}
+							</h2>
 							<span class="fold-dates">{shownDates(data(stage), present, lang)}</span>
 						</summary>
 						<div class="body">
