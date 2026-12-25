@@ -263,6 +263,7 @@ The cause is unconfirmed. The likely explanation is Cloudflare's anti-abuse prot
 *Revisit if* the hostname changes (D-023, as amended by D-032), or if reach on LinkedIn grows enough to justify enabling observability and confirming the cause.
 *Checked again 2026-12-23:* the Post Inspector still answers "Unable to connect to server" for the production URL.
 *Amended 2026-12-24 by D-061:* the Post Inspector reads the same site at `guillermo.pidio.app`, and not at `*.workers.dev`. That supports the idea that the hostname was the cause. It is evidence, not proof.
+*Checked again 2026-12-25:* LinkedIn shows the image too, at `guillermo.pidio.app`. Guillermo checked it.
 
 **D-037 · Unmatched routes serve the designed 404; SPA fallback rejected**
 `wrangler.jsonc` sets `not_found_handling` to `"404-page"`. The default, `"none"`, returns an empty body — which is what production served before `9881d05`, even though Astro was generating `dist/404.html` correctly. The designed page existed the whole time and was simply never reached.

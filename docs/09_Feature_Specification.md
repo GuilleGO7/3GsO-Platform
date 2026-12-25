@@ -163,8 +163,8 @@ v1 is complete when **all** of the following are true:
 3. Journey is populated with real entries and ends in Pidio and AI (D-056).
 4. Thinking is cleanly absent: no route, no link and no mention in the navigation (D-017, amended).
 5. Every performance and accessibility target in `11_Technical_Standards.md` passes on a production build.
-6. Every internal and external link resolves.
-7. Every page has complete, correct metadata and a working social preview.
+6. Every internal and external link resolves. *Met: checked by Guillermo on 25 December 2026.*
+7. Every page has complete, correct metadata and a working social preview. *Met: checked by Guillermo on 25 December 2026.*
 8. The platform is deployed and publicly reachable.
 
 This replaces any judgement-based completion criterion. v1 is done when the list is done.
