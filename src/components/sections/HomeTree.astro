@@ -16,16 +16,16 @@
  *
  * A branch or a leaf is a link only when what it points to exists (D-055).
  */
-import type { CollectionEntry } from 'astro:content';
 import TreeLine from '../TreeLine.astro';
 import { contact } from '../../data/contact';
 import { home } from '../../data/home';
 import * as nav from '../../data/nav';
+import type { Project } from '../../lib/content';
 import { inLang } from '../../lib/lang';
 import { isPublished } from '../../lib/published';
 
 interface Props {
-	projects: CollectionEntry<'projects'>[];
+	projects: Project[];
 }
 
 const { projects } = Astro.props;

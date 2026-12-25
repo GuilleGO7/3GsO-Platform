@@ -18,25 +18,25 @@
  * A browser without it keeps the stages closed but openable, and the script
  * opens them all.
  */
-import type { CollectionEntry } from 'astro:content';
 import StageFigure from '../drawings/StageFigure.astro';
 import StageText from './StageText.astro';
 import WayFork from './WayFork.astro';
 import { story } from '../../data/journey';
 import { langOf } from '../../data/nav';
+import type { Stage } from '../../lib/content';
 import { shownDates } from '../../lib/journey';
 import { inLang } from '../../lib/lang';
 
 interface Props {
 	/** In order of start date. */
-	stages: CollectionEntry<'journey'>[];
+	stages: Stage[];
 }
 
 const { stages } = Astro.props;
 const lang = langOf(Astro.url);
 const { present, ai } = inLang(story, lang);
-const data = (stage: CollectionEntry<'journey'>) => stage.data;
-const text = (stage: CollectionEntry<'journey'>) => ({
+const data = (stage: Stage) => stage.data;
+const text = (stage: Stage) => ({
 	title: stage.data.title,
 	role: stage.data.role,
 	dates: shownDates(stage.data, present, lang),

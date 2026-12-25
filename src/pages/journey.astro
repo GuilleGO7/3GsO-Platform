@@ -5,7 +5,6 @@
  * it, the way runs through every stage. Below --bp-md there is no map, and
  * the stages are a list.
  */
-import { getCollection } from 'astro:content';
 import ChalkUnderline from '../components/ChalkUnderline.astro';
 import ClosingRow from '../components/ClosingRow.astro';
 import JourneyMap from '../components/sections/JourneyMap.astro';
@@ -14,6 +13,7 @@ import { story } from '../data/journey';
 import { journey, langOf, work } from '../data/nav';
 import { ui } from '../data/ui';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getStages } from '../lib/content';
 import { inLang } from '../lib/lang';
 import { isPublished } from '../lib/published';
 
@@ -21,9 +21,7 @@ const lang = langOf(Astro.url);
 const title = journey.label[lang];
 const workHref = work.href[lang];
 
-const stages = (await getCollection('journey')).sort(
-	(a, b) => a.data.start.getTime() - b.data.start.getTime(),
-);
+const stages = await getStages(lang);
 const { heading, lead, description } = inLang(story, lang);
 const { text, em } = heading;
 const { allWork } = inLang(ui.project, lang);

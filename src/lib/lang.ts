@@ -10,7 +10,7 @@ export type Lang = 'en' | 'es';
 export type Both<T = string> = { en: T; es: T };
 
 /** A value with each pair replaced by what it holds. */
-type In<T> = T extends { en: infer E }
+export type In<T> = T extends { en: infer E }
 	? E | (T extends { es: infer S } ? S : never)
 	: T extends Date | ((...args: never[]) => unknown)
 		? T

@@ -10,14 +10,14 @@
  *
  * It takes the size of its parent, which leaves room for it.
  */
-import type { CollectionEntry } from 'astro:content';
 import { story } from '../../data/journey';
 import { langOf } from '../../data/nav';
+import type { Stage } from '../../lib/content';
 import { MAP, drawMap } from '../../lib/journey';
 
 interface Props {
 	/** In order of start date, which is also the order of the keyboard. */
-	stages: CollectionEntry<'journey'>[];
+	stages: Stage[];
 }
 
 const { stages } = Astro.props;

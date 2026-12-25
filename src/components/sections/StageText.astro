@@ -7,11 +7,10 @@
  * that opens it: here they show only while --title is not `none`, so they
  * are on the page, and read, once.
  */
-import type { CollectionEntry } from 'astro:content';
-import { getEntries } from 'astro:content';
 import AppIcon from '../AppIcon.astro';
 import { langOf, work } from '../../data/nav';
 import { ui } from '../../data/ui';
+import { getProjects } from '../../lib/content';
 import { inLang } from '../../lib/lang';
 import { isPublished } from '../../lib/published';
 
@@ -27,11 +26,9 @@ interface Props {
 }
 
 const { title, role, dates, summary, lesson, related = [], folded = false } = Astro.props;
-const projects: CollectionEntry<'projects'>[] = (
-	await getEntries(related.map((id) => ({ collection: 'projects' as const, id })))
-).filter((project) => project && !project.data.draft);
-const icon = projects[0]?.data.icon;
 const lang = langOf(Astro.url);
+const projects = (await getProjects(lang)).filter(({ id }) => related.includes(id));
+const icon = projects[0]?.data.icon;
 const workHref = work.href[lang];
 const { readCase } = inLang(ui.work, lang);
 ---

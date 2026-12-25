@@ -11,7 +11,6 @@
  * Three blocks loop, each marked data-loop: the tree, the phone and the
  * cards. PauseMotion pauses them all, and stops each while it is off screen.
  */
-import { getCollection, getEntry } from 'astro:content';
 import AppIcon from '../components/AppIcon.astro';
 import ChalkUnderline from '../components/ChalkUnderline.astro';
 import Emphasis from '../components/Emphasis.astro';
@@ -26,18 +25,17 @@ import { profile } from '../data/profile';
 import { ui } from '../data/ui';
 import { unitogether } from '../data/unitogether';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getProjects } from '../lib/content';
 import { inLang } from '../lib/lang';
 
-const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
-	(a, b) => a.data.order - b.data.order,
-);
-const pidio = await getEntry('projects', 'pidio');
-const thesis = await getEntry('projects', 'unitogether');
+const lang = langOf(Astro.url);
+const projects = await getProjects(lang);
+const pidio = projects.find(({ id }) => id === 'pidio');
+const thesis = projects.find(({ id }) => id === 'unitogether');
 if (!pidio || !thesis) {
 	throw new Error('The Home needs pidio.md and unitogether.md in src/content/projects/ (D-054).');
 }
 
-const lang = langOf(Astro.url);
 const me = inLang(profile, lang);
 const t = inLang(ui.work, lang);
 const workHref = work.href[lang];

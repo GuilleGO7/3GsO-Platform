@@ -15,15 +15,15 @@
  * accessibility tree, nor in a control's name. One live region per value
  * announces its change: the average, the places, what gets saved, the tally.
  */
-import type { CollectionEntry } from 'astro:content';
 import ChalkTick from '../ChalkTick.astro';
 import ChalkUnderline from '../ChalkUnderline.astro';
 import Emphasis from '../Emphasis.astro';
 import { langOf } from '../../data/nav';
 import { unitogether } from '../../data/unitogether';
+import type { Project } from '../../lib/content';
 import { inLang } from '../../lib/lang';
 
-type Brief = Extract<CollectionEntry<'projects'>['data'], { depth: 'brief' }>;
+type Brief = Extract<Project['data'], { depth: 'brief' }>;
 type Props = Pick<NonNullable<Brief['test']>, 'heading' | 'lead' | 'tasks'>;
 
 const { heading, lead, tasks } = Astro.props;

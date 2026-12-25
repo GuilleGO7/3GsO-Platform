@@ -17,7 +17,6 @@
  * 900px (D-052). No section numbers and no labels above headings, except
  * the label naming each rule and its figure (D-045, amended 2026-12-14).
  */
-import type { CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import ChalkDrawing from '../components/ChalkDrawing.astro';
 import Emphasis from '../components/Emphasis.astro';
@@ -29,11 +28,12 @@ import UniTogetherTest from '../components/sections/UniTogetherTest.astro';
 import { langOf, work } from '../data/nav';
 import { profile } from '../data/profile';
 import { ui } from '../data/ui';
+import type { Project } from '../lib/content';
 import { inLang } from '../lib/lang';
 import { isPublished } from '../lib/published';
 
 interface Props {
-	project: CollectionEntry<'projects'>;
+	project: Project;
 }
 
 const { project } = Astro.props;

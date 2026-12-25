@@ -16,18 +16,28 @@ import { z } from 'astro/zod';
 import { stageDrawings } from './lib/journey';
 
 /**
- * A string with one emphasised fragment, set in italic: a headline, a
- * heading or a learning. `em` must occur inside `text`, so a typo fails the
- * build instead of losing the italic silently.
+ * A value in each language (D-062). Every text is one, so an entry without
+ * its Spanish fails here. A plain string is a fact or a product's name, the
+ * same in both: a new field with words in it must be typed as a pair.
  */
-const emphasised = z
-	.object({
-		text: z.string(),
-		em: z.string().optional(),
-	})
-	.refine((value) => value.em === undefined || value.text.includes(value.em), {
-		message: '`em` must occur inside `text`',
-	});
+const pair = <T extends z.ZodType>(one: T) => z.strictObject({ en: one, es: one });
+const text = pair(z.string().min(1));
+
+/**
+ * A string with one emphasised fragment, set in italic: a headline, a
+ * heading or a learning. `em` must occur inside `text`, in each language, so
+ * a typo fails the build instead of losing the italic silently.
+ */
+const emphasised = pair(
+	z
+		.object({
+			text: z.string().min(1),
+			em: z.string().optional(),
+		})
+		.refine((value) => value.em === undefined || value.text.includes(value.em), {
+			message: '`em` must occur inside `text`',
+		}),
+);
 
 /** [x1, y1, x2, y2] in source-image pixels. */
 const box = z.tuple([z.number(), z.number(), z.number(), z.number()]);
@@ -36,10 +46,10 @@ const box = z.tuple([z.number(), z.number(), z.number(), z.number()]);
  * A project page has a fixed anatomy (D-045). Both depths share the title
  * block, with the facts, and the close; a full-depth project adds the rules
  * it keeps, decisions, optionally three screens in use, and where it stands,
- * all from frontmatter, and has no body (enforced in src/pages/work/[slug].astro). A brief project renders
- * its body, if it has one, as short prose between the title block and the
- * close. In the place of its cover it may open with a playable test, and then
- * say where it stands (D-058).
+ * all from frontmatter. No project has a body, since it would be in one
+ * language only (D-062, enforced in src/pages/work/[slug].astro). In the place of its
+ * cover a brief project may open with a playable test, and then say where it
+ * stands (D-058).
  *
  * The cover is Fig. 1; each rule's figure is numbered from Fig. 2, and the
  * screens in use follow the last rule's.
@@ -48,18 +58,19 @@ const projects = defineCollection({
 	loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
 	schema: ({ image }) => {
 		const shared = {
+			/** The product's name. */
 			title: z.string(),
 			/** Search results and link previews. */
-			summary: z.string().max(160),
+			summary: pair(z.string().min(1).max(160)),
 			/** The title that states the result. */
 			headline: emphasised,
-			lead: z.string(),
-			role: z.string(),
+			lead: text,
+			role: text,
 			period: z.object({
 				start: z.coerce.date(),
 				end: z.coerce.date().optional(),
 			}),
-			status: z.string(),
+			status: text,
 			/** Display names, shown as "Built with". */
 			tech: z.array(z.string()).min(1),
 			featured: z.boolean(),
@@ -73,7 +84,7 @@ const projects = defineCollection({
 			icon: image().optional(),
 			/** On /work: the drawing over its name, and the line under its headline. */
 			drawing: z.enum(stageDrawings).optional(),
-			note: z.string(),
+			note: text,
 			/**
 			 * A drawn mark on the cover (D-053): a loop around `box` and, where
 			 * there is room, a leader along the empty row at `leaderY` to a
@@ -83,7 +94,7 @@ const projects = defineCollection({
 				.object({
 					box: z.tuple([z.number(), z.number(), z.number(), z.number()]),
 					leaderY: z.number(),
-					label: z.string(),
+					label: text,
 				})
 				.optional(),
 			/** Social preview, root-relative: a 1200 × 630 PNG that shows the title (D-059). */
@@ -94,11 +105,11 @@ const projects = defineCollection({
 
 		const cover = {
 			cover: image(),
-			coverAlt: z.string(),
-			coverCaption: z.string(),
+			coverAlt: text,
+			coverCaption: text,
 		};
-		const figures = z.array(z.object({ label: z.string(), value: z.string() })).min(1);
-		const titled = z.object({ title: z.string(), text: z.string() });
+		const figures = z.array(z.object({ label: text, value: z.string() })).min(1);
+		const titled = z.object({ title: text, text });
 
 		const brief = z.object({
 			...shared,
@@ -112,13 +123,13 @@ const projects = defineCollection({
 					/** Whose three screens: each set is a component of its own. */
 					screens: z.enum(['unitogether']),
 					heading: emphasised,
-					lead: z.string(),
+					lead: text,
 					/** Under each screen, in order. */
 					tasks: z.array(titled).length(3),
 					/** What the test showed, each beside its drawing. */
 					findings: z.object({
 						heading: emphasised,
-						lead: z.string(),
+						lead: text,
 						items: z
 							.array(titled.extend({ drawing: z.enum(['large-type', 'broken-page']) }))
 							.length(2),
@@ -140,7 +151,7 @@ const projects = defineCollection({
 			...cover,
 			depth: z.literal('full'),
 			/** The lead under "The rules it keeps" (D-045, amended 2026-12-14). */
-			rulesLead: z.string(),
+			rulesLead: text,
 			/**
 			 * The rules the product keeps, each beside the screen that shows
 			 * it. Rendered "Rule n · Fig. n + 1 — label", numbered by position.
@@ -149,16 +160,16 @@ const projects = defineCollection({
 				.array(
 					z.object({
 						/** The screen's name, after the rule and figure numbers. */
-						label: z.string(),
+						label: text,
 						/** The rule itself, the item heading. */
-						rule: z.string(),
+						rule: text,
 						/** Why, and where it can be seen on screen. */
-						why: z.string(),
+						why: text,
 						image: image(),
-						alt: z.string(),
-						caption: z.string(),
+						alt: text,
+						caption: text,
 						/** The margin note beside the phone, joined to the ring. */
-						note: z.string(),
+						note: text,
 						/**
 						 * A chalk ring around `box` (D-053); from --bp-lg a line
 						 * along the empty row at `leaderY` joins it to the note.
@@ -172,7 +183,7 @@ const projects = defineCollection({
 						 * are decorative: the rule's text already says it.
 						 */
 						drawing: z
-							.object({ kind: z.enum(['podium', 'camera']), label: z.string() })
+							.object({ kind: z.enum(['podium', 'camera']), label: text })
 							.optional(),
 					}),
 				)
@@ -180,13 +191,13 @@ const projects = defineCollection({
 			decisions: z
 				.array(
 					z.object({
-						title: z.string(),
-						reason: z.string(),
+						title: text,
+						reason: text,
 						/** Figure numbers this decision can be seen in. */
 						figures: z.array(z.number().int().positive()).optional(),
 						ruledOut: z.object({
-							label: z.string(),
-							alternative: z.string(),
+							label: text,
+							alternative: text,
 						}),
 					}),
 				)
@@ -203,11 +214,11 @@ const projects = defineCollection({
 						.array(
 							z.object({
 								/** The screen's name, after the figure number. */
-								label: z.string(),
-								title: z.string(),
-								text: z.string(),
+								label: text,
+								title: text,
+								text,
 								image: image(),
-								alt: z.string(),
+								alt: text,
 							}),
 						)
 						.length(3),
@@ -217,9 +228,9 @@ const projects = defineCollection({
 				/** When the figures were measured (D-041). */
 				measured: z.coerce.date(),
 				figures,
-				built: z.string(),
+				built: text,
 				learning: emphasised,
-				next: z.string(),
+				next: text,
 			}),
 		});
 
@@ -296,16 +307,16 @@ const journey = defineCollection({
 	loader: glob({ pattern: '**/*.md', base: './src/content/journey' }),
 	schema: z
 		.object({
-			title: z.string(),
+			title: text,
 			kind: z.enum(['education', 'experience', 'project', 'milestone', 'turning-point']),
-			role: z.string(),
+			role: text,
 			start: z.coerce.date(),
 			/** Absent while the stage goes on: its line then reaches today. */
 			end: z.coerce.date().optional(),
 			/** How the dates are shown. The map always uses the months. */
 			precision: z.enum(['month', 'year']).default('month'),
-			summary: z.string(),
-			lesson: z.string(),
+			summary: text,
+			lesson: text,
 			/** The drawing beside it (src/components/drawings/). */
 			drawing: z.enum(stageDrawings),
 			/**

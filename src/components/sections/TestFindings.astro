@@ -3,12 +3,12 @@
  * What a usability test showed (D-058): two halves from margin to margin,
  * each a drawing over its finding. Below --bp-md they stack.
  */
-import type { CollectionEntry } from 'astro:content';
 import Emphasis from '../Emphasis.astro';
 import BrokenPage from '../drawings/BrokenPage.astro';
 import LargeType from '../drawings/LargeType.astro';
+import type { Project } from '../../lib/content';
 
-type Brief = Extract<CollectionEntry<'projects'>['data'], { depth: 'brief' }>;
+type Brief = Extract<Project['data'], { depth: 'brief' }>;
 type Props = NonNullable<Brief['test']>['findings'];
 
 const { heading, lead, items } = Astro.props;
