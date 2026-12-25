@@ -2,7 +2,7 @@
 Document Version: 1.0
 Status: Approved
 Purpose: Define how Guillermo, Claude in chat and Claude Code work together on this repository.
-Last Updated: 2026-12-23
+Last Updated: 2026-12-25
 ---
 
 # Working Method
@@ -188,6 +188,9 @@ Only footguns observed **in this project**. Inherited footguns are rules without
 | Full-page captures can draw text at the wrong size | Chrome 159 drew the Home's sentence far too small, over an unchanged layout, when a stylesheet was injected while several pages were captured at once; `b5d4918` did it too, and one page at a time did not (R18, 2026-12-23). Compare pixels one page at a time, and check a difference against the base before reading it as a change |
 | Firefox rejects a `calc()` without a unit where a length goes | `stroke-dashoffset: calc((1 - var(--drawn)) * 1.1)` works in Chrome and WebKit, but Firefox 162 computed it to 0, so every menu link was underlined, the Home's forks were always lit and UniTogether's ticks never appeared (R18b, 2026-12-23). A plain `1.1` is valid; inside `calc()` write `1.1px` |
 | A scroll performance run misses what draws after a delay | The R11 harness scrolls 1000px a second and reported no frame over 50 ms at 1440 × 900, but a rule's drawing starts 2.6 s after its rule enters, when the harness has already passed it. Staying on the drawings at 2× pixel density showed WebKit frames of about 110 ms (R12, 2026-12-15). Measure a delayed animation with it on screen |
+| A capture taken before the page settles shows false differences | Captures taken as soon as the page loaded differed from the base with nothing changed (R19, 2026-12-25). Wait for the fonts, the images and the end of the entrances |
+| Git Bash rewrites an argument that starts with a slash | `/journey/` reached Node as a path under the Git folder, so the page was not found (R19, 2026-12-25). Write addresses inside the script, or set `MSYS_NO_PATHCONV=1` |
+| Two builds of the same code can differ | Astro grouped the inline styles in another order when the files had CRLF, and the comparison of the HTML failed with nothing changed (R19, 2026-12-25). Build both from LF files and compare the CSS rule by rule |
 
 Accented characters in prompts to Claude Code have not caused encoding problems in this environment (measured 2026-08-25). Prompts are still written without accents, as a convention shared with Guillermo's other projects.
 

@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the Astro repository structure, content model and naming conventions of the 3G'sO platform.
-Last Updated: 2026-12-23
+Last Updated: 2026-12-25
 ---
 
 # Project Structure
@@ -31,7 +31,7 @@ This is the target structure for v1. What does not exist yet is created when it 
 ├── public/                     Served verbatim, referenced by absolute URL
 │   ├── fonts/                  Self-hosted woff2
 │   ├── og/                     Static social preview images, 1200 × 630 (D-059)
-│   ├── cv/                     The published CV, one PDF (D-049)
+│   ├── cv/                     The published CV, one PDF for each language (D-049, D-062)
 │   ├── _headers                Security headers; read by Cloudflare, not served (D-059)
 │   ├── favicon.svg             The icon
 │   ├── favicon.ico             The same at 16, 32 and 48px
@@ -85,10 +85,20 @@ src/pages/
 │   └── [slug].astro            /work/[slug]
 ├── journey.astro               /journey
 ├── connect.astro               /connect
-└── 404.astro
+├── 404.astro
+└── es/                         The same pages in Spanish (D-062)
+    ├── index.astro             /es
+    ├── proyectos/
+    │   ├── index.astro         /es/proyectos
+    │   └── [slug].astro        /es/proyectos/[slug]
+    ├── trayectoria.astro       /es/trayectoria
+    ├── contacto.astro          /es/contacto
+    └── 404.astro
 ```
 
-Five routes plus a designed `404` — six page files over two layouts (`BaseLayout`, `ProjectLayout`). No route exists that is not in this list.
+Five routes plus a designed `404`, in two languages, over two layouts (`BaseLayout`, `ProjectLayout`): twelve pages and two 404s. No route exists that is not in this list.
+
+A file under `es/` only imports its page and shows it: the address gives the language. To add a page, add its file, the one under `es/`, and its pair of addresses in `src/data/nav.ts`. The build fails if one is missing.
 
 Thinking is not in v1 (D-017, amended). When it is built it adds `src/pages/thinking/`, for `/thinking` and `/thinking/[slug]`, an article layout and `src/content/thinking/`.
 
@@ -115,30 +125,32 @@ Three collections, defined and validated in `src/content.config.ts`. Invalid con
 
 Each collection declares a `glob()` loader pointing at its directory under `src/content/`, alongside its Zod schema. The Content Layer API requires an explicit loader per collection; there is no implicit directory-to-collection mapping.
 
+One entry holds both languages (D-062). In the lists below, `text` is a pair, `{ en, es }`, and both are required. `{ text, em? }` is a pair of those, and each `em` must occur in its own text. Everything else is a fact, written once. Inside braces, a field with words in it, such as `label`, `alt` or `title`, is a `text` too. A pair cannot be left half written. The limit is a new field: typed as a plain string, it counts as a fact and nothing asks for its Spanish. The files of `src/data/` go through `texts()` in `src/lib/lang.ts`, which asks for a pair everywhere except in the fields it is told are facts.
+
 ### `projects`
 
 A discriminated union on `depth`. Both depths share:
 
 ```
 title            string
-summary          string, max 160   — search results and link previews
+summary          text, max 160     — search results and link previews
 headline         { text, em? }     — em must occur in text
-lead             string
-role             string
+lead             text
+role             text
 period           { start: date, end?: date }
-status           string
+status           text
 tech             string[]          — display names, shown as "Built with"
 depth            'brief' | 'full'
 featured         boolean
 order            number
 links            { live?, repo?, doc? }
 cover            image()           — Fig. 1; required, unless a brief project opens with a test
-coverAlt         string            — required with the cover
-coverCaption     string            — required with the cover
+coverAlt         text              — required with the cover
+coverCaption     text              — required with the cover
 coverMark        { box, leaderY, label }?  — the chalk loop on Fig. 1 (D-053)
 icon             image()?          — the app icon, beside the name (D-057)
 drawing          string?           — a stage drawing, on /work
-note             string            — the line under the headline on /work
+note             text              — the line under the headline on /work
 ogImage          string?           — social preview, a 1200 × 630 PNG in public/og/ (D-059)
 draft            boolean
 updated          date?
@@ -159,7 +171,7 @@ standing         { measured: date, figures: { label, value }[],
 `depth: 'full'` adds:
 
 ```
-rulesLead        string            — the lead under "The rules it keeps"
+rulesLead        text              — the lead under "The rules it keeps"
 rules            { label, rule, why, image: image(), alt, caption, note,
                    ring: { box, leaderY }, underline?,
                    drawing?: { kind: 'podium' | 'camera', label } }[]  — Fig. 2 onwards
@@ -173,7 +185,7 @@ inUse            { heading: { text, em? },
                                   — numbered after the rules' figures
 ```
 
-The page follows the anatomy in `05_Content_Strategy.md` (D-045). A full-depth project is composed entirely from frontmatter and **must have an empty body**: `src/pages/work/[slug].astro` fails the build otherwise. A brief project's body, if it has one, is short prose, rendered between the title block and the close. Headings that every project page shares live in `src/data/ui.ts`.
+The page follows the anatomy in `05_Content_Strategy.md` (D-045). A project is composed entirely from frontmatter and **must have an empty body**, at either depth, because a body is Markdown in one language only (D-062): `src/pages/work/[slug].astro` fails the build otherwise. Headings that every project page shares live in `src/data/ui.ts`.
 
 **`depth` is the only difference between a project page and a case study.** There is no case-study collection, route or layout.
 
@@ -195,21 +207,21 @@ draft            boolean
 ### `journey`
 
 ```
-title            string
+title            text
 kind             'education' | 'experience' | 'project' | 'milestone' | 'turning-point'
-role             string
+role             text
 start            date
 end              date?             — none while it goes on
 precision        'month' | 'year'  — how its dates are shown
-summary          string            — what it was
-lesson           string            — what it taught
+summary          text              — what it was
+lesson           text              — what it taught
 drawing          string            — one of the stage drawings
 lane             integer           — its line on the map: 0 the degree, above or below it
 place            'way' | 'fork' | 'close'  — on the line, in the fork of three, or at its end
 relatedProjects  string[]          — project slugs
 ```
 
-The order is the order of the dates. The map is computed from them (`src/lib/journey.ts`, D-056).
+The order is the order of the dates. The map is computed from them (`src/lib/journey.ts`, D-056), and so is the room each name has on it (D-062).
 
 `relatedProjects` powers contextual navigation as data rather than hardcoded links.
 
@@ -223,10 +235,12 @@ Typed singletons — not collections, because there is exactly one of each:
 - **`home.ts`** — the Home's own strings: the leaves of its Journey branch, the heading of the selected work, the phone's captions, alts and mark (D-054).
 - **`links.ts`** — external profiles.
 - **`contact.ts`** — the ways to get in touch, as the Home's tree lists them: email, profiles and, once published, the CV.
-- **`nav.ts`** — navigation structure, and which destinations exist: it reads the files in `src/pages/` at build time (D-055).
-- **`cv.ts`** — the path of the published CV, or nothing while the PDF is not in `public/cv/` (D-049).
+- **`nav.ts`** — the destinations, with their name and their address in each language. It is the only place that pairs two addresses (D-062). Which ones exist is decided in `src/lib/published.ts`, which reads the files in `src/pages/` at build time (D-055).
+- **`cv.ts`** — the path of the published CV in each language, or nothing while its PDF is not in `public/cv/` (D-049).
 - **`unitogether.ts`** — what UniTogether's entry cannot own: its label and text on the Home, and the words inside its three cards and inside the three screens of its test (D-054, D-058).
-- **`ui.ts`** — user-facing interface strings, kept out of components so the platform stays i18n-ready at no cost.
+- **`ui.ts`** — user-facing interface strings, kept out of components, in both languages.
+
+Every text in these files is a pair, `{ en, es }` (D-062).
 
 ### Absent Content Types
 
@@ -318,7 +332,7 @@ docs/
 └── 13_Working_Method.md
 ```
 
-Working material that is not documentation — source PDFs, the CV, raw screenshots, visual references — stays outside the repository or is gitignored. It is not part of the platform. The one exception is the published CV, the PDF in `public/cv/` (D-049); its source stays outside.
+Working material that is not documentation — source PDFs, the CV, raw screenshots, visual references — stays outside the repository or is gitignored. It is not part of the platform. The one exception is the published CV, the two PDFs in `public/cv/` (D-049); their source stays outside.
 
 ---
 

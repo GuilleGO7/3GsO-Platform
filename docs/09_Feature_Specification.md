@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the functional scope of the 3G'sO platform and the exact boundaries of v1.
-Last Updated: 2026-12-24
+Last Updated: 2026-12-25
 ---
 
 # Feature Specification
@@ -36,6 +36,8 @@ Everything listed here ships in the first public version.
 
 Five of the seven routes in `02_Experience_Architecture.md`: `/`, `/work`, `/work/[slug]`, `/journey` and `/connect`, and a designed `404`. The other two, `/thinking` and `/thinking/[slug]`, are not in v1 (D-017, amended).
 
+Each one is in English and in Spanish (D-062): twelve pages and two 404s. Every page links to itself in the other language.
+
 ### Content at Launch
 
 - **2–3 projects**, at least one written at full depth.
@@ -68,7 +70,7 @@ This is a content standard, not a technical limitation. An empty or thin Thinkin
 
 ### Connect
 
-The email from margin to margin, LinkedIn, the CV as a one-page PDF (D-049) and GitHub, then languages and courses (D-057).
+The email from margin to margin, LinkedIn, the CV as a one-page PDF in the language of the page (D-049, D-062) and GitHub, then languages and courses (D-057).
 
 **No contact form.** The controls of UniTogether's test are not one: they send nothing (D-058). A form would require a backend, spam handling and an email service to do less than a direct email link already does. This is settled, not deferred pending review.
 
@@ -77,7 +79,7 @@ The email from margin to margin, LinkedIn, the CV as a one-page PDF (D-049) and 
 - **Responsive** across three breakpoints, adapt-by-default per `02_Experience_Architecture.md`.
 - **Accessible** to WCAG 2.2 AA, verified per `11_Technical_Standards.md`.
 - **Fast**, against the measured budget in `11_Technical_Standards.md`.
-- **Discoverable** — per-page title, description, canonical URL, Open Graph and Twitter tags, static social preview images, the icons (D-059), `sitemap-index.xml`, `robots.txt`.
+- **Discoverable** — per-page title, description, canonical URL, its address in the other language, Open Graph and Twitter tags, static social preview images, the icons (D-059), `sitemap-index.xml`, `robots.txt`.
 
 Metadata is foundational, not an optimization step: the project-driven journey depends entirely on how a shared link previews.
 
@@ -99,14 +101,13 @@ Removed or deferred, each with the condition that would bring it back.
 | Analytics | A specific question needs measuring; must remain free and cookieless |
 | A domain with Guillermo's own name | Worth the recurring cost, or Pidio and `pidio.app` part ways (D-061) |
 | Theme switching | The report, with its night ground on the Home (D-044, D-054), proves limiting |
-| Spanish / i18n | The audience proves ES-primary; strings already externalized |
 | Thinking | Two genuinely strong pieces exist (D-017, amended) |
 | RSS | Ships alongside Thinking |
 | MDX | A project page genuinely needs components inline |
 | UI framework islands | A genuinely interactive feature appears |
 | View transitions | A signed effect needs them; D-048 allows them, and they are unused |
 | Automated tests, CI | Real logic or a critical journey earns it |
-| Dynamic OG image generation | More than ~10 pages make static images tedious |
+| Dynamic OG image generation | More than ~10 images are tedious to make by hand. There are five, for twelve pages (D-059, amended) |
 | CMS | Content becomes hard to manage manually, publishing frequency rises, non-technical editing matters, or contributors join |
 | Semantic colour tokens | A component consumes one |
 | Loading / success / error states | Asynchronous UI exists |

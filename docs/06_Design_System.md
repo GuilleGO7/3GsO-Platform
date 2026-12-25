@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the concrete design tokens, component rules and responsive behaviour of the 3G'sO platform.
-Last Updated: 2026-12-23
+Last Updated: 2026-12-25
 ---
 
 # Design System
@@ -263,7 +263,7 @@ No library (D-048): CSS transitions, scroll-driven animations and the View Trans
 | `--loop-phone` | `10s` | The Home's phone, from Fig. 1 to Fig. 2 |
 | `--loop-cards` | `15s` | The three drawn cards, 5s each |
 | `--tree-step` | a 24th of `--loop-tree` | The time the light takes to cross one stretch of the tree |
-| `--delay-tree` | `1150ms` | When the tree starts to grow out of "worth" |
+| `--delay-tree` | `1150ms` | When the tree starts to grow out of the sentence's emphasis |
 | `--delay-loop-tree` / `--delay-loop-phone` | `2350ms` / `1200ms` | When those loops start, after the entrances |
 | `--stagger-line` / `--stagger-branch` | `90ms` / `140ms` | Between the lines of the Home's sentence; between the tree's branches |
 | `--duration-entrance` | `900ms` | Title words, the phone of Fig. 1 |
@@ -312,7 +312,9 @@ Required for every interactive element: **default, hover, focus, active** — pl
 
 Components are built from tokens and stay minimal.
 
-**Header** — the wordmark and full name, linking home (D-051); the destinations that exist, in Instrument Serif, vertically centred with them (D-055); on project pages only, the reading-progress line. Below 900px the destinations take their own row, spread from margin to margin.
+**Header** — the wordmark and full name, linking home (D-051); the destinations that exist, in Instrument Serif, vertically centred with them (D-055); the language control; on project pages only, the reading-progress line. Below 900px the destinations take their own row, spread from margin to margin.
+
+**Language control** (`LanguageLink.astro`, D-062) — ES / EN, always in that order, in Geist Mono at `--text-small`. The current language is ink at weight 500, and not a link; the other is muted, and the accent on hover. From 900px it follows the menu, behind a thin rule 24px high with `--space-6` on each side. Below, it is at the top right, level with the wordmark. The link's target is 44×44px, invisible and centred on its letters; the focus ring stays close to them. The header is as high as without it.
 
 **Footer** — the colophon (D-047, D-055): wordmark and full name, the same links, a thin rule, the public email with its chalk underline drawn, LinkedIn, GitHub and the time in Madrid. Below 900px its two rows of links spread from margin to margin.
 
@@ -320,7 +322,9 @@ Components are built from tokens and stay minimal.
 
 **Home** (D-054) — the sentence and the tree, Pidio with its app icon, its name and its phone, UniTogether with its cards. From 1200px the tree stands to the right of the sentence; below, it runs down the left margin.
 
-**Journey** (D-056) — from 900px the map, whose lines are computed from the entries' dates at build time, then the way: a line down the centre with the drawing on one side and the text on the other, forking into three cards and ending in two halves. Below 900px, a list of `<details>`, one open at a time, then Pidio and AI. The branches of a fork are drawn by the cards they reach, so they land at any width.
+The emphasis of the sentence can be a phrase, as in Spanish (D-062). It is kept on one line, over a chalk drawn for its width: 565px, against 232px for one word. Below `35em` a phrase takes a line of its own, and the last word goes under it. There the tree's line leaves the left end of the chalk, runs down 7px to the left of that word and bends into the tree's line at the bio. It is the tree's first stretch, so the light crosses it first.
+
+**Journey** (D-056) — from 900px the map, whose lines are computed from the entries' dates at build time, then the way: a line down the centre with the drawing on one side and the text on the other, forking into three cards and ending in two halves. On the map a name takes the room up to the next name in its lane, less `--space-2`, and a second line when it does not fit (D-062). Below 900px, a list of `<details>`, one open at a time, then Pidio and AI. The branches of a fork are drawn by the cards they reach, so they land at any width.
 
 **Stage drawing** (`components/drawings/`) — one image with one name. The chalk is static under a cover in the paper's colour that withdraws, with the ink drawn on top (D-053, amended).
 
@@ -338,7 +342,7 @@ Components are built from tokens and stay minimal.
 
 **Chalk tick** (`ChalkTick.astro`, D-058) — static chalk over a numbered point, under a cover in the paper's colour that withdraws when the task is done and returns if it is undone. Instant with reduced motion.
 
-**Phone outline** — a figure: the screenshot inside a 2px ink outline (D-046), with its caption in the label style; a rule's figure adds its margin note in the accent. From 900px Fig. 1 sits flush with the content's right edge, where the navigation ends. Below 900px every phone, its caption and its note are centred in the column; running text stays left-aligned (D-045, amended), except on a page that opens with a test (D-058).
+**Phone outline** — a figure: the screenshot inside a 2px ink outline (D-046), with its caption in the label style; a rule's figure adds its margin note in the accent. From 900px Fig. 1 sits flush with the content's right edge, where the header ends. Below 900px every phone, its caption and its note are centred in the column; running text stays left-aligned (D-045, amended), except on a page that opens with a test (D-058).
 
 **Links** — clearly identifiable in prose: accent and underline.
 

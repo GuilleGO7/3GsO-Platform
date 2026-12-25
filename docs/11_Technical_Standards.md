@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the engineering standards, measurable quality targets and Git workflow of the 3G'sO codebase.
-Last Updated: 2026-12-23
+Last Updated: 2026-12-25
 ---
 
 # Technical Standards
@@ -30,7 +30,8 @@ These are the numbers. They are verified on a production build, not in developme
 | Images | Alt text on every image; required by content schema |
 | Landmarks | `header`, `nav`, `main`, `footer` on every page, plus a skip link |
 | Motion | `prefers-reduced-motion` honoured: entrances reduce to opacity fades; no information conveyed by motion alone; every element visible in its final state without JavaScript (D-053). Motion that loops can be paused, and with reduced motion or without JavaScript it does not run (WCAG 2.2.2) |
-| Language | `lang` attribute set on `<html>` |
+| Language | `lang` on `<html>` is the page's language, and an English name that a Spanish voice would misread carries `lang="en"` (`src/lib/lang.ts`). The language control's link is named in its own language |
+| Other language | `hreflang` for `en`, `es` and `x-default` on every page but the 404s, the same on both pages of a pair |
 
 ### Performance
 
@@ -145,7 +146,7 @@ Optional. Used when a change is large enough that a written record of what chang
 
 Testing is proportional to risk. v1 contains no business logic, no user input, no authentication and no data persistence — so the highest-value verification is manual and visual, and that is what v1 uses.
 
-**Build-time validation** — Zod content schemas and `astro check` catch the errors most likely to occur: malformed content and type mistakes.
+**Build-time validation** — Zod content schemas and `astro check` catch the errors most likely to occur: malformed content and type mistakes. A text or a page in one language only also fails the build (D-062).
 
 **Manual testing** — every phase exit covers desktop, mobile, intermediate widths, navigation, interaction, content and accessibility.
 

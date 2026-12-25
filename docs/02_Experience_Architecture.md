@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the definitive information architecture, navigation and content hierarchy of the 3G'sO platform.
-Last Updated: 2026-12-23
+Last Updated: 2026-12-25
 ---
 
 # Experience Architecture
@@ -52,6 +52,19 @@ This is the definitive model. No other section, taxonomy or destination exists. 
 | `/connect` | **Connect** | Direct, low-friction paths to a professional conversation, and the CV as a download (D-049) |
 | `404` | — | A designed recovery page that offers real next steps |
 
+Every page is also in Spanish, at an address of its own (D-062):
+
+| English | Spanish |
+|---|---|
+| `/` | `/es/` |
+| `/work` | `/es/proyectos` |
+| `/work/[slug]` | `/es/proyectos/[slug]`, with the same slug |
+| `/journey` | `/es/trayectoria` |
+| `/connect` | `/es/contacto` |
+| `404` | A 404 of its own, for any address under `/es/` |
+
+A language is not a destination: there are four in each, the same four.
+
 ### Resolved Structural Decisions
 
 These resolve ambiguities that previously existed across documents. They are binding.
@@ -69,7 +82,7 @@ Professional experience, education and milestones are all *journey entries*, dis
 Direction and ambition are expressed as the end of `/journey`, Pidio and AI (D-056), and as a recurring lens in Thinking. There is no Future destination and no Future content type.
 
 **Connect is the only name.**
-The persistent action, the page and the footer block are all called Connect. "Contact" is not used as platform terminology.
+The persistent action, the page and the footer block are all called Connect. "Contact" is not used as platform terminology. In Spanish it is Contacto (D-062).
 
 **Case studies are a depth, not a destination.**
 A case study is a project written at full depth. There is no separate case-study route, layout or collection. See `05_Content_Strategy.md` for the narrative structure and `09_Feature_Specification.md` for scope.
@@ -82,7 +95,7 @@ Navigation is minimal, persistent and secondary to the content.
 
 Primary navigation contains exactly four destinations — **Home, Work, Thinking, Journey** — plus a persistent **Connect** action. In v1 it lists them without Thinking.
 
-In the header and in the footer, Home's link is the wordmark, which carries the full name beneath it (D-051). The navigation beside it lists Work, Thinking, Journey and Connect, each only once its page exists (D-055). `src/data/nav.ts` decides it, and no link on the site may lead to a page that does not exist.
+In the header and in the footer, Home's link is the wordmark, which carries the full name beneath it (D-051). The navigation beside it lists Work, Thinking, Journey and Connect, each only once its page exists (D-055). `src/lib/published.ts` decides it, and no link on the site may lead to a page that does not exist.
 
 Navigation must:
 
@@ -91,6 +104,8 @@ Navigation must:
 - Never compete visually with the content.
 - Allow direct movement to any destination.
 - Preserve the feeling of a single connected platform.
+
+The header also has a control for the language, ES / EN: a plain link to the same page in the other one. It is outside the navigation, because it is not a destination, and nothing chooses the language for the visitor (D-062). Every other link stays in the language of its page.
 
 Thinking is left out of v1, so it has no route and is not listed. The architecture does not change when it appears; see `09_Feature_Specification.md`.
 

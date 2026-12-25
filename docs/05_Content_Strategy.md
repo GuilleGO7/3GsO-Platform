@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define what 3G'sO communicates, how work and ideas are structured, and the principles used to create and evolve content.
-Last Updated: 2026-12-22
+Last Updated: 2026-12-25
 ---
 
 # Content Strategy
@@ -87,7 +87,7 @@ There are no section numbers on the page and no labels above headings, with one 
 
 ### Two Depths, One Anatomy
 
-**Brief** — the title and Fig. 1, the facts, a short prose body, and the close. Where it opens with a test instead of Fig. 1, the test, what it showed and where it stands take the place of the body (D-058). Enough for a reader to understand the work and judge its substance.
+**Brief** — the title and Fig. 1, the facts, and the close. Where it opens with a test instead of Fig. 1, the test, what it showed and where it stands go between the facts and the close (D-058). It has no prose body: a body cannot hold two languages (D-062). Enough for a reader to understand the work and judge its substance.
 
 **Full** — the whole anatomy, composed from structured content rather than prose. This is what "case study" means at 3G'sO: **a project written at full depth, not a separate kind of page.** There is no separate case-study format, route or template.
 
@@ -185,6 +185,16 @@ New areas of development — new industries, leadership, entrepreneurial project
 **Brevity** — the minimum text that communicates the idea well. Length is earned by the subject, never used to appear sophisticated.
 
 **Consistency** — one voice across projects, journey, thinking and personal content, aligned with `01_Brand_Identity.md`.
+
+---
+
+## Two Languages
+
+Everything a visitor reads is in English and in Spanish (D-062). English is the main one.
+
+The Spanish is its own text, signed by Guillermo. It is not a translation made while building: it says the same thing as someone would say it in Spanish, and nobody rewrites it in the code. A new text is written and signed in both, or it is not published.
+
+Names stay as they are in both languages: people, companies, products, courses, and the job titles that are used in English.
 
 ---
 

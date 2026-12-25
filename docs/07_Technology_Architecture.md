@@ -2,7 +2,7 @@
 Document Version: 2.0
 Status: Approved
 Purpose: Define the confirmed technology stack, engineering principles and long-term technical direction of the 3G'sO platform.
-Last Updated: 2026-12-24
+Last Updated: 2026-12-25
 ---
 
 # Technology Architecture
@@ -138,11 +138,15 @@ Three collections — `projects`, `thinking`, `journey` — plus typed singleton
 
 ## Internationalization
 
-The platform is **English-only** in v1. No i18n framework, routing strategy or translation layer is implemented.
+The platform is in **English and Spanish** (D-062), with no i18n framework, no new dependency and no JavaScript. English is at `/` and Spanish under `/es/`.
 
-The architecture stays i18n-ready at negligible cost through one rule: **user-facing interface strings live in `src/data/`, not hardcoded in components.** Content itself remains in Markdown.
+- **The address is the language.** `langOf` reads it from the first part of the path. A file under `src/pages/es/` only names the page it shows; components and layouts are the same.
+- **A text is a pair, a fact is not.** Whatever a visitor reads is `{ en, es }`, in `src/data/` or in an entry's frontmatter. A date, a figure or an image is written once.
+- **Nothing falls back to English.** A text without its Spanish, or a page in one language only, fails the build.
+- **One place pairs the addresses:** `src/data/nav.ts`. The menu, the language control, `hreflang` and the sitemap read it. `astro.config.mjs` reads it too, outside Vite, so that file imports only types.
+- **Dates and numbers** are formatted for `en-GB` and `es-ES` by the Node that builds, so the short names of the months depend on its version.
 
-This is the only concession made to a deferred capability, and it costs nothing today.
+Astro's own i18n settings are not used; D-062 says why. Astro writes the Spanish 404 in a folder, and Cloudflare looks for it at `es/404.html`, so a small hook in `astro.config.mjs` moves it.
 
 ---
 
