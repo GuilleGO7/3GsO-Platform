@@ -2,7 +2,7 @@
 Document Version: 1.0
 Status: Living document
 Purpose: Record meaningful decisions made about the 3G'sO platform, with the reasoning behind them.
-Last Updated: 2026-12-24
+Last Updated: 2026-12-25
 ---
 
 # Decision Record
@@ -146,6 +146,7 @@ The platform is live and building before any feature exists, so deployment is ne
 **D-026 · English only; architecture kept i18n-ready at zero cost**
 No i18n framework, routing strategy or translation layer. One rule preserves the option: user-facing interface strings live in `src/data/ui.ts` rather than hardcoded in components.
 *Revisit if* the audience proves ES-primary.
+*Amended 2026-12-25 by D-062:* the site is also in Spanish. The strings of `src/data/` are now written in both languages, and there is still no i18n framework.
 
 **D-027 · Real content precedes finalized templates**
 One genuine project is authored end to end in Phase 2, before the templates that display it are finished in Phase 3. Content-shaped layouts designed against placeholders get rebuilt.
@@ -361,6 +362,7 @@ The four destinations in 02 stay. About is Journey's opening, Now is a short dat
 *Revisit if* Now outgrows a block.
 *Amended 2026-12-21:* the CV is published at `/cv/guillermo-guzman-gonzalez-ortiz-cv.pdf`. Until the file exists, no entry and no link to it is built.
 *Amended 2026-12-22 by D-056:* there is no Now block; the lines without an end on the map, and Pidio and AI at the end of the page, say what is current. The CV is published since 2026-12-22.
+*Amended 2026-12-25 by D-062:* there are two PDFs, one for each language, and each page links to its own.
 
 **D-050 · v1 content: positioning line, no availability status, two projects**
 The Home leads with "I know how systems work inside, and use it to decide what is worth building." No availability line while Guillermo is employed. Work holds Pidio at full depth (D-040) and UniTogether, his bachelor's thesis, as a brief entry. The DORA work belongs to the Deloitte journey entry, told by method and scope without naming the entity (D-042). English only stands (D-026). This closes the open question on the v1 projects.
@@ -368,6 +370,7 @@ The Home leads with "I know how systems work inside, and use it to decide what i
 *Amended 2026-12-21:* UniTogether has no page and no screenshot in this version. It appears on the Home and on /work as a heading, a label and a text. It does not count as a published project for 09.
 *Amended 2026-12-22 by D-057:* on /work UniTogether has a headline, a note and a drawing of its own. It still has no page and no link.
 *Amended 2026-12-22 by D-058:* UniTogether has a page, at brief depth, and the Home, /work and /journey link to it. It counts as a published project for 09.
+*Amended 2026-12-25 by D-062:* the site is no longer in English only. The Home's sentence has a signed Spanish version.
 
 **D-051 · The wordmark links carry the full name and meet the 44px minimum; D-035's exception is withdrawn**
 The header and footer no longer carry a Home link: the wordmark is the only route home inside each component, the condition D-035 named for revisiting it. Each wordmark link now wraps the wordmark and the full name beneath it, so the target is the whole identity block and meets 44×44px without an exception. Its accessible name is its visible text (WCAG 2.5.3). Home remains one of the four destinations of 02; the wordmark is its link.
@@ -442,6 +445,7 @@ The icon is 3G'sO over its red chalk line, on black: an SVG, with an ICO for bro
 `public/_headers` sends four headers on every path: `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, and a `Content-Security-Policy` that closes `base-uri`, `object-src`, `frame-ancestors` and `form-action`. It has no `script-src` or `style-src`: the site has inline scripts and styles, and a list of their hashes would break silently at the next change.
 *Accepted consequence:* at 16px the icon is recognised by its black and its red line, not read. The policy does not limit which scripts run. A new project needs its own image, or it shares the site's.
 *Revisit if* the site takes a form, an embed or a script from elsewhere, or the pages pass ten (09).
+*Amended 2026-12-25 by D-062:* there is a fifth image, for /es/trayectoria/. The site's own, Pidio's and UniTogether's serve both languages, because their words are names. The site now has twelve pages, past the ten of 09, but only five images, so they are still made by hand.
 
 **D-060 · Short screens, and no scrollbar**
 Signed by Guillermo on 23 December 2026. The design was signed at 1440 × 900, but a common laptop shows about 645 to 790px of page. The type read the width of the screen and never its height, so there everything was too large and the Home's sentence did not fit.
@@ -464,6 +468,21 @@ The domain stays out of `wrangler.jsonc`: with `routes` in that file `workers_de
 The Home and /work have new descriptions, because LinkedIn asks for at least 100 characters. The six pages now pass that length.
 *Accepted consequence:* the address says pidio before his name, and it depends on that domain, which expires on 2027-11-25.
 *Revisit if* he takes a domain with his own name, or if Pidio and that domain part ways.
+
+---
+
+## 2026-12-25 — Spanish
+
+**D-062 · The site in Spanish, under /es/**
+Signed by Guillermo on 25 December 2026, with every Spanish text. The same site is at `/es/`, `/es/proyectos/`, `/es/proyectos/pidio/`, `/es/proyectos/unitogether/`, `/es/trayectoria/` and `/es/contacto/`. English stays at `/`, is the main language, and keeps its addresses.
+Nothing chooses the language for the visitor: no redirect by the browser's language, no cookie and no stored choice. The header has a control, "ES / EN", a plain link to the same page in the other language. It is not a destination, so D-006 stays at four. On a 404 it leads to the other 404.
+A text is a pair, `{ en, es }`, wherever it lives, and a fact is written once. A page under `src/pages/es/` only names the page it shows; the address says the language. A text without its Spanish fails the build, and never falls back to English. Separate Spanish entries were discarded: they need a merge by position and a check that every repeated fact agrees. Astro's i18n settings were discarded too: they would only repeat what the first part of the address says, and the sitemap's option pairs pages by equal paths, which ours are not.
+Thinking has no Spanish name and stays hidden. If its page is added without one, the build fails.
+The Home's sentence in Spanish is "Conozco los sistemas por dentro, y lo uso para decidir qué merece la pena construir." Its emphasis is three words, kept on one line. On a phone they are not on the last line, so below 35em the last word is set on a line of its own, and the tree's line leaves the chalk at its left end and runs down the margin beside that word. The break and the line are one rule, so they cannot disagree.
+On the map of Journey a name takes only the room up to the next name in its lane, and a second line when it does not fit: "Brazo robótico" ran into "UniTogether" from 900 to 960px.
+There are two CVs, one for each language (D-049), and a fifth social image, for /es/trayectoria/ (D-059).
+*Accepted consequence:* every new text is written twice, or nothing is published. From 513 to 559px wide the Spanish sentence takes five lines where four would fit.
+*Revisit if* a third language is wanted, or if one of the two is no longer kept up to date.
 
 ---
 
