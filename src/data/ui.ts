@@ -16,7 +16,7 @@ export const ui = texts(
 		/** The language control. Each text is about its own language, and is in it (D-062). */
 		language: {
 			short: { en: 'EN', es: 'ES' },
-			view: { en: 'View in English', es: 'Ver en español' },
+			view: { en: 'EN, view in English', es: 'ES, ver en español' },
 		},
 		/** The footer's clock without JavaScript; the script appends ", HH:MM" (D-047). */
 		madrid: { en: 'Madrid', es: 'Madrid' },
