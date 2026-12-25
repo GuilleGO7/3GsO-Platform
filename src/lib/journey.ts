@@ -75,6 +75,8 @@ export interface MapLine {
 	gap?: string;
 	/** Where its name starts, as a share of the width. */
 	x: string;
+	/** The room for its name, up to the next name in its lane, where there is one. */
+	room?: string;
 	/** The height of its lane, as a share of the height. */
 	y: string;
 	/** It goes on: the line reaches the right edge, which is today. */
@@ -101,6 +103,10 @@ export function drawMap(stages: readonly MapStage[], today: Date) {
 				line += `C${round(to + BEND)} ${y} ${to} ${TRUNK} ${round(to + BEND)} ${TRUNK}`;
 			}
 		}
+		const next = stages
+			.filter((other) => other.lane === stage.lane)
+			.map((other) => x(months(other.start)))
+			.filter((start) => start > from);
 		const before = stages
 			.filter((other) => stage.lane > 0 && other.lane === stage.lane && endOf(other) < from)
 			.map(endOf);
@@ -108,6 +114,8 @@ export function drawMap(stages: readonly MapStage[], today: Date) {
 			line,
 			gap: before.length > 0 ? `M${Math.max(...before)} ${y}H${from}` : undefined,
 			x: share(from, MAP.width),
+			/* One that goes on is named at the right edge, not at its start. */
+			room: stage.end && next.length > 0 ? share(Math.min(...next) - from, MAP.width) : undefined,
 			y: share(y, MAP.height),
 			open: !stage.end,
 		};

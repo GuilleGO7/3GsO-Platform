@@ -44,9 +44,10 @@ const viewBox = `0 0 ${MAP.width} ${MAP.height}`;
 	<ol>
 		{
 			stages.map((stage, index) => {
-				const { line, gap, x, y, open } = lines[index];
+				const { line, gap, x, room, y, open } = lines[index];
+				const place = `--x: ${x}; --y: ${y}`;
 				return (
-					<li class:list={{ open }} style={`--x: ${x}; --y: ${y}`}>
+					<li class:list={{ open }} style={room ? `${place}; --room: ${room}` : place}>
 						<a href={`#${stage.id}`}>{stage.data.title}</a>
 						<svg viewBox={viewBox} preserveAspectRatio="none" aria-hidden="true" focusable="false">
 							{gap && <path class="gap" d={gap} />}
@@ -130,7 +131,11 @@ const viewBox = `0 0 ${MAP.width} ${MAP.height}`;
 		stroke: var(--color-accent);
 	}
 
-	/* A name stands on its line, at the month the stage starts. */
+	/*
+	 * A name stands on its line, at the month the stage starts. It has the room
+	 * up to the next name in its lane, less a gap, and takes a second line when
+	 * it does not fit (D-062).
+	 */
 	a {
 		position: absolute;
 		inset-block-end: calc(100% - var(--y) + var(--space-1));
@@ -142,7 +147,8 @@ const viewBox = `0 0 ${MAP.width} ${MAP.height}`;
 		font-family: var(--font-display);
 		font-size: var(--text-lead);
 		line-height: var(--leading-nav);
-		white-space: nowrap;
+		inline-size: max-content;
+		max-inline-size: calc(var(--room, 100%) - var(--space-2));
 		color: var(--color-text);
 		text-decoration: none;
 		pointer-events: auto;
