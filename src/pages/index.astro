@@ -4,9 +4,9 @@
  * trunk of a tree, a bio, and the selected work.
  *
  * From --bp-lg the sentence and the tree stand side by side and the Work
- * branch runs down to the phone. Below, one line leaves the word "worth",
- * runs down the left past every branch and the text of the selected work,
- * and ends at the phone.
+ * branch runs down to the phone. Below, one line leaves the emphasised
+ * words, runs down the left past every branch and the text of the selected
+ * work, and ends at the phone.
  *
  * Three blocks loop, each marked data-loop: the tree, the phone and the
  * cards. PauseMotion pauses them all, and stops each while it is off screen.
@@ -40,60 +40,98 @@ const me = inLang(profile, lang);
 const t = inLang(ui.work, lang);
 const workHref = work.href[lang];
 
-/* The sentence as words on their lines; the emphasised one starts the trunk. */
-const lines = me.sentence.map((line) => line.split(' '));
-const isTrunk = (word: string) => word === me.sentenceEmphasis;
+/* The sentence as words on their lines; the emphasis, kept whole, starts the trunk. */
+const emphasis = me.sentenceEmphasis;
+const isTrunk = (word: string) => word === emphasis;
+const lines = me.sentence.map((line, index) => {
+	const [before, after] = line.split(emphasis);
+	const parts = after === undefined ? [line] : [before, emphasis, after];
+	const words = parts.flatMap((part) => (isTrunk(part) ? part : part.split(' ').filter(Boolean)));
+	return { words, index };
+});
+const trunkLine = lines.findIndex(({ words }) => words.some(isTrunk));
+if (trunkLine < 0) {
+	throw new Error(`"${emphasis}" is not on one line of the Home's sentence (D-062).`);
+}
+
+/*
+ * A phrase fills a line of a phone, so the last word goes under it, and the
+ * tree's line has to come down beside that word (D-062). A single word needs
+ * none of this: it shares the last line.
+ */
+const isPhrase = emphasis.includes(' ');
+const groups = isPhrase ? [lines.slice(0, trunkLine), lines.slice(trunkLine)] : [lines];
+/* The emphasis at its largest, in CSS pixels. */
+const chalkWidth = { en: 232, es: 565 }[lang];
 ---
 
 <BaseLayout title={profile.name} description={me.siteDescription} theme="night" motion="loops">
-	<div class="home">
+	<div class:list={['home', { phrase: isPhrase }]}>
 		<PauseMotion place="margin" />
 
 		<div class="hero" data-loop="tree">
 			<div class="statement">
 				<h1>
 					{
-						lines.map((words, index) => (
-							<Fragment>
-								<span class="line" style={`--line: ${index}`}>
-									<span class="words">
-										{words.map((word, i) => (
-											<Fragment>
-												{i > 0 && ' '}
-												{isTrunk(word) ? (
-													<Fragment>
-														<br class="narrow" />
-														<span class="word worth">
+						groups.map((group, last) => {
+							const set = group.map(({ words, index }) => (
+								<Fragment>
+									<span class="line" style={`--line: ${index}`}>
+										<span class="words">
+											{words.map((word, i) => (
+												<Fragment>
+													{i > 0 && ' '}
+													{isTrunk(word) ? (
+														<Fragment>
+															<br class="narrow" />
+															<span class="word worth">
+																<span class="mask">
+																	<span class="ink">{word}</span>
+																</span>
+																<ChalkUnderline scope="worth" width={chalkWidth} />
+															</span>
+															{isPhrase && <br class="phone" />}
+														</Fragment>
+													) : (
+														<span class="word">
 															<span class="mask">
 																<span class="ink">{word}</span>
 															</span>
-															<ChalkUnderline scope="worth" width={232} />
 														</span>
-													</Fragment>
-												) : (
-													<span class="word">
-														<span class="mask">
-															<span class="ink">{word}</span>
-														</span>
-													</span>
-												)}
-											</Fragment>
-										))}
-									</span>
-									{words.some(isTrunk) && (
-										<span class="trunk" aria-hidden="true">
-											<span class="track">
-												<span class="run" />
-											</span>
+													)}
+												</Fragment>
+											))}
 										</span>
-									)}
-								</span>{' '}
-							</Fragment>
-						))
+										{words.some(isTrunk) && (
+											<span class="trunk" aria-hidden="true">
+												<span class="track">
+													<span class="run" />
+												</span>
+											</span>
+										)}
+									</span>{' '}
+								</Fragment>
+							));
+							return last ? <span class="tail">{set}</span> : set;
+						})
 					}
 				</h1>
 
 				<div class="bio">
+					{
+						isPhrase && (
+							<svg
+								class="root"
+								viewBox="0 0 100 100"
+								preserveAspectRatio="none"
+								aria-hidden="true"
+								focusable="false"
+							>
+								<path d="M0 0V72C0 90 100 82 100 100" />
+								<path class="light" d="M0 0V72C0 90 100 82 100 100" />
+							</svg>
+						)
+					}
 					<TreeLine />
 					<p>{me.bio}</p>
 					<p class="ai">{me.ai}</p>
@@ -193,8 +231,15 @@ const isTrunk = (word: string) => word === me.sentenceEmphasis;
 		color: var(--color-accent);
 	}
 
-	.trunk {
+	.trunk,
+	.phone,
+	.root {
 		display: none;
+	}
+
+	/* A phrase and the word after it never part, except at the break below. */
+	.tail {
+		white-space: nowrap;
 	}
 
 	.bio {
@@ -205,9 +250,47 @@ const isTrunk = (word: string) => word === me.sentenceEmphasis;
 		font-family: var(--font-display);
 		font-size: var(--text-lead);
 		line-height: var(--leading-bio);
-		/* From the underline of "worth", on the sentence's last line, to Journey's node. */
+		/* From the underline, on the sentence's last line, to Journey's node. */
 		--line-start: calc(-1 * (var(--space-7) + (var(--leading-hero) - 0.895) * var(--text-hero)));
 		--line-end: calc(-1 * (var(--tree-gap) + var(--target-min) / 2));
+		--at: var(--turn, 0);
+		--line-delay: calc(var(--delay-tree) + var(--turn, 0) * var(--stagger-row));
+	}
+
+	/*
+	 * Below 560px a phrase takes a line of its own (D-062). The break after it
+	 * and the line that comes down beside the last word are this one rule, so
+	 * they cannot disagree. The line leaves the left end of the chalk, 7px to
+	 * the left of the text, and bends into the tree's line at the bio. It takes
+	 * the first turn, --turn, and all that follows waits one more.
+	 */
+	@media (max-width: 34.99em) {
+		.phone {
+			display: inline;
+		}
+
+		.phrase {
+			--turn: 1;
+		}
+
+		.phrase .bio {
+			--line-start: 0px;
+		}
+
+		.root {
+			--at: 0;
+			--out: 7px;
+			--rise: calc(var(--space-7) + (2 * var(--leading-hero) - 0.895) * var(--text-hero));
+			/* Narrower than its light, which would be cut at the sides. */
+			--bleed: -100%;
+			display: block;
+			position: absolute;
+			inset-block-start: calc(-1 * var(--rise));
+			inset-inline-start: calc(-1 * var(--out));
+			inline-size: calc(var(--tree-x) + var(--out));
+			block-size: var(--rise);
+			pointer-events: none;
+		}
 	}
 
 	.ai {
@@ -304,13 +387,18 @@ const isTrunk = (word: string) => word === me.sentenceEmphasis;
 		inset-inline-start: var(--tree-x);
 		inline-size: calc(50% - var(--tree-x));
 		block-size: var(--space-8);
+	}
+
+	/* The two stretches that are not straight: their boxes are stretched, not their strokes. */
+	.bend,
+	.root {
 		overflow: visible;
 		fill: none;
 		stroke: var(--color-tree);
 		stroke-width: var(--tree-line);
 	}
 
-	.bend path {
+	:is(.bend, .root) path {
 		vector-effect: non-scaling-stroke;
 	}
 
@@ -385,6 +473,10 @@ const isTrunk = (word: string) => word === me.sentenceEmphasis;
 		.line {
 			display: block;
 			white-space: nowrap;
+		}
+
+		.tail {
+			display: block;
 		}
 
 		.narrow {
@@ -469,18 +561,20 @@ const isTrunk = (word: string) => word === me.sentenceEmphasis;
 
 	/* ---------------------------------------------------------------
 	 * Motion (D-053, amended). The sentence rises line by line, the chalk
-	 * under "worth" is drawn, and the tree grows out of it. The bio moves
+	 * under the emphasis is drawn, and the tree grows out of it. The bio moves
 	 * but is never hidden: it is the largest text at first paint.
 	 * --------------------------------------------------------------- */
 
 	/* The light's turns below --bp-lg, down the one line. */
 	.pidio {
-		--at: 4;
-		--line-delay: calc(var(--delay-tree) + 2 * var(--stagger-row) + 3 * var(--stagger-branch));
+		--at: calc(4 + var(--turn, 0));
+		--line-delay: calc(
+			var(--delay-tree) + (2 + var(--turn, 0)) * var(--stagger-row) + 3 * var(--stagger-branch)
+		);
 	}
 
 	.pidio-phone {
-		--at: 5;
+		--at: calc(5 + var(--turn, 0));
 	}
 
 	@media (min-width: 1200px) {
@@ -539,6 +633,11 @@ const isTrunk = (word: string) => word === me.sentenceEmphasis;
 				backwards;
 		}
 
+		:global(html.motion) .root {
+			animation: home-bend var(--duration-draw) var(--ease-in-out-strong) var(--delay-tree)
+				backwards;
+		}
+
 		:global(html.motion) .bend {
 			animation: home-bend var(--duration-draw) var(--ease-in-out-strong)
 				calc(var(--delay-tree) + 3 * var(--stagger-row)) backwards;
@@ -586,10 +685,10 @@ const isTrunk = (word: string) => word === me.sentenceEmphasis;
 
 	@keyframes home-bend {
 		from {
-			clip-path: inset(0 -5% 100%);
+			clip-path: inset(0 var(--bleed, -5%) 100%);
 		}
 		to {
-			clip-path: inset(0 -5%);
+			clip-path: inset(0 var(--bleed, -5%));
 		}
 	}
 
@@ -613,22 +712,22 @@ const isTrunk = (word: string) => word === me.sentenceEmphasis;
 	@keyframes home-light {
 		0% {
 			opacity: 1;
-			clip-path: inset(0 -5% 100%);
+			clip-path: inset(0 var(--bleed, -5%) 100%);
 		}
 		1.5% {
-			clip-path: inset(0 -5% 60%);
+			clip-path: inset(0 var(--bleed, -5%) 60%);
 		}
 		4% {
-			clip-path: inset(60% -5% 0);
+			clip-path: inset(60% var(--bleed, -5%) 0);
 		}
 		5% {
 			opacity: 1;
-			clip-path: inset(100% -5% 0);
+			clip-path: inset(100% var(--bleed, -5%) 0);
 		}
 		5.01%,
 		100% {
 			opacity: 0;
-			clip-path: inset(100% -5% 0);
+			clip-path: inset(100% var(--bleed, -5%) 0);
 		}
 	}
 

@@ -13,6 +13,7 @@
  *
  * With motion the tree is drawn once, then a light runs out along it on
  * every loop, splits at each fork and brightens each node as it arrives.
+ * --turn is how many stretches the page draws before the bio's (D-062).
  *
  * A branch or a leaf is a link only when what it points to exists (D-055).
  */
@@ -296,19 +297,20 @@ const links = [
 	 * --------------------------------------------------------------- */
 
 	.branch {
-		--at: 1;
-		--enter: calc(var(--delay-tree) + var(--stagger-row));
+		--at: calc(1 + var(--turn, 0));
+		--first: calc(var(--delay-tree) + (1 + var(--turn, 0)) * var(--stagger-row));
+		--enter: var(--first);
 		--line-delay: calc(var(--enter) + var(--stagger-row));
 	}
 
 	.connect {
-		--at: 2;
-		--enter: calc(var(--delay-tree) + var(--stagger-row) + var(--stagger-branch));
+		--at: calc(2 + var(--turn, 0));
+		--enter: calc(var(--first) + var(--stagger-branch));
 	}
 
 	.work {
-		--at: 3;
-		--enter: calc(var(--delay-tree) + var(--stagger-row) + 2 * var(--stagger-branch));
+		--at: calc(3 + var(--turn, 0));
+		--enter: calc(var(--first) + 2 * var(--stagger-branch));
 	}
 
 	@media (min-width: 1200px) {
