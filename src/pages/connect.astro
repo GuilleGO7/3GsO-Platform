@@ -17,7 +17,7 @@ const lang = langOf(Astro.url);
 const title = connect.label[lang];
 const { emailParts } = say;
 const lead = say.lead[lang];
-const ways = inLang(say.ways, lang);
+const ways = inLang(say.ways(lang), lang);
 const languages = inLang(say.languages, lang);
 const courses = inLang(say.courses, lang);
 ---

@@ -45,7 +45,7 @@ const forks = [
 
 const linkTo = (href: string) => (isPublished(href) ? href : undefined);
 const links = [
-	{ key: 'connect', ...connect, leaves: inLang(contact, lang) },
+	{ key: 'connect', ...connect, leaves: inLang(contact(lang), lang) },
 	{
 		key: 'work',
 		...work,

@@ -8,7 +8,7 @@ import { links } from './links';
 import { profile } from './profile';
 import { ui } from './ui';
 import { texts } from '../lib/lang';
-import type { Both } from '../lib/lang';
+import type { Both, Lang } from '../lib/lang';
 
 const say = texts(
 	{
@@ -43,12 +43,15 @@ interface Way {
 	drawing?: 'cv';
 }
 
-/** The CV is between the two profiles once it is published (cv.ts). */
-export const ways: readonly Way[] = [
-	{ ...profileLink('LinkedIn'), note: say.linkedIn },
-	...(cv ? [{ label: ui.connect.cv, href: cv, note: say.cv, drawing: 'cv' as const }] : []),
-	{ ...profileLink('GitHub'), note: say.gitHub },
-];
+/** The CV, in the language of the page, is between the two profiles once it is published (cv.ts). */
+export function ways(lang: Lang): Way[] {
+	const pdf = cv(lang);
+	return [
+		{ ...profileLink('LinkedIn'), note: say.linkedIn },
+		...(pdf ? [{ label: ui.connect.cv, href: pdf, note: say.cv, drawing: 'cv' as const }] : []),
+		{ ...profileLink('GitHub'), note: say.gitHub },
+	];
+}
 
 export const languages = texts(
 	{
