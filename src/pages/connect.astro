@@ -6,16 +6,23 @@
  * (docs/09_Feature_Specification.md).
  */
 import CvPage from '../components/drawings/CvPage.astro';
-import { courses, emailParts, languages, lead, ways } from '../data/connect';
+import * as say from '../data/connect';
 import { connect, langOf } from '../data/nav';
 import { profile } from '../data/profile';
 import { ui } from '../data/ui';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { inLang } from '../lib/lang';
 
-const title = connect.label[langOf(Astro.url)];
+const lang = langOf(Astro.url);
+const title = connect.label[lang];
+const { emailParts } = say;
+const lead = say.lead[lang];
+const ways = inLang(say.ways, lang);
+const languages = inLang(say.languages, lang);
+const courses = inLang(say.courses, lang);
 ---
 
-<BaseLayout title={title} description={ui.connect.description} motion>
+<BaseLayout title={title} description={ui.connect.description[lang]} motion>
 	<div class="page">
 		<h1 class="page-title">{title}</h1>
 		<p class="lead">{lead}</p>

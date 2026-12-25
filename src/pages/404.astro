@@ -10,18 +10,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import LinkRows from '../components/LinkRows.astro';
 import { langOf } from '../data/nav';
 import { ui } from '../data/ui';
+import { inLang } from '../lib/lang';
 import { menu } from '../lib/published';
 
 const lang = langOf(Astro.url);
+const t = inLang(ui.notFound, lang);
 ---
 
-<BaseLayout title={ui.notFound.title} description={ui.notFound.description} noindex>
+<BaseLayout title={t.title} description={t.description} noindex>
 	<section class="page">
-		<p class="code label">{ui.notFound.code}</p>
-		<h1>{ui.notFound.title}</h1>
-		<p class="lede">{ui.notFound.body}</p>
+		<p class="code label">{t.code}</p>
+		<h1>{t.title}</h1>
+		<p class="lede">{t.body}</p>
 
-		<h2 class="next-heading label">{ui.notFound.nextHeading}</h2>
+		<h2 class="next-heading label">{t.nextHeading}</h2>
 		<div class="destinations"><LinkRows items={menu(lang)} /></div>
 	</section>
 </BaseLayout>

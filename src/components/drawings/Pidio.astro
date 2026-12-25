@@ -4,6 +4,11 @@
  * The best rated starts last and rises to number one; then it is ringed.
  */
 import Drawing from './Drawing.astro';
+import { drawings } from '../../data/drawings';
+import { langOf } from '../../data/nav';
+import { inLang } from '../../lib/lang';
+
+const t = inLang(drawings.pidio, langOf(Astro.url));
 
 const dishes = [
 	{ name: 'Milhojas de foie', rating: 10 },
@@ -17,7 +22,7 @@ const ring = 'M468 47C452 32 413 40 415 71C417 103 471 106 477 72C479 47 458 35 
 ---
 
 <Drawing
-	label="Three dishes at La Catapa put in order by their ratings: Milhojas de foie, rated 10, rises to number one."
+	label={t.label}
 	chalk={[{ d: ring, at: 5, beats: 2.4 }]}
 >
 	<path d="M1 22H479"></path>

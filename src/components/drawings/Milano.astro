@@ -1,18 +1,23 @@
 ---
 /** Milano: a chalk arc over a dashed one, which shows only until the chalk covers it. */
 import Drawing from './Drawing.astro';
+import { drawings } from '../../data/drawings';
+import { langOf } from '../../data/nav';
+import { inLang } from '../../lib/lang';
+
+const t = inLang(drawings.milano, langOf(Astro.url));
 
 const arc = 'M44 226C100 0 380 0 436 226';
 ---
 
-<Drawing label="An arc from Madrid to Milano: one academic year." chalk={[{ d: arc, at: 1, beats: 4 }]}>
+<Drawing label={t.label} chalk={[{ d: arc, at: 1, beats: 4 }]}>
 	<path class="guide" d={arc} />
 	<circle class="paper" cx="44" cy="226" r="9"></circle>
 	<circle class="paper" cx="436" cy="226" r="9"></circle>
 	<text class="serif" x="44" y="280">Madrid</text>
-	<text class="serif" x="436" y="280">Milano</text>
+	<text class="serif" x="436" y="280">{t.to}</text>
 	<text class="numeral" x="240" y="190">1</text>
-	<text class="muted" x="240" y="232">year</text>
+	<text class="muted" x="240" y="232">{t.year}</text>
 </Drawing>
 
 <style>

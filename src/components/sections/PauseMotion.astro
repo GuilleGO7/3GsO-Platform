@@ -15,22 +15,25 @@
  * so the parts of one loop never lose step. base.css turns both into
  * --loop-state.
  */
+import { langOf } from '../../data/nav';
 import { ui } from '../../data/ui';
+import { inLang } from '../../lib/lang';
 
 interface Props {
 	place: 'margin' | 'row';
 }
 
 const { place } = Astro.props;
+const t = inLang(ui.motion, langOf(Astro.url));
 ---
 
 <button
 	type="button"
 	class:list={['pause', place]}
-	aria-label={ui.motion.pause}
+	aria-label={t.pause}
 	data-motion-toggle
-	data-pause={ui.motion.pause}
-	data-play={ui.motion.play}
+	data-pause={t.pause}
+	data-play={t.play}
 >
 	<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
 		<path class="icon-pause" d="M8 5h3v14H8zM13 5h3v14h-3z"></path>

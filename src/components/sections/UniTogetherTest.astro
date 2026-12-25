@@ -19,18 +19,26 @@ import type { CollectionEntry } from 'astro:content';
 import ChalkTick from '../ChalkTick.astro';
 import ChalkUnderline from '../ChalkUnderline.astro';
 import Emphasis from '../Emphasis.astro';
+import { langOf } from '../../data/nav';
 import { unitogether } from '../../data/unitogether';
+import { inLang } from '../../lib/lang';
 
 type Brief = Extract<CollectionEntry<'projects'>['data'], { depth: 'brief' }>;
 type Props = Pick<NonNullable<Brief['test']>, 'heading' | 'lead' | 'tasks'>;
 
 const { heading, lead, tasks } = Astro.props;
-const { subject, activity, report, tally, examples } = unitogether.screens;
+const lang = langOf(Astro.url);
+const { subject, activity, report, tally, examples } = inLang(unitogether.screens, lang);
 
 /* The average at rest and with each rating the visitor can give, worked out here. */
 const SCALE = [1, 2, 3, 4, 5];
+/* "3.5" in one language, "3,5" in the other. */
+const oneDecimal = new Intl.NumberFormat({ en: 'en-GB', es: 'es-ES' }[lang], {
+	minimumFractionDigits: 1,
+	maximumFractionDigits: 1,
+});
 const average = (ratings: readonly number[]) =>
-	(ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length).toFixed(1);
+	oneDecimal.format(ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length);
 const rated = (value: number) => subject.ratings.filter((rating) => rating === value).length;
 ---
 

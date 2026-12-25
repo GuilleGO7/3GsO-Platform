@@ -1,16 +1,20 @@
 ---
 /** Complutense: a computer opened into its layers. They start stacked and separate. */
 import Drawing from './Drawing.astro';
+import { drawings } from '../../data/drawings';
+import { langOf } from '../../data/nav';
+import { inLang } from '../../lib/lang';
 
-const layers = ['Hardware', 'Operating system', 'Networks', 'Software'];
+const t = inLang(drawings.complutense, langOf(Astro.url));
+
 /* Each layer is 70 units above the one before. Closed, 14 units apart. */
 const top = (index: number) => 218 - 70 * index;
 const closed = (index: number) => -84 + 56 * index;
 ---
 
-<Drawing label="A computer opened into its layers: hardware, operating system, networks and software.">
+<Drawing label={t.label}>
 	{
-		layers.map((layer, index) => (
+		t.layers.map((layer, index) => (
 			<g class:list={['layer', { base: index === 0 }]} style={`--from: ${closed(index)}px`}>
 				<g transform={`translate(0 ${top(index)})`}>
 					<path class="paper" d="M240 0L420 46L240 92L60 46Z" />

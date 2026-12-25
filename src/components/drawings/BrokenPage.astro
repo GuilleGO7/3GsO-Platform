@@ -1,13 +1,18 @@
 ---
 /** What the test showed: a page cut on a phone, its empty strip crossed out, and the page that fills it. */
 import Drawing from './Drawing.astro';
+import { drawings } from '../../data/drawings';
+import { langOf } from '../../data/nav';
+import { inLang } from '../../lib/lang';
+
+const t = inLang(drawings.brokenPage, langOf(Astro.url));
 
 const LINES = [48, 66, 84, 102, 138, 156];
 const lines = (from: number, to: number) => LINES.map((y) => `M${from} ${y}H${to}`).join('');
 ---
 
 <Drawing
-	label="A phone whose page is cut, with an empty strip on the right, and the same page filling the screen."
+	label={t.label}
 	height={240}
 	chalk={[
 		{ d: 'M130 62L156 178', at: 1, beats: 1 },

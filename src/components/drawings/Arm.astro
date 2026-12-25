@@ -5,11 +5,16 @@
  * it starts, in the hand, and where it ends. Final angles mirror the first.
  */
 import Drawing from './Drawing.astro';
+import { drawings } from '../../data/drawings';
+import { langOf } from '../../data/nav';
+import { inLang } from '../../lib/lang';
+
+const t = inLang(drawings.arm, langOf(Astro.url));
 
 const turn = (degrees: number) => `--from: ${-degrees}deg; --to: ${degrees}deg`;
 ---
 
-<Drawing label="A robotic arm picks up a red block on the left and sets it down on the right.">
+<Drawing label={t.label}>
 	<path d="M20 302H460"></path>
 	<path d="M196 302l12-62h64l12 62"></path>
 	<path d="M218 240v-36h44v36"></path>

@@ -13,8 +13,10 @@ import '../styles/base.css';
 import '../styles/prose.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { langOf } from '../data/nav';
 import { profile } from '../data/profile';
 import { ui } from '../data/ui';
+import { inLang } from '../lib/lang';
 
 interface Props {
 	/** The page's name; the Home passes the full name. The rest of the title is added here (D-059). */
@@ -55,6 +57,7 @@ const {
 	theme,
 	motion = false,
 } = Astro.props;
+const t = inLang(ui, langOf(Astro.url));
 
 /*
  * Every absolute URL is resolved against `site` in astro.config.mjs, so
@@ -63,13 +66,13 @@ const {
 const canonicalUrl = new URL(canonical ?? Astro.url.pathname, Astro.site);
 
 /* "<page> · <name>"; the Home is the name itself, so the site's follows it (D-059). */
-const fullTitle = `${title} · ${title === profile.name ? ui.siteName : profile.name}`;
+const fullTitle = `${title} · ${title === profile.name ? t.siteName : profile.name}`;
 
 /*
  * Every page previews with an image, its own or the site's (D-059). Nothing
  * else would notice a missing file, so it fails the build.
  */
-const preview = image ?? { src: '/og/home.png', alt: `${ui.siteName}, ${profile.name}` };
+const preview = image ?? { src: '/og/home.png', alt: `${t.siteName}, ${profile.name}` };
 if (!existsSync(new URL(`.${preview.src}`, publicDir))) {
 	throw new Error(`The social preview image public${preview.src} does not exist (D-059).`);
 }
@@ -112,7 +115,7 @@ const imageUrl = new URL(preview.src, Astro.site);
 		<meta property="og:title" content={fullTitle} />
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonicalUrl} />
-		<meta property="og:site_name" content={ui.siteName} />
+		<meta property="og:site_name" content={t.siteName} />
 		<meta property="og:image" content={imageUrl} />
 		<meta property="og:image:type" content="image/png" />
 		<meta property="og:image:width" content="1200" />
@@ -155,7 +158,7 @@ const imageUrl = new URL(preview.src, Astro.site);
 	</head>
 
 	<body>
-		<a class="skip-link" href="#main">{ui.skipToContent}</a>
+		<a class="skip-link" href="#main">{t.skipToContent}</a>
 
 		<SiteHeader progress={progress} />
 

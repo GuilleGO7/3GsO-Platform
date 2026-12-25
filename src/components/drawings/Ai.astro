@@ -1,6 +1,11 @@
 ---
 /** AI: one question goes to three models; one answer is crossed out, and a person decides. */
 import Drawing from './Drawing.astro';
+import { drawings } from '../../data/drawings';
+import { langOf } from '../../data/nav';
+import { inLang } from '../../lib/lang';
+
+const t = inLang(drawings.ai, langOf(Astro.url));
 
 const models = [
 	{ name: 'A', x: 76, kept: false },
@@ -12,7 +17,7 @@ const answered = (x: number) => `M${x} 194C${x} 238 240 222 240 266`;
 ---
 
 <Drawing
-	label="One question goes to several models; one answer is crossed out and the decision stays with a person."
+	label={t.label}
 	chalk={[
 		{ d: 'M46 126L106 186', at: 5.5, beats: 1.6 },
 		{ d: 'M106 126L46 186', at: 7, beats: 1.6 },
@@ -33,7 +38,7 @@ const answered = (x: number) => `M${x} 194C${x} 238 240 222 240 266`;
 		))
 	}
 	<rect class="paper" x="160" y="4" width="160" height="48"></rect>
-	<text x="240" y="36">One question</text>
+	<text x="240" y="36">{t.question}</text>
 	<rect class="solid" x="160" y="266" width="160" height="48"></rect>
-	<text class="on-ink" x="240" y="298">My decision</text>
+	<text class="on-ink" x="240" y="298">{t.decision}</text>
 </Drawing>

@@ -15,25 +15,30 @@ import Annotation from '../Annotation.astro';
 import dishImage from '../../assets/images/pidio/pidio-vaca-claro.jpg';
 import searchImage from '../../assets/images/pidio/pidio-buscar-chamberi-claro.jpg';
 import { home } from '../../data/home';
+import { langOf } from '../../data/nav';
 import { ui } from '../../data/ui';
+import { inLang } from '../../lib/lang';
 
 const widths = [282, 564, 846];
-const { mark } = home.dish;
+const lang = langOf(Astro.url);
+const { search, dish } = inLang(home, lang);
+const { figure } = inLang(ui.project, lang);
+const { mark } = dish;
 const dims = { width: dishImage.width, height: dishImage.height, phoneWidth: 282 };
 ---
 
 <figure class="phone" data-loop="phone">
 	<div class="outline">
 		<div class="screen-frame">
-			<Image class="screen" src={searchImage} alt={home.search.alt} widths={widths} sizes="282px" />
-			<Image class="screen over" src={dishImage} alt={home.dish.alt} widths={widths} sizes="282px" />
+			<Image class="screen" src={searchImage} alt={search.alt} widths={widths} sizes="282px" />
+			<Image class="screen over" src={dishImage} alt={dish.alt} widths={widths} sizes="282px" />
 			<Annotation kind="ellipse" box={mark.box} {...dims} />
 		</div>
 		<Annotation kind="leader" box={mark.box} leaderY={mark.leaderY} label={mark.label} {...dims} />
 	</div>
 	<figcaption class="label">
-		<span class="caption first">{ui.project.figure} 1 · {home.search.caption}</span>
-		<span class="caption second">{ui.project.figure} 2 · {home.dish.caption}</span>
+		<span class="caption first">{figure} 1 · {search.caption}</span>
+		<span class="caption second">{figure} 2 · {dish.caption}</span>
 	</figcaption>
 </figure>
 

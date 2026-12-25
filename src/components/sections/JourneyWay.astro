@@ -23,7 +23,9 @@ import StageFigure from '../drawings/StageFigure.astro';
 import StageText from './StageText.astro';
 import WayFork from './WayFork.astro';
 import { story } from '../../data/journey';
+import { langOf } from '../../data/nav';
 import { shownDates } from '../../lib/journey';
+import { inLang } from '../../lib/lang';
 
 interface Props {
 	/** In order of start date. */
@@ -31,11 +33,13 @@ interface Props {
 }
 
 const { stages } = Astro.props;
+const lang = langOf(Astro.url);
+const { present, ai } = inLang(story, lang);
 const data = (stage: CollectionEntry<'journey'>) => stage.data;
 const text = (stage: CollectionEntry<'journey'>) => ({
 	title: stage.data.title,
 	role: stage.data.role,
-	dates: shownDates(stage.data, story.present),
+	dates: shownDates(stage.data, present, lang),
 	summary: stage.data.summary,
 	lesson: stage.data.lesson,
 	related: stage.data.relatedProjects,
@@ -62,7 +66,6 @@ const placed = stages
 	})
 	.reverse();
 
-const { ai } = story;
 const ends = [
 	...stages
 		.filter((stage) => data(stage).place === 'close')
@@ -101,7 +104,7 @@ if (ends.length !== 2) {
 					<details name="stage" open={index === 0}>
 						<summary>
 							<h2 class="fold-name">{data(stage).title}</h2>
-							<span class="fold-dates">{shownDates(data(stage), story.present)}</span>
+							<span class="fold-dates">{shownDates(data(stage), present, lang)}</span>
 						</summary>
 						<div class="body">
 							<div class="figure">

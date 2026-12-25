@@ -1,12 +1,17 @@
 ---
 /** Football Scouting App: a pitch whose centre circle holds the three sizes of a market. */
 import Drawing from './Drawing.astro';
+import { drawings } from '../../data/drawings';
+import { langOf } from '../../data/nav';
+import { inLang } from '../../lib/lang';
+
+const t = inLang(drawings.football, langOf(Astro.url));
 
 const ring = 'M283 120C252 93 177 107 180 163C183 222 288 227 300 166C303 121 264 98 246 103';
 ---
 
 <Drawing
-	label="A football pitch whose centre circle holds the three sizes of a market, with the reachable one ringed."
+	label={t.label}
 	chalk={[{ d: ring, at: 3, beats: 2.4 }]}
 >
 	<rect x="2" y="2" width="476" height="316"></rect>

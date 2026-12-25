@@ -12,6 +12,7 @@ import { getEntries } from 'astro:content';
 import AppIcon from '../AppIcon.astro';
 import { langOf, work } from '../../data/nav';
 import { ui } from '../../data/ui';
+import { inLang } from '../../lib/lang';
 import { isPublished } from '../../lib/published';
 
 interface Props {
@@ -30,7 +31,9 @@ const projects: CollectionEntry<'projects'>[] = (
 	await getEntries(related.map((id) => ({ collection: 'projects' as const, id })))
 ).filter((project) => project && !project.data.draft);
 const icon = projects[0]?.data.icon;
-const workHref = work.href[langOf(Astro.url)];
+const lang = langOf(Astro.url);
+const workHref = work.href[lang];
+const { readCase } = inLang(ui.work, lang);
 ---
 
 <div class:list={['text', { folded }]}>
@@ -45,7 +48,7 @@ const workHref = work.href[langOf(Astro.url)];
 		isPublished(workHref) &&
 			projects.map((project) => (
 				<a class="read" href={`${workHref}${project.id}/`}>
-					{ui.work.readCase}
+					{readCase}
 				</a>
 			))
 	}

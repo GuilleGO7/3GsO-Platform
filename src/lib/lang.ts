@@ -46,3 +46,30 @@ export function inLang<T>(value: T, lang: Lang, path = ''): In<T> {
 		Array.isArray(value) ? entries.map(([, picked]) => picked) : Object.fromEntries(entries)
 	) as In<T>;
 }
+
+/**
+ * Checks a file of texts as it is loaded, so a string written in one language
+ * only fails the build, although `astro build` does not check types. `facts`
+ * names the keys whose strings are not texts, such as an address. An
+ * emphasised fragment, `em`, must occur inside its `text` in each language.
+ */
+export function texts<const T extends object>(
+	all: T,
+	path: string,
+	facts: readonly string[] = [],
+): T {
+	for (const lang of ['en', 'es'] as const) {
+		const { text, em } = inLang(all, lang, path) as { text?: unknown; em?: unknown };
+		if (typeof text === 'string' && typeof em === 'string' && !text.includes(em)) {
+			throw new Error(`${path}.em does not occur inside its text in "${lang}".`);
+		}
+	}
+	if (isPair(all)) return all;
+	for (const [key, child] of Object.entries(all)) {
+		if (typeof child === 'string' && !facts.includes(key)) {
+			throw new Error(`${path}.${key} is in one language only (D-062).`);
+		}
+		if (typeof child === 'object') texts(child, `${path}.${key}`, facts);
+	}
+	return all;
+}

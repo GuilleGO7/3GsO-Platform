@@ -1,10 +1,15 @@
 ---
 /** The CV on /connect: one page, its lines drawn as bars, and a chalk line under them. */
 import Drawing from './Drawing.astro';
+import { drawings } from '../../data/drawings';
+import { langOf } from '../../data/nav';
+import { inLang } from '../../lib/lang';
+
+const t = inLang(drawings.cvPage, langOf(Astro.url));
 ---
 
 <Drawing
-	label="A drawing of the CV: one page."
+	label={t.label}
 	width={300}
 	height={400}
 	chalk={[{ d: 'M66 354C110 344 190 360 234 350', at: 1, beats: 2.4 }]}

@@ -12,6 +12,7 @@
  */
 import type { CollectionEntry } from 'astro:content';
 import { story } from '../../data/journey';
+import { langOf } from '../../data/nav';
 import { MAP, drawMap } from '../../lib/journey';
 
 interface Props {
@@ -27,7 +28,7 @@ const { lines, years, trunk } = drawMap(
 const viewBox = `0 0 ${MAP.width} ${MAP.height}`;
 ---
 
-<nav class="map" aria-label={story.map}>
+<nav class="map" aria-label={story.map[langOf(Astro.url)]}>
 	<div class="years" aria-hidden="true">
 		<svg viewBox={viewBox} preserveAspectRatio="none" focusable="false">
 			{years.map(({ at, first }) => !first && <path d={`M${at} ${trunk}V${MAP.height}`} />)}

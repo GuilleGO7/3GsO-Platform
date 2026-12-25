@@ -13,9 +13,11 @@
  *   report    a message sent without a name, the name struck out in chalk
  */
 import ChalkUnderline from '../ChalkUnderline.astro';
+import { langOf } from '../../data/nav';
 import { unitogether } from '../../data/unitogether';
+import { inLang } from '../../lib/lang';
 
-const { alt, notes, activity, report } = unitogether.cards;
+const { alt, notes, activity, report } = inLang(unitogether.cards, langOf(Astro.url));
 
 const points = [
 	[196, 18],

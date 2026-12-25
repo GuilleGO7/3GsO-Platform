@@ -12,11 +12,13 @@ import StageDrawing from '../../components/drawings/StageDrawing.astro';
 import { journey, langOf, work } from '../../data/nav';
 import { ui } from '../../data/ui';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { inLang } from '../../lib/lang';
 import { isPublished } from '../../lib/published';
 
 const lang = langOf(Astro.url);
 const title = work.label[lang];
 const journeyHref = journey.href[lang];
+const t = inLang(ui.work, lang);
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
 	(a, b) => a.data.order - b.data.order,
@@ -32,7 +34,7 @@ const halves = projects.map(({ id, data }) => ({
 }));
 ---
 
-<BaseLayout title={title} description={ui.work.description} motion>
+<BaseLayout title={title} description={t.description} motion>
 	<div class="page">
 		<h1 class="page-title">{title}</h1>
 
@@ -50,7 +52,7 @@ const halves = projects.map(({ id, data }) => ({
 						</p>
 						<p class="note">{note}</p>
 						<a class="read" href={href}>
-							{ui.work.readCase}
+							{t.readCase}
 						</a>
 					</li>
 				))
@@ -60,7 +62,7 @@ const halves = projects.map(({ id, data }) => ({
 		{
 			isPublished(journeyHref) && (
 				<div class="close">
-					<ClosingRow href={journeyHref} {...ui.work.close} />
+					<ClosingRow href={journeyHref} {...t.close} />
 				</div>
 			)
 		}

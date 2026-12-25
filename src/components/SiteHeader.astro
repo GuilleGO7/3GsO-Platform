@@ -16,6 +16,7 @@ import NavLink from './NavLink.astro';
 import { home, isCurrent, langOf } from '../data/nav';
 import { profile } from '../data/profile';
 import { ui } from '../data/ui';
+import { inLang } from '../lib/lang';
 import { menu } from '../lib/published';
 
 interface Props {
@@ -27,6 +28,7 @@ const { progress = false } = Astro.props;
 const path = Astro.url.pathname;
 const lang = langOf(Astro.url);
 const homeHref = home.href[lang];
+const t = inLang(ui, lang);
 ---
 
 <header class="site-header">
@@ -34,11 +36,11 @@ const homeHref = home.href[lang];
 
 	<div class="row">
 		<a class="identity" href={homeHref} aria-current={isCurrent(path, homeHref) ? 'page' : undefined}>
-			<span class="wordmark">{ui.siteName}</span>{' '}
+			<span class="wordmark">{t.siteName}</span>{' '}
 			<span class="name">{profile.name}</span>
 		</a>
 
-		<nav aria-label={ui.primaryNavLabel} data-motion>
+		<nav aria-label={t.primaryNavLabel} data-motion>
 			<ul>
 				{
 					menu(lang).map((item) => (

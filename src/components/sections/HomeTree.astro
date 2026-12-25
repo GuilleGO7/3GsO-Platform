@@ -33,6 +33,7 @@ const lang = nav.langOf(Astro.url);
 const work = inLang(nav.work, lang);
 const journey = inLang(nav.journey, lang);
 const connect = inLang(nav.connect, lang);
+const places = inLang(home.journey, lang);
 
 /* Up to the second fork, then to each branch; "work" leaves the first fork. */
 const forks = [
@@ -44,7 +45,7 @@ const forks = [
 
 const linkTo = (href: string) => (isPublished(href) ? href : undefined);
 const links = [
-	{ key: 'connect', ...connect, leaves: contact },
+	{ key: 'connect', ...connect, leaves: inLang(contact, lang) },
 	{
 		key: 'work',
 		...work,
@@ -92,7 +93,7 @@ const links = [
 		</div>
 		<ul class="leaves places">
 			{
-				home.journey.map((leaf) => (
+				places.map((leaf) => (
 					<li>
 						{leaf.place}
 						<span class="label">{leaf.role}</span>

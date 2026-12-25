@@ -1,10 +1,15 @@
 ---
 /** What the test showed: the letters of the high-contrast mode, which barely grew, and then did. */
 import Drawing from './Drawing.astro';
+import { drawings } from '../../data/drawings';
+import { langOf } from '../../data/nav';
+import { inLang } from '../../lib/lang';
+
+const t = inLang(drawings.largeType, langOf(Astro.url));
 ---
 
 <Drawing
-	label="The high-contrast letters, small before and large after."
+	label={t.label}
 	height={240}
 	chalk={[
 		{ d: 'M206 122C224 114 248 128 270 119', at: 1, beats: 1.5 },

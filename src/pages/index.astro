@@ -26,6 +26,7 @@ import { profile } from '../data/profile';
 import { ui } from '../data/ui';
 import { unitogether } from '../data/unitogether';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { inLang } from '../lib/lang';
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
 	(a, b) => a.data.order - b.data.order,
@@ -36,14 +37,17 @@ if (!pidio || !thesis) {
 	throw new Error('The Home needs pidio.md and unitogether.md in src/content/projects/ (D-054).');
 }
 
-const workHref = work.href[langOf(Astro.url)];
+const lang = langOf(Astro.url);
+const me = inLang(profile, lang);
+const t = inLang(ui.work, lang);
+const workHref = work.href[lang];
 
 /* The sentence as words on their lines; the emphasised one starts the trunk. */
-const lines = profile.sentence.map((line) => line.split(' '));
-const isTrunk = (word: string) => word === profile.sentenceEmphasis;
+const lines = me.sentence.map((line) => line.split(' '));
+const isTrunk = (word: string) => word === me.sentenceEmphasis;
 ---
 
-<BaseLayout title={profile.name} description={profile.siteDescription} theme="night" motion="loops">
+<BaseLayout title={profile.name} description={me.siteDescription} theme="night" motion="loops">
 	<div class="home">
 		<PauseMotion place="margin" />
 
@@ -93,8 +97,8 @@ const isTrunk = (word: string) => word === profile.sentenceEmphasis;
 
 				<div class="bio">
 					<TreeLine />
-					<p>{profile.bio}</p>
-					<p class="ai">{profile.ai}</p>
+					<p>{me.bio}</p>
+					<p class="ai">{me.ai}</p>
 				</div>
 			</div>
 
@@ -107,7 +111,7 @@ const isTrunk = (word: string) => word === profile.sentenceEmphasis;
 			<div class="pidio" data-loop="tree">
 				<TreeLine />
 				<div class="heading-row">
-					<h2 id="selected-heading">{home.selected}</h2>
+					<h2 id="selected-heading">{home.selected[lang]}</h2>
 					<PauseMotion place="row" />
 				</div>
 				<p class="product">
@@ -118,7 +122,7 @@ const isTrunk = (word: string) => word === profile.sentenceEmphasis;
 				<p class="text">{pidio.data.summary}</p>
 				<p>
 					<a class="read" href={`${workHref}${pidio.id}/`}>
-						{ui.work.readCase} <span aria-hidden="true">&rarr;</span>
+						{t.readCase} <span aria-hidden="true">&rarr;</span>
 					</a>
 				</p>
 			</div>
@@ -142,11 +146,11 @@ const isTrunk = (word: string) => word === profile.sentenceEmphasis;
 			<section class="unitogether" id={thesis.id}>
 				<div class="intro">
 					<h3>{thesis.data.title}</h3>
-					<p class="text">{unitogether.text}</p>
-					<p class="label">{unitogether.label}</p>
+					<p class="text">{unitogether.text[lang]}</p>
+					<p class="label">{unitogether.label[lang]}</p>
 					<p class="case">
 						<a class="read" href={`${workHref}${thesis.id}/`}>
-							{ui.work.readCase} <span aria-hidden="true">&rarr;</span>
+							{t.readCase} <span aria-hidden="true">&rarr;</span>
 						</a>
 					</p>
 				</div>

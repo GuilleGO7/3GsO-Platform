@@ -3,6 +3,10 @@
  * line runs on the map. Everything here is computed at build time from the
  * dates in src/content/journey/.
  */
+import type { Lang } from './lang';
+
+/** "Sep 2026" in one, "sept 2026" in the other (D-062). */
+const LOCALES = { en: 'en-US', es: 'es-ES' } as const;
 
 /** The drawings there are, one per stage, plus AI's, which has no dates and so no entry. */
 export const stageDrawings = [
@@ -25,9 +29,9 @@ interface Dates {
 }
 
 /** "2021 – 2026", "Jan – Jun 2025", "Sep 2023 – Jul 2024", "Sep 2026 – present". */
-export function shownDates({ start, end, precision }: Dates, present: string): string {
+export function shownDates({ start, end, precision }: Dates, present: string, lang: Lang): string {
 	/* Content dates are calendar dates; formatting in UTC keeps them from shifting a month. */
-	const month = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' });
+	const month = new Intl.DateTimeFormat(LOCALES[lang], { month: 'short', timeZone: 'UTC' });
 	const year = (date: Date) => String(date.getUTCFullYear());
 	const monthYear = (date: Date) => `${month.format(date)} ${year(date)}`;
 	if (precision === 'year') return `${year(start)} – ${end ? year(end) : present}`;

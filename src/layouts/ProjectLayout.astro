@@ -29,6 +29,7 @@ import UniTogetherTest from '../components/sections/UniTogetherTest.astro';
 import { langOf, work } from '../data/nav';
 import { profile } from '../data/profile';
 import { ui } from '../data/ui';
+import { inLang } from '../lib/lang';
 import { isPublished } from '../lib/published';
 
 interface Props {
@@ -38,8 +39,9 @@ interface Props {
 const { project } = Astro.props;
 const data = project.data;
 const { title, summary, headline, lead, role, period, status, tech, ogImage } = data;
-const t = ui.project;
-const workHref = work.href[langOf(Astro.url)];
+const lang = langOf(Astro.url);
+const t = inLang(ui.project, lang);
+const workHref = work.href[lang];
 
 /* Content dates are calendar dates; formatting in UTC keeps them from shifting a day. */
 const monthYear = (date: Date) =>
@@ -47,7 +49,7 @@ const monthYear = (date: Date) =>
 const periodText = `${monthYear(period.start)} – ${period.end ? monthYear(period.end) : t.ongoing}`;
 const isoMonth = (date: Date) => date.toISOString().slice(0, 7);
 const isoDay = (date: Date) => date.toISOString().slice(0, 10);
-const countedDate = new Intl.DateTimeFormat('en-GB', {
+const countedDate = new Intl.DateTimeFormat({ en: 'en-GB', es: 'es-ES' }[lang], {
 	day: 'numeric',
 	month: 'short',
 	year: 'numeric',
